@@ -70,17 +70,17 @@ pre.msgbox{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line
 </head>
 <body>
 <header class="top">
-  <div class="brand"><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3" fill="#fff"/><path d="M8.5 13l2.5 2.5L16 10" stroke="#0a7cff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Qaydora · قيدورا</div>
-  <div><span class="who" id="who"></span> <button class="btn sm" id="out" type="button" hidden style="background:transparent;color:#fff;border-color:#3b4a6b">خروج</button></div>
+  <div class="brand"><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3" fill="#fff"/><path d="M8.5 13l2.5 2.5L16 10" stroke="#0a7cff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="brandTxt">Qaydora · قيدورا</span></div>
+  <div><span class="who" id="who"></span> <button class="btn sm" id="langBtn" type="button" style="background:transparent;color:#fff;border-color:#3b4a6b" aria-label="Language">English</button> <button class="btn sm" id="out" type="button" hidden style="background:transparent;color:#fff;border-color:#3b4a6b" data-t="logout">خروج</button></div>
 </header>
 
 <!-- AUTH -->
 <section id="auth" class="wrap" style="max-width:460px">
   <h1 id="authTitle">تسجيل الدخول</h1>
-  <p class="sub">حساب مطعمك مع قيدورا.</p>
+  <p class="sub" data-t="authSub">حساب مطعمك مع قيدورا.</p>
   <form id="authForm" class="panel" style="margin-top:14px">
-    <label for="aEmail">البريد الإلكتروني</label><input id="aEmail" type="email" autocomplete="username" required>
-    <label for="aPass">كلمة المرور (8 أحرف على الأقل)</label><input id="aPass" type="password" autocomplete="current-password" minlength="8" required>
+    <label for="aEmail" data-t="email">البريد الإلكتروني</label><input id="aEmail" type="email" autocomplete="username" required>
+    <label for="aPass" data-t="pass">كلمة المرور (8 أحرف على الأقل)</label><input id="aPass" type="password" autocomplete="current-password" minlength="8" required>
     <button class="btn pri" id="aBtn" type="submit" style="width:100%;margin-top:14px">دخول</button>
   </form>
   <button class="btn" id="aSwitch" type="button" style="width:100%">ليس لديك حساب؟ أنشئ حسابًا</button>
@@ -88,12 +88,12 @@ pre.msgbox{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line
 
 <!-- JOIN -->
 <section id="join" class="wrap" style="max-width:460px" hidden>
-  <h1>اربط حسابك بالمطعم</h1>
-  <p class="sub">أدخل رمز المطعم الذي أعطاك إياه قيدورا.</p>
+  <h1 data-t="joinH">اربط حسابك بالمطعم</h1>
+  <p class="sub" data-t="joinSub">أدخل رمز المطعم الذي أعطاك إياه قيدورا.</p>
   <form id="joinForm" class="panel" style="margin-top:14px">
-    <label for="jCode">رمز المطعم</label><input id="jCode" required autocapitalize="characters" placeholder="مثال: QDR001">
-    <label for="jName">اسمك</label><input id="jName" required placeholder="مثال: رشيد – كاشير">
-    <button class="btn pri" type="submit" style="width:100%;margin-top:14px">ربط</button>
+    <label for="jCode" data-t="code">رمز المطعم</label><input id="jCode" required autocapitalize="characters" data-tp="codePh" placeholder="مثال: QDR001">
+    <label for="jName" data-t="yourName">اسمك</label><input id="jName" required data-tp="namePh" placeholder="مثال: رشيد – كاشير">
+    <button class="btn pri" type="submit" style="width:100%;margin-top:14px" data-t="link">ربط</button>
   </form>
 </section>
 
@@ -106,47 +106,47 @@ pre.msgbox{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line
       <div class="profit">
         <div class="meta" style="color:#a9b8d8" id="pDay">ربح اليوم</div>
         <div class="big" id="pToday">—</div>
-        <div class="eq"><div>المبيعات<b id="pSales">0</b></div><div>المشتريات<b id="pBuy">0</b></div><div>هذا الشهر<b id="pMonth">0</b></div></div>
-        <div style="font-size:12px;color:#a9b8d8">من الفواتير وتقارير الكاشير بعد مراجعتها.</div>
+        <div class="eq"><div><span data-t="sales">المبيعات</span><b id="pSales">0</b></div><div><span data-t="purchases">المشتريات</span><b id="pBuy">0</b></div><div><span data-t="thisMonth">هذا الشهر</span><b id="pMonth">0</b></div></div>
+        <div style="font-size:12px;color:#a9b8d8" data-t="profitNote">من الفواتير وتقارير الكاشير بعد مراجعتها.</div>
       </div>
-      <button class="btn pri" type="button" data-go="shoot" style="width:100%;min-height:56px;font-size:18px">📷 صوّر فاتورة</button>
-      <div class="panel" style="margin-top:16px"><h2>آخر ما أُرسل</h2><div id="rLast"></div></div>
+      <button class="btn pri" type="button" data-go="shoot" style="width:100%;min-height:56px;font-size:18px" data-t="shootBtn">📷 صوّر فاتورة</button>
+      <div class="panel" style="margin-top:16px"><h2 data-t="lastSent">آخر ما أُرسل</h2><div id="rLast"></div></div>
     </div>
     <div data-v="shoot" hidden>
-      <h1>صوّر وأرسل</h1>
-      <p class="sub">صورة كاملة وواضحة تكفي. لا داعي لكتابة أي شيء.</p>
+      <h1 data-t="shootH">صوّر وأرسل</h1>
+      <p class="sub" data-t="shootSub">صورة كاملة وواضحة تكفي. لا داعي لكتابة أي شيء.</p>
       <form class="panel" id="upForm" style="margin-top:14px">
         <div class="kind">
-          <label><input type="radio" name="kind" value="purchase" checked> فاتورة مشتريات</label>
-          <label><input type="radio" name="kind" value="z_report"> تقرير إقفال الكاشير</label>
+          <label><input type="radio" name="kind" value="purchase" checked> <span data-t="kPurchase">فاتورة مشتريات</span></label>
+          <label><input type="radio" name="kind" value="z_report"> <span data-t="kZ">تقرير إقفال الكاشير</span></label>
         </div>
-        <label for="upFile">الصورة</label><input id="upFile" type="file" accept="image/*" capture="environment" required>
+        <label for="upFile" data-t="photo">الصورة</label><input id="upFile" type="file" accept="image/*" capture="environment" required>
         <img id="upPrev" class="shot" alt="معاينة الصورة" hidden style="margin-top:10px">
-        <label for="upNote">ملاحظة (اختياري)</label><input id="upNote" placeholder="مثال: دُفعت كاش">
-        <button class="btn pri" id="upBtn" type="submit" style="width:100%;margin-top:14px">إرسال</button>
+        <label for="upNote" data-t="note">ملاحظة (اختياري)</label><input id="upNote" data-tp="notePh" placeholder="مثال: دُفعت كاش">
+        <button class="btn pri" id="upBtn" type="submit" style="width:100%;margin-top:14px" data-t="send">إرسال</button>
       </form>
     </div>
     <div data-v="docs" hidden>
-      <h1>أوراقي</h1>
-      <p class="sub">تنبيه قبل 30 يومًا من انتهاء أي ورقة.</p>
+      <h1 data-t="docsH">أوراقي</h1>
+      <p class="sub" data-t="docsSub">تنبيه قبل 30 يومًا من انتهاء أي ورقة.</p>
       <div class="panel" style="margin-top:12px" id="docList"></div>
-      <div class="panel" id="docMsg" hidden><h2>رسالة جاهزة</h2><p class="sub">انسخها وأرسلها بنفسك.</p><pre class="msgbox" id="docMsgText"></pre><button class="btn pri" type="button" id="copyMsg">نسخ الرسالة</button></div>
-      <form class="panel" id="docForm"><h2>أضف ورقة</h2>
-        <label for="docName">اسم الورقة</label><input id="docName" required>
-        <label for="docExp">تاريخ الانتهاء</label><input id="docExp" type="date" required>
-        <button class="btn" type="submit" style="margin-top:12px">إضافة</button></form>
+      <div class="panel" id="docMsg" hidden><h2 data-t="readyMsg">رسالة جاهزة</h2><p class="sub" data-t="readyMsgSub">انسخها وأرسلها بنفسك.</p><pre class="msgbox" id="docMsgText"></pre><button class="btn pri" type="button" id="copyMsg" data-t="copyMsg">نسخ الرسالة</button></div>
+      <form class="panel" id="docForm"><h2 data-t="addDoc">أضف ورقة</h2>
+        <label for="docName" data-t="docName">اسم الورقة</label><input id="docName" required>
+        <label for="docExp" data-t="docExp">تاريخ الانتهاء</label><input id="docExp" type="date" required>
+        <button class="btn" type="submit" style="margin-top:12px" data-t="add">إضافة</button></form>
     </div>
     <div data-v="msgs" hidden>
-      <h1>رسائل مع قيدورا</h1>
+      <h1 data-t="msgsH">رسائل مع قيدورا</h1>
       <div class="panel" style="margin-top:14px"><div class="chat" id="rChat"></div>
-        <form class="row" id="rSend"><input id="rText" placeholder="اكتب رسالتك" aria-label="الرسالة" required><button class="btn pri" type="submit">إرسال</button></form></div>
+        <form class="row" id="rSend"><input id="rText" data-tp="msgPh" placeholder="اكتب رسالتك" aria-label="الرسالة" required><button class="btn pri" type="submit" data-t="send">إرسال</button></form></div>
     </div>
   </div>
   <nav class="nav" aria-label="القائمة">
-    <button type="button" data-go="home" aria-current="true">الرئيسية</button>
-    <button type="button" data-go="shoot">تصوير</button>
-    <button type="button" data-go="docs">أوراقي</button>
-    <button type="button" data-go="msgs">الرسائل</button>
+    <button type="button" data-go="home" aria-current="true" data-t="navHome">الرئيسية</button>
+    <button type="button" data-go="shoot" data-t="navShoot">تصوير</button>
+    <button type="button" data-go="docs" data-t="docsH">أوراقي</button>
+    <button type="button" data-go="msgs" data-t="navMsgs">الرسائل</button>
   </nav>
 </section>
 
@@ -154,29 +154,29 @@ pre.msgbox{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line
 <section id="admin" hidden>
   <div class="wrap">
     <div data-v="inbox">
-      <h1>صندوق الفواتير</h1>
-      <p class="sub">املأ البيانات من الصورة ثم وافق. لا يظهر شيء في أرباح المطعم قبل موافقتك.</p>
+      <h1 data-t="inboxH">صندوق الفواتير</h1>
+      <p class="sub" data-t="inboxSub">املأ البيانات من الصورة ثم وافق. لا يظهر شيء في أرباح المطعم قبل موافقتك.</p>
       <div id="aInbox" style="margin-top:14px"></div>
     </div>
     <div data-v="rests" hidden>
-      <h1>المطاعم</h1>
+      <h1 data-t="restsH">المطاعم</h1>
       <div id="aRests" style="margin-top:14px"></div>
-      <form class="panel" id="newRest"><h2>مطعم جديد</h2>
-        <label for="nName">اسم المطعم</label><input id="nName" required>
-        <div class="g2"><div><label for="nArea">المنطقة</label><input id="nArea"></div><div><label for="nOwner">صاحب المطعم</label><input id="nOwner"></div></div>
-        <button class="btn pri" type="submit" style="margin-top:12px">إنشاء ورمز ربط</button></form>
+      <form class="panel" id="newRest"><h2 data-t="newRest">مطعم جديد</h2>
+        <label for="nName" data-t="restName">اسم المطعم</label><input id="nName" required>
+        <div class="g2"><div><label for="nArea" data-t="area">المنطقة</label><input id="nArea"></div><div><label for="nOwner" data-t="owner">صاحب المطعم</label><input id="nOwner"></div></div>
+        <button class="btn pri" type="submit" style="margin-top:12px" data-t="createRest">إنشاء ورمز ربط</button></form>
     </div>
     <div data-v="amsgs" hidden>
-      <h1>الرسائل</h1>
-      <label for="aPick">المطعم</label><select id="aPick"></select>
+      <h1 data-t="navMsgs">الرسائل</h1>
+      <label for="aPick" data-t="restaurant">المطعم</label><select id="aPick"></select>
       <div class="panel" style="margin-top:12px"><div class="chat" id="aChat"></div>
-        <form class="row" id="aSend"><input id="aText" placeholder="ردّك" aria-label="الرد" required><button class="btn pri" type="submit">إرسال</button></form></div>
+        <form class="row" id="aSend"><input id="aText" data-tp="replyPh" placeholder="ردّك" aria-label="الرد" required><button class="btn pri" type="submit" data-t="send">إرسال</button></form></div>
     </div>
   </div>
   <nav class="nav" aria-label="القائمة">
-    <button type="button" data-go="inbox" aria-current="true">الفواتير</button>
-    <button type="button" data-go="rests">المطاعم</button>
-    <button type="button" data-go="amsgs">الرسائل</button>
+    <button type="button" data-go="inbox" aria-current="true" data-t="navInv">الفواتير</button>
+    <button type="button" data-go="rests" data-t="restsH">المطاعم</button>
+    <button type="button" data-go="amsgs" data-t="navMsgs">الرسائل</button>
   </nav>
 </section>
 <div class="toast" id="toast" role="status"></div>
@@ -189,11 +189,56 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n => Math.round(+n || 0).toLocaleString('en-US');
 const today = () => new Date().toLocaleDateString('en-CA');
+
+const L = {
+ ar:{authIn:'تسجيل الدخول',authUp:'حساب جديد',authSub:'حساب مطعمك مع قيدورا.',email:'البريد الإلكتروني',pass:'كلمة المرور (8 أحرف على الأقل)',btnIn:'دخول',btnUp:'إنشاء الحساب',swToUp:'ليس لديك حساب؟ أنشئ حسابًا',swToIn:'لديك حساب؟ سجّل الدخول',
+  joinH:'اربط حسابك بالمطعم',joinSub:'أدخل رمز المطعم الذي أعطاك إياه قيدورا.',code:'رمز المطعم',codePh:'مثال: QDR001',yourName:'اسمك',namePh:'مثال: رشيد – كاشير',link:'ربط',
+  profitToday:'ربح اليوم',lastReviewed:'آخر يوم مراجَع · ',noFigures:'لا أرقام بعد',sales:'المبيعات',purchases:'المشتريات',thisMonth:'هذا الشهر',profitNote:'من الفواتير وتقارير الكاشير بعد مراجعتها.',aed:' درهم',
+  shootBtn:'📷 صوّر فاتورة',lastSent:'آخر ما أُرسل',nothingSent:'لم تُرسل أي صورة بعد.',shootH:'صوّر وأرسل',shootSub:'صورة كاملة وواضحة تكفي. لا داعي لكتابة أي شيء.',kPurchase:'فاتورة مشتريات',kZ:'تقرير إقفال الكاشير',photo:'الصورة',note:'ملاحظة (اختياري)',notePh:'مثال: دُفعت كاش',send:'إرسال',sending:'جارٍ الإرسال…',
+  docsH:'أوراقي',docsSub:'تنبيه قبل 30 يومًا من انتهاء أي ورقة.',readyMsg:'رسالة جاهزة',readyMsgSub:'انسخها وأرسلها بنفسك.',copyMsg:'نسخ الرسالة',addDoc:'أضف ورقة',docName:'اسم الورقة',docExp:'تاريخ الانتهاء',add:'إضافة',noDocs:'لا أوراق بعد.',gasMsg:'رسالة لشركة الغاز',remindMsg:'رسالة تذكير',renewed:'جُدّدت',save:'حفظ',newExp:'تاريخ الانتهاء الجديد',view:'عرض',expired:' منتهية',soon:' تنتهي قريبًا',
+  endedAgo:n=>`انتهت منذ ${n} ${n>=3&&n<=10?'أيام':'يومًا'}`,endsToday:'تنتهي اليوم',endsIn:n=>`تنتهي بعد ${n} ${n>=3&&n<=10?'أيام':'يومًا'}`,
+  msgsH:'رسائل مع قيدورا',msgPh:'اكتب رسالتك',noMsgs:'لا رسائل بعد.',fromQ:'قيدورا',fromR:'المطعم',
+  navHome:'الرئيسية',navShoot:'تصوير',navMsgs:'الرسائل',navInv:'الفواتير',logout:'خروج',
+  inboxH:'صندوق الفواتير',inboxSub:'املأ البيانات من الصورة ثم وافق. لا يظهر شيء في أرباح المطعم قبل موافقتك.',restsH:'المطاعم',newRest:'مطعم جديد',restName:'اسم المطعم',area:'المنطقة',owner:'صاحب المطعم',createRest:'إنشاء ورمز ربط',restaurant:'المطعم',replyPh:'ردّك',
+  supplier:'المورد',trn:'الرقم الضريبي للمورد',invNo:'رقم الفاتورة',date:'التاريخ',exVat:'قبل الضريبة',vat:'الضريبة',total:'الإجمالي',dayTotal:'إجمالي مبيعات اليوم',approve:'موافقة',missingPh:'ما الناقص؟ (للرفض)',returnR:'إرجاع للمطعم',noteL:'ملاحظة: ',noPhoto:'تعذّر تحميل الصورة',nothingWaiting:'لا شيء بانتظارك.',joinCode:'رمز الربط: ',pending:'بانتظار المراجعة: ',docsLate:' · أوراق منتهية: ',docsSoon:' · تنتهي قريبًا: ',noRests:'لا مطاعم بعد.',
+  st:{uploaded:'بانتظار المراجعة',read:'قيد المراجعة',approved:'تمّت المراجعة',missing:'تنقصها معلومة'},
+  tErr:'حدث خطأ، حاول مرة أخرى',tSignupFail:'تعذّر إنشاء الحساب: ',tBadLogin:'البريد أو كلمة المرور غير صحيحة',tConfirm:'أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.',tBadCode:'الرمز غير صحيح',tLinked:'تم الربط',tPickDate:'اختر التاريخ الجديد',tDocUpd:'حُدّثت الورقة',tCopied:'نُسخت الرسالة',tCopyManual:'اضغط نسخ من القائمة',tDocAdded:'أُضيفت الورقة',tBadImg:'تعذّر فتح الصورة',tShootFirst:'التقط صورة أولًا',tUpFail:'لم تُرسل الصورة، تأكد من الإنترنت وحاول مجددًا',tSent:'وصلت الصورة إلى قيدورا',tWhyMissing:'اكتب ما الناقص',tReturned:'أُرجعت للمطعم',tApproved:'تمت الموافقة',
+  gas:(r,a,ended,d)=>`السلام عليكم،\nنحن ${r}${a?' ('+a+')':''}.\nشهادة سلامة تمديدات الغاز لدينا ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nنرجو تحديد موعد للفحص وإصدار الشهادة المجدّدة، وإفادتنا بالمستندات المطلوبة منّا.\nشكرًا لكم.`,
+  remind:(n,ended,d)=>`تذكير: ${n} ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nالمطلوب: بدء إجراءات التجديد وإرسال النسخة الجديدة.`},
+ en:{authIn:'Sign in',authUp:'Create account',authSub:'Your restaurant account with Qaydora.',email:'Email',pass:'Password (at least 8 characters)',btnIn:'Sign in',btnUp:'Create account',swToUp:"Don't have an account? Create one",swToIn:'Have an account? Sign in',
+  joinH:'Link your account to the restaurant',joinSub:'Enter the restaurant code Qaydora gave you.',code:'Restaurant code',codePh:'e.g. QDR001',yourName:'Your name',namePh:'e.g. Rashid – Cashier',link:'Link',
+  profitToday:"Today's profit",lastReviewed:'Last reviewed day · ',noFigures:'No figures yet',sales:'Sales',purchases:'Purchases',thisMonth:'This month',profitNote:'From invoices and cashier reports after review.',aed:' AED',
+  shootBtn:'📷 Photo an invoice',lastSent:'Recently sent',nothingSent:'No photos sent yet.',shootH:'Take a photo and send',shootSub:'One clear photo of the whole page is enough. No typing needed.',kPurchase:'Purchase invoice',kZ:'Cashier closing report (Z)',photo:'Photo',note:'Note (optional)',notePh:'e.g. paid in cash',send:'Send',sending:'Sending…',
+  docsH:'My documents',docsSub:'Alert 30 days before any document expires.',readyMsg:'Ready message',readyMsgSub:'Copy it and send it yourself.',copyMsg:'Copy message',addDoc:'Add a document',docName:'Document name',docExp:'Expiry date',add:'Add',noDocs:'No documents yet.',gasMsg:'Message to gas company',remindMsg:'Reminder message',renewed:'Renewed',save:'Save',newExp:'New expiry date',view:'View',expired:' expired',soon:' expiring soon',
+  endedAgo:n=>`Expired ${n} day${n===1?'':'s'} ago`,endsToday:'Expires today',endsIn:n=>`Expires in ${n} day${n===1?'':'s'}`,
+  msgsH:'Messages with Qaydora',msgPh:'Type your message',noMsgs:'No messages yet.',fromQ:'Qaydora',fromR:'Restaurant',
+  navHome:'Home',navShoot:'Photo',navMsgs:'Messages',navInv:'Invoices',logout:'Sign out',
+  inboxH:'Invoice inbox',inboxSub:"Fill in the details from the photo, then approve. Nothing reaches the restaurant's profit before you approve.",restsH:'Restaurants',newRest:'New restaurant',restName:'Restaurant name',area:'Area',owner:'Owner',createRest:'Create with link code',restaurant:'Restaurant',replyPh:'Your reply',
+  supplier:'Supplier',trn:'Supplier TRN',invNo:'Invoice no.',date:'Date',exVat:'Before VAT',vat:'VAT',total:'Total',dayTotal:"Day's total sales",approve:'Approve',missingPh:"What's missing? (to return)",returnR:'Return to restaurant',noteL:'Note: ',noPhoto:'Could not load the photo',nothingWaiting:'Nothing waiting for you.',joinCode:'Link code: ',pending:'Waiting for review: ',docsLate:' · Expired documents: ',docsSoon:' · Expiring soon: ',noRests:'No restaurants yet.',
+  st:{uploaded:'Waiting for review',read:'Under review',approved:'Reviewed',missing:'Missing information'},
+  tErr:'Something went wrong. Please try again.',tSignupFail:'Could not create the account: ',tBadLogin:'Wrong email or password',tConfirm:'We sent a confirmation link to your email. Open it, then sign in.',tBadCode:'Wrong code',tLinked:'Linked',tPickDate:'Choose the new date',tDocUpd:'Document updated',tCopied:'Message copied',tCopyManual:'Use Copy from the menu',tDocAdded:'Document added',tBadImg:'Could not open the photo',tShootFirst:'Take a photo first',tUpFail:'Photo not sent. Check the internet and try again.',tSent:'Photo sent to Qaydora',tWhyMissing:"Write what's missing",tReturned:'Returned to the restaurant',tApproved:'Approved',
+  gas:(r,a,ended,d)=>`Hello,\nThis is ${r}${a?' ('+a+')':''}.\nOur gas installation safety certificate ${ended?'expired on':'expires on'} ${d}.\nPlease book an inspection, issue the renewed certificate, and tell us which documents you need from us.\nThank you.`,
+  remind:(n,ended,d)=>`Reminder: ${n} ${ended?'expired on':'expires on'} ${d}.\nAction: start the renewal and send the new copy.`}
+};
+let lang = 'ar';
+try { lang = localStorage.getItem('qdr-lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'); } catch (e) {}
+const t = k => L[lang][k];
+function applyLang() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
+  $('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+  $('brandTxt').textContent = lang === 'ar' ? 'Qaydora · قيدورا' : 'Qaydora';
+  setAuthText();
+}
+function setAuthText() { $('authTitle').textContent = signup ? t('authUp') : t('authIn'); $('aBtn').textContent = signup ? t('btnUp') : t('btnIn'); $('aSwitch').textContent = signup ? t('swToIn') : t('swToUp'); }
 const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2400); };
-const fail = (e, m) => { console.error(e); toast(m || 'حدث خطأ، حاول مرة أخرى'); };
-const ST = {uploaded:['بانتظار المراجعة','s-new'], read:['قيد المراجعة','s-new'], approved:['تمّت المراجعة','s-ok'], missing:['تنقصها معلومة','s-miss']};
-const KIND = {purchase:'فاتورة مشتريات', z_report:'تقرير إقفال الكاشير'};
+const fail = (e, m) => { console.error(e); toast(m || t('tErr')); };
+const STC = {uploaded:'s-new', read:'s-new', approved:'s-ok', missing:'s-miss'};
+const stL = s => t('st')[s];
+const KIND = k => k === 'purchase' ? t('kPurchase') : t('kZ');
 let me = null, rest = null, signup = false;
+let lastView = null;
 
 function show(id) { ['auth','join','rest','admin'].forEach(x => $(x).hidden = x !== id); $('out').hidden = id === 'auth'; }
 function go(sec, v) { $(sec).querySelectorAll('[data-v]').forEach(x => x.hidden = x.dataset.v !== v); $(sec).querySelectorAll('.nav button').forEach(b => b.setAttribute('aria-current', b.dataset.go === v)); window.scrollTo(0, 0); }
@@ -213,24 +258,23 @@ async function boot() {
 }
 
 /* ---------- auth ---------- */
-$('aSwitch').onclick = () => { signup = !signup; $('authTitle').textContent = signup ? 'حساب جديد' : 'تسجيل الدخول'; $('aBtn').textContent = signup ? 'إنشاء الحساب' : 'دخول'; $('aSwitch').textContent = signup ? 'لديك حساب؟ سجّل الدخول' : 'ليس لديك حساب؟ أنشئ حسابًا'; };
+$('aSwitch').onclick = () => { signup = !signup; setAuthText(); };
 $('authForm').onsubmit = async e => { e.preventDefault(); $('aBtn').disabled = true;
   const email = $('aEmail').value.trim(), password = $('aPass').value;
   const res = signup ? await SB.auth.signUp({ email, password }) : await SB.auth.signInWithPassword({ email, password });
   $('aBtn').disabled = false;
-  if (res.error) return toast(signup ? 'تعذّر إنشاء الحساب: ' + res.error.message : 'البريد أو كلمة المرور غير صحيحة');
-  if (signup && !res.data.session) return toast('أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.');
+  if (res.error) return toast(signup ? t('tSignupFail') + res.error.message : t('tBadLogin'));
+  if (signup && !res.data.session) return toast(t('tConfirm'));
   boot(); };
 $('out').onclick = async () => { await SB.auth.signOut(); me = rest = null; $('who').textContent = ''; show('auth'); };
 $('joinForm').onsubmit = async e => { e.preventDefault();
   const { error } = await SB.rpc('join_restaurant', { code: $('jCode').value, display: $('jName').value.trim() });
-  if (error) return toast('الرمز غير صحيح'); toast('تم الربط'); boot(); };
+  if (error) return toast(t('tBadCode')); toast(t('tLinked')); boot(); };
 
 /* ---------- restaurant side ---------- */
 const dLeft = d => Math.round((new Date(d) - new Date(today())) / 864e5);
 const dState = d => { const x = dLeft(d); return x < 0 ? 'late' : x <= 30 ? 'soon' : 'ok'; };
-const dU = n => n >= 3 && n <= 10 ? 'أيام' : 'يومًا';
-const dTxt = d => { const x = dLeft(d); return x < 0 ? `انتهت منذ ${-x} ${dU(-x)}` : x === 0 ? 'تنتهي اليوم' : `تنتهي بعد ${x} ${dU(x)}`; };
+const dTxt = d => { const x = dLeft(d); return x < 0 ? t('endedAgo')(-x) : x === 0 ? t('endsToday') : t('endsIn')(x); };
 let docs = [];
 
 async function loadRest() {
@@ -242,54 +286,52 @@ async function loadRest() {
     SB.from('documents').select('*').eq('restaurant_id', rest.id).order('expires_on')
   ]);
   if (inv.error || dp.error || dc.error) return fail(inv.error || dp.error || dc.error);
-  $('rLast').innerHTML = inv.data.map(v => `<div class="item"><div class="grow"><div>${KIND[v.kind]}${v.supplier ? ' · ' + esc(v.supplier) : ''}</div><div class="meta">${esc(v.created_at.slice(0, 10))}${v.total ? ' · ' + num(v.total) + ' درهم' : ''}${v.missing_reason ? ' · ' + esc(v.missing_reason) : ''}</div></div><span class="st ${ST[v.status][1]}">${ST[v.status][0]}</span></div>`).join('') || '<div class="empty">لم تُرسل أي صورة بعد.</div>';
-  const t = dp.data[0], month = today().slice(0, 7), mm = dp.data.filter(d => d.day.startsWith(month));
-  if (t) { const p = t.sales - t.purchases; $('pDay').textContent = t.day === today() ? 'ربح اليوم' : 'آخر يوم مراجَع · ' + t.day; $('pToday').textContent = num(p) + ' درهم'; $('pSales').textContent = num(t.sales); $('pBuy').textContent = num(t.purchases); }
-  else { $('pToday').textContent = 'لا أرقام بعد'; }
+  $('rLast').innerHTML = inv.data.map(v => `<div class="item"><div class="grow"><div>${KIND(v.kind)}${v.supplier ? ' · ' + esc(v.supplier) : ''}</div><div class="meta">${esc(v.created_at.slice(0, 10))}${v.total ? ' · ' + num(v.total) + t('aed') : ''}${v.missing_reason ? ' · ' + esc(v.missing_reason) : ''}</div></div><span class="st ${STC[v.status]}">${stL(v.status)}</span></div>`).join('') || `<div class="empty">${t('nothingSent')}</div>`;
+  const tt = dp.data[0], month = today().slice(0, 7), mm = dp.data.filter(d => d.day.startsWith(month));
+  if (tt) { const p = tt.sales - tt.purchases; $('pDay').textContent = tt.day === today() ? t('profitToday') : t('lastReviewed') + tt.day; $('pToday').textContent = num(p) + t('aed'); $('pSales').textContent = num(tt.sales); $('pBuy').textContent = num(tt.purchases); }
+  else { $('pDay').textContent = t('profitToday'); $('pToday').textContent = t('noFigures'); }
   $('pMonth').textContent = num(mm.reduce((a, d) => a + (d.sales - d.purchases), 0));
   docs = dc.data; renderDocs(); loadChat('rChat', rest.id, false);
 }
 function renderDocs() {
   $('docList').innerHTML = docs.map(d => { const s = dState(d.expires_on); return `<div class="item"><i class="dot d-${s}"></i><div class="grow"><div>${esc(d.name)}</div><div class="meta">${esc(d.expires_on)} · ${dTxt(d.expires_on)}</div>
-    ${s !== 'ok' ? `<div class="row"><button class="btn sm pri" type="button" data-dmsg="${d.id}">${d.is_gas ? 'رسالة لشركة الغاز' : 'رسالة تذكير'}</button><button class="btn sm" type="button" data-drenew="${d.id}">جُدّدت</button></div>` : ''}</div></div>`; }).join('') || '<div class="empty">لا أوراق بعد.</div>';
+    ${s !== 'ok' ? `<div class="row"><button class="btn sm pri" type="button" data-dmsg="${d.id}">${d.is_gas ? t('gasMsg') : t('remindMsg')}</button><button class="btn sm" type="button" data-drenew="${d.id}">${t('renewed')}</button></div>` : ''}</div></div>`; }).join('') || `<div class="empty">${t('noDocs')}</div>`;
   const bad = docs.filter(d => dState(d.expires_on) === 'late'), soon = docs.filter(d => dState(d.expires_on) === 'soon'), top = bad[0] || soon[0];
-  $('docAlert').innerHTML = top ? `<div class="alert ${bad.length ? '' : 'w'}"><i class="dot d-${bad.length ? 'late' : 'soon'}"></i><div class="grow"><b>${esc(top.name)}: ${dTxt(top.expires_on)}</b><div class="meta">${bad.length ? bad.length + ' منتهية' : ''}${bad.length && soon.length ? ' · ' : ''}${soon.length ? soon.length + ' تنتهي قريبًا' : ''}</div></div><button class="btn sm" type="button" data-go="docs">عرض</button></div>` : '';
+  $('docAlert').innerHTML = top ? `<div class="alert ${bad.length ? '' : 'w'}"><i class="dot d-${bad.length ? 'late' : 'soon'}"></i><div class="grow"><b>${esc(top.name)}: ${dTxt(top.expires_on)}</b><div class="meta">${bad.length ? bad.length + t('expired') : ''}${bad.length && soon.length ? ' · ' : ''}${soon.length ? soon.length + t('soon') : ''}</div></div><button class="btn sm" type="button" data-go="docs">${t('view')}</button></div>` : '';
 }
 function docMessage(d) {
   const ended = dState(d.expires_on) === 'late';
-  return d.is_gas
-    ? `السلام عليكم،\nنحن ${rest.name}${rest.area ? ' (' + rest.area + ')' : ''}.\nشهادة سلامة تمديدات الغاز لدينا ${ended ? 'انتهت بتاريخ' : 'تنتهي بتاريخ'} ${d.expires_on}.\nنرجو تحديد موعد للفحص وإصدار الشهادة المجدّدة، وإفادتنا بالمستندات المطلوبة منّا.\nشكرًا لكم.`
-    : `تذكير: ${d.name} ${ended ? 'انتهت بتاريخ' : 'تنتهي بتاريخ'} ${d.expires_on}.\nالمطلوب: بدء إجراءات التجديد وإرسال النسخة الجديدة.`;
+  return d.is_gas ? t('gas')(rest.name, rest.area, ended, d.expires_on) : t('remind')(d.name, ended, d.expires_on);
 }
 $('rest').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) go('rest', b.dataset.go);
   if (b.dataset.dmsg) { $('docMsgText').textContent = docMessage(docs.find(d => d.id === b.dataset.dmsg)); $('docMsg').hidden = false; }
-  if (b.dataset.drenew && !b.parentElement.querySelector('.newexp')) b.insertAdjacentHTML('afterend', `<input class="newexp" type="date" aria-label="تاريخ الانتهاء الجديد"><button class="btn sm pri" type="button" data-dsave="${b.dataset.drenew}">حفظ</button>`);
-  if (b.dataset.dsave) { const v = b.parentElement.querySelector('.newexp').value; if (!v) return toast('اختر التاريخ الجديد');
-    const { error } = await SB.from('documents').update({ expires_on: v }).eq('id', b.dataset.dsave); if (error) return fail(error); $('docMsg').hidden = true; toast('حُدّثت الورقة'); loadRest(); } });
-$('copyMsg').onclick = async () => { try { await navigator.clipboard.writeText($('docMsgText').textContent); toast('نُسخت الرسالة'); } catch (e) { const r = document.createRange(); r.selectNodeContents($('docMsgText')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('اضغط نسخ من القائمة'); } };
+  if (b.dataset.drenew && !b.parentElement.querySelector('.newexp')) b.insertAdjacentHTML('afterend', `<input class="newexp" type="date" aria-label="${t('newExp')}"><button class="btn sm pri" type="button" data-dsave="${b.dataset.drenew}">${t('save')}</button>`);
+  if (b.dataset.dsave) { const v = b.parentElement.querySelector('.newexp').value; if (!v) return toast(t('tPickDate'));
+    const { error } = await SB.from('documents').update({ expires_on: v }).eq('id', b.dataset.dsave); if (error) return fail(error); $('docMsg').hidden = true; toast(t('tDocUpd')); loadRest(); } });
+$('copyMsg').onclick = async () => { try { await navigator.clipboard.writeText($('docMsgText').textContent); toast(t('tCopied')); } catch (e) { const r = document.createRange(); r.selectNodeContents($('docMsgText')); getSelection().removeAllRanges(); getSelection().addRange(r); toast(t('tCopyManual')); } };
 $('docForm').onsubmit = async e => { e.preventDefault(); const name = $('docName').value.trim();
-  const { error } = await SB.from('documents').insert({ restaurant_id: rest.id, name, expires_on: $('docExp').value, is_gas: /غاز/.test(name) });
-  if (error) return fail(error); $('docForm').reset(); toast('أُضيفت الورقة'); loadRest(); };
+  const { error } = await SB.from('documents').insert({ restaurant_id: rest.id, name, expires_on: $('docExp').value, is_gas: /غاز|gas/i.test(name) });
+  if (error) return fail(error); $('docForm').reset(); toast(t('tDocAdded')); loadRest(); };
 
 function shrink(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/jpeg', 0.75); }; im.onerror = rej; im.src = r.result; }; r.onerror = rej; r.readAsDataURL(file); }); }
 let shot = null;
-$('upFile').onchange = async () => { const f = $('upFile').files[0]; if (!f) return; try { shot = await shrink(f); $('upPrev').src = URL.createObjectURL(shot); $('upPrev').hidden = false; } catch (e) { fail(e, 'تعذّر فتح الصورة'); } };
-$('upForm').onsubmit = async e => { e.preventDefault(); if (!shot) return toast('التقط صورة أولًا');
-  $('upBtn').disabled = true; $('upBtn').textContent = 'جارٍ الإرسال…';
+$('upFile').onchange = async () => { const f = $('upFile').files[0]; if (!f) return; try { shot = await shrink(f); $('upPrev').src = URL.createObjectURL(shot); $('upPrev').hidden = false; } catch (e) { fail(e, t('tBadImg')); } };
+$('upForm').onsubmit = async e => { e.preventDefault(); if (!shot) return toast(t('tShootFirst'));
+  $('upBtn').disabled = true; $('upBtn').textContent = t('sending');
   const path = `${rest.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
   const up = await SB.storage.from('invoices').upload(path, shot, { contentType: 'image/jpeg' });
   let err = up.error;
   if (!err) err = (await SB.from('invoices').insert({ restaurant_id: rest.id, photo_path: path, kind: new FormData($('upForm')).get('kind'), note: $('upNote').value.trim() || null })).error;
-  $('upBtn').disabled = false; $('upBtn').textContent = 'إرسال';
-  if (err) return fail(err, 'لم تُرسل الصورة، تأكد من الإنترنت وحاول مجددًا');
-  shot = null; $('upForm').reset(); $('upPrev').hidden = true; toast('وصلت الصورة إلى قيدورا'); go('rest', 'home'); loadRest(); };
+  $('upBtn').disabled = false; $('upBtn').textContent = t('send');
+  if (err) return fail(err, t('tUpFail'));
+  shot = null; $('upForm').reset(); $('upPrev').hidden = true; toast(t('tSent')); go('rest', 'home'); loadRest(); };
 
 /* ---------- messages ---------- */
 async function loadChat(el, rid, asAdmin) {
   const { data, error } = await SB.from('messages').select('*').eq('restaurant_id', rid).order('created_at').limit(100);
   if (error) return fail(error);
-  const box = $(el); box.innerHTML = data.map(m => `<div class="msg ${m.from_admin === asAdmin ? 'me' : ''}">${esc(m.body)}<small>${m.from_admin ? 'قيدورا' : 'المطعم'} · ${esc(m.created_at.slice(0, 16).replace('T', ' '))}</small></div>`).join('') || '<div class="empty">لا رسائل بعد.</div>';
+  const box = $(el); box.innerHTML = data.map(m => `<div class="msg ${m.from_admin === asAdmin ? 'me' : ''}">${esc(m.body)}<small>${m.from_admin ? t('fromQ') : t('fromR')} · ${esc(m.created_at.slice(0, 16).replace('T', ' '))}</small></div>`).join('') || `<div class="empty">${t('noMsgs')}</div>`;
   box.scrollTop = box.scrollHeight;
 }
 $('rSend').onsubmit = async e => { e.preventDefault(); const { error } = await SB.from('messages').insert({ restaurant_id: rest.id, body: $('rText').value.trim(), from_admin: false }); if (error) return fail(error); $('rText').value = ''; loadChat('rChat', rest.id, false); };
@@ -306,37 +348,39 @@ async function loadAdmin() {
   rests = r.data; const rn = id => (rests.find(x => x.id === id) || {}).name || '';
   const urls = await Promise.all(inv.data.map(v => SB.storage.from('invoices').createSignedUrl(v.photo_path, 3600)));
   $('aInbox').innerHTML = inv.data.map((v, i) => `<form class="panel" data-inv="${v.id}">
-    <div class="row" style="margin:0 0 8px;justify-content:space-between"><strong>${esc(rn(v.restaurant_id))}</strong><span class="meta">${KIND[v.kind]} · ${esc(v.created_at.slice(0, 16).replace('T', ' '))}</span></div>
-    ${urls[i].data ? `<a href="${esc(urls[i].data.signedUrl)}" target="_blank" rel="noopener"><img class="shot" src="${esc(urls[i].data.signedUrl)}" alt="صورة المستند"></a>` : '<div class="empty">تعذّر تحميل الصورة</div>'}
-    ${v.note ? `<div class="meta" style="margin-top:6px">ملاحظة: ${esc(v.note)}</div>` : ''}
-    ${v.kind === 'purchase' ? `<div class="g2"><div><label>المورد</label><input name="supplier" value="${esc(v.supplier)}"></div><div><label>الرقم الضريبي للمورد</label><input name="supplier_trn" inputmode="numeric" value="${esc(v.supplier_trn)}"></div></div>
-    <div class="g2"><div><label>رقم الفاتورة</label><input name="invoice_no" value="${esc(v.invoice_no)}"></div><div><label>التاريخ</label><input name="invoice_date" type="date" value="${esc(v.invoice_date)}" required></div></div>
-    <div class="g2"><div><label>قبل الضريبة</label><input name="amount_ex_vat" type="number" step="0.01" value="${esc(v.amount_ex_vat)}"></div><div><label>الضريبة</label><input name="vat" type="number" step="0.01" value="${esc(v.vat)}"></div></div>`
-    : `<div><label>التاريخ</label><input name="invoice_date" type="date" value="${esc(v.invoice_date)}" required></div>`}
-    <label>${v.kind === 'purchase' ? 'الإجمالي' : 'إجمالي مبيعات اليوم'}</label><input name="total" type="number" step="0.01" value="${esc(v.total)}" required>
-    <div class="row"><button class="btn pri" type="submit">موافقة</button><input name="missing_reason" placeholder="ما الناقص؟ (للرفض)"><button class="btn" type="button" data-missing="${v.id}">إرجاع للمطعم</button></div>
-  </form>`).join('') || '<div class="panel empty">لا شيء بانتظارك.</div>';
+    <div class="row" style="margin:0 0 8px;justify-content:space-between"><strong>${esc(rn(v.restaurant_id))}</strong><span class="meta">${KIND(v.kind)} · ${esc(v.created_at.slice(0, 16).replace('T', ' '))}</span></div>
+    ${urls[i].data ? `<a href="${esc(urls[i].data.signedUrl)}" target="_blank" rel="noopener"><img class="shot" src="${esc(urls[i].data.signedUrl)}" alt=""></a>` : `<div class="empty">${t('noPhoto')}</div>`}
+    ${v.note ? `<div class="meta" style="margin-top:6px">${t('noteL')}${esc(v.note)}</div>` : ''}
+    ${v.kind === 'purchase' ? `<div class="g2"><div><label>${t('supplier')}</label><input name="supplier" value="${esc(v.supplier)}"></div><div><label>${t('trn')}</label><input name="supplier_trn" inputmode="numeric" value="${esc(v.supplier_trn)}"></div></div>
+    <div class="g2"><div><label>${t('invNo')}</label><input name="invoice_no" value="${esc(v.invoice_no)}"></div><div><label>${t('date')}</label><input name="invoice_date" type="date" value="${esc(v.invoice_date)}" required></div></div>
+    <div class="g2"><div><label>${t('exVat')}</label><input name="amount_ex_vat" type="number" step="0.01" value="${esc(v.amount_ex_vat)}"></div><div><label>${t('vat')}</label><input name="vat" type="number" step="0.01" value="${esc(v.vat)}"></div></div>`
+    : `<div><label>${t('date')}</label><input name="invoice_date" type="date" value="${esc(v.invoice_date)}" required></div>`}
+    <label>${v.kind === 'purchase' ? t('total') : t('dayTotal')}</label><input name="total" type="number" step="0.01" value="${esc(v.total)}" required>
+    <div class="row"><button class="btn pri" type="submit">${t('approve')}</button><input name="missing_reason" placeholder="${t('missingPh')}"><button class="btn" type="button" data-missing="${v.id}">${t('returnR')}</button></div>
+  </form>`).join('') || `<div class="panel empty">${t('nothingWaiting')}</div>`;
   $('aRests').innerHTML = rests.map(R => { const d = dc.data.filter(x => x.restaurant_id === R.id), late = d.filter(x => dState(x.expires_on) === 'late').length, soon = d.filter(x => dState(x.expires_on) === 'soon').length, pend = inv.data.filter(x => x.restaurant_id === R.id).length;
     return `<div class="panel"><h2>${esc(R.name)}</h2><div class="meta">${esc(R.area || '')}${R.owner_name ? ' · ' + esc(R.owner_name) : ''}</div>
-    <div style="margin-top:8px">رمز الربط: <span class="code">${esc(R.join_code)}</span></div>
-    <div class="meta" style="margin-top:6px">بانتظار المراجعة: ${pend} · أوراق منتهية: ${late} · تنتهي قريبًا: ${soon}</div></div>`; }).join('') || '<div class="empty">لا مطاعم بعد.</div>';
+    <div style="margin-top:8px">${t('joinCode')}<span class="code">${esc(R.join_code)}</span></div>
+    <div class="meta" style="margin-top:6px">${t('pending')}${pend}${t('docsLate')}${late}${t('docsSoon')}${soon}</div></div>`; }).join('') || `<div class="empty">${t('noRests')}</div>`;
   $('aPick').innerHTML = rests.map(R => `<option value="${R.id}">${esc(R.name)}</option>`).join('');
   if (rests.length) loadChat('aChat', $('aPick').value, true);
 }
 $('admin').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) go('admin', b.dataset.go);
-  if (b.dataset.missing) { const f = b.closest('form'), why = f.elements.missing_reason.value.trim(); if (!why) return toast('اكتب ما الناقص');
-    const { error } = await SB.from('invoices').update({ status: 'missing', missing_reason: why }).eq('id', b.dataset.missing); if (error) return fail(error); toast('أُرجعت للمطعم'); loadAdmin(); } });
+  if (b.dataset.missing) { const f = b.closest('form'), why = f.elements.missing_reason.value.trim(); if (!why) return toast(t('tWhyMissing'));
+    const { error } = await SB.from('invoices').update({ status: 'missing', missing_reason: why }).eq('id', b.dataset.missing); if (error) return fail(error); toast(t('tReturned')); loadAdmin(); } });
 $('admin').addEventListener('submit', async e => { const f = e.target.closest('[data-inv]'); if (!f) return; e.preventDefault();
   const fd = new FormData(f), row = { status: 'approved', missing_reason: null };
   ['supplier','supplier_trn','invoice_no','invoice_date','amount_ex_vat','vat','total'].forEach(k => { if (fd.has(k)) { const v = String(fd.get(k)).trim(); row[k] = v === '' ? null : v; } });
-  const { error } = await SB.from('invoices').update(row).eq('id', f.dataset.inv); if (error) return fail(error); toast('تمت الموافقة'); loadAdmin(); });
+  const { error } = await SB.from('invoices').update(row).eq('id', f.dataset.inv); if (error) return fail(error); toast(t('tApproved')); loadAdmin(); });
 $('newRest').onsubmit = async e => { e.preventDefault();
   const { data, error } = await SB.from('restaurants').insert({ name: $('nName').value.trim(), area: $('nArea').value.trim() || null, owner_name: $('nOwner').value.trim() || null }).select().single();
-  if (error) return fail(error); $('newRest').reset(); toast('رمز الربط: ' + data.join_code); loadAdmin(); };
+  if (error) return fail(error); $('newRest').reset(); toast(t('joinCode') + data.join_code); loadAdmin(); };
 $('aPick').onchange = () => loadChat('aChat', $('aPick').value, true);
 $('aSend').onsubmit = async e => { e.preventDefault(); const { error } = await SB.from('messages').insert({ restaurant_id: $('aPick').value, body: $('aText').value.trim(), from_admin: true }); if (error) return fail(error); $('aText').value = ''; loadChat('aChat', $('aPick').value, true); };
 
+$('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('qdr-lang', lang); } catch (e) {} applyLang(); if (rest && !$('rest').hidden) loadRest(); if (me && me.role === 'admin' && !$('admin').hidden) loadAdmin(); };
+applyLang();
 boot();
 }
 </script>
