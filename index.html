@@ -49,7 +49,7 @@ label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
 .eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px;font-size:13px;color:#a9b8d8}
 .eq b{display:block;font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
 .dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
-.d-ok{background:var(--good)}.d-soon{background:var(--warn)}.d-late{background:var(--bad)}
+.d-ok{background:var(--good)}.d-soon{background:var(--warn)}.d-late{background:var(--bad)}.d-none{background:var(--line);border:1px dashed var(--soft)}
 .shot{width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:var(--line)}
 .kind{display:flex;gap:8px}
 .kind label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink);background:var(--bg)}
@@ -118,7 +118,7 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
     <div data-v="home">
       <h1 id="rName"></h1><p class="sub" id="rArea"></p>
       <div id="docAlert"></div>
-      <div class="profit">
+      <div class="profit" id="profitCard">
         <div class="meta" style="color:#a9b8d8" id="pDay">ربح اليوم</div>
         <div class="big" id="pToday">—</div>
         <div class="eq"><div><span data-t="sales">المبيعات</span><b id="pSales">0</b></div><div><span data-t="purchases">المشتريات</span><b id="pBuy">0</b></div><div><span data-t="thisMonth">هذا الشهر</span><b id="pMonth">0</b></div></div>
@@ -223,7 +223,7 @@ const L = {
   profitToday:'ربح اليوم',lastReviewed:'آخر يوم مراجَع · ',noFigures:'لا أرقام بعد',sales:'المبيعات',purchases:'المشتريات',thisMonth:'هذا الشهر',profitNote:'من الفواتير وتقارير الكاشير بعد مراجعتها.',aed:' درهم',
   shootBtn:'📷 صوّر فاتورة',lastSent:'آخر ما أُرسل',nothingSent:'لم تُرسل أي صورة بعد.',shootH:'صوّر وأرسل',shootSub:'صوّر أي فاتورة أو تقرير إقفال الكاشير. صورة واضحة تكفي، ولا داعي لكتابة أي شيء.',kPurchase:'فاتورة مشتريات',kZ:'تقرير إقفال الكاشير',photo:'الصورة',note:'ملاحظة (اختياري)',notePh:'مثال: دُفعت كاش',send:'إرسال',sending:'جارٍ الإرسال…',
   docsH:'أوراقي',docsSub:'تنبيه قبل 30 يومًا من انتهاء أي ورقة.',readyMsg:'رسالة جاهزة',readyMsgSub:'انسخها وأرسلها بنفسك.',copyMsg:'نسخ الرسالة',addDoc:'أضف ورقة',docName:'اسم الورقة',docExp:'تاريخ الانتهاء',add:'إضافة',noDocs:'لا أوراق بعد.',gasMsg:'رسالة لشركة الغاز',remindMsg:'رسالة تذكير',renewed:'جُدّدت',save:'حفظ',newExp:'تاريخ الانتهاء الجديد',view:'عرض',expired:' منتهية',soon:' تنتهي قريبًا',
-  endedAgo:n=>`انتهت منذ ${n} ${n>=3&&n<=10?'أيام':'يومًا'}`,endsToday:'تنتهي اليوم',endsIn:n=>`تنتهي بعد ${n} ${n>=3&&n<=10?'أيام':'يومًا'}`,
+  endedAgo:n=>`انتهت منذ ${n} ${n>=3&&n<=10?'أيام':'يومًا'}`,endsToday:'تنتهي اليوم',noDate:'أضف تاريخ الانتهاء',addDate:'إضافة التاريخ',ownerCode:'رمز المالك والشركاء (يرون كل شيء)',staffCode:'رمز الكاشير والعمال (تصوير فقط)',endsIn:n=>`تنتهي بعد ${n} ${n>=3&&n<=10?'أيام':'يومًا'}`,
   msgsH:'رسائل مع قيدورا',msgPh:'اكتب رسالتك',noMsgs:'لا رسائل بعد.',fromQ:'قيدورا',fromR:'المطعم',
   navHome:'الرئيسية',navShoot:'تصوير',navMsgs:'الرسائل',navInv:'الفواتير',logout:'خروج',
   inboxH:'صندوق الفواتير',inboxSub:'املأ البيانات من الصورة ثم وافق. لا يظهر شيء في أرباح المطعم قبل موافقتك.',restsH:'المطاعم',newRest:'مطعم جديد',restName:'اسم المطعم',area:'المنطقة',owner:'صاحب المطعم',createRest:'إنشاء ورمز ربط',restaurant:'المطعم',replyPh:'ردّك',
@@ -248,7 +248,7 @@ const L = {
   profitToday:"Today's profit",lastReviewed:'Last reviewed day · ',noFigures:'No figures yet',sales:'Sales',purchases:'Purchases',thisMonth:'This month',profitNote:'From invoices and cashier reports after review.',aed:' AED',
   shootBtn:'📷 Photo an invoice',lastSent:'Recently sent',nothingSent:'No photos sent yet.',shootH:'Take a photo and send',shootSub:'Photo any invoice or the cashier closing report. One clear photo is enough. No typing needed.',kPurchase:'Purchase invoice',kZ:'Cashier closing report (Z)',photo:'Photo',note:'Note (optional)',notePh:'e.g. paid in cash',send:'Send',sending:'Sending…',
   docsH:'My documents',docsSub:'Alert 30 days before any document expires.',readyMsg:'Ready message',readyMsgSub:'Copy it and send it yourself.',copyMsg:'Copy message',addDoc:'Add a document',docName:'Document name',docExp:'Expiry date',add:'Add',noDocs:'No documents yet.',gasMsg:'Message to gas company',remindMsg:'Reminder message',renewed:'Renewed',save:'Save',newExp:'New expiry date',view:'View',expired:' expired',soon:' expiring soon',
-  endedAgo:n=>`Expired ${n} day${n===1?'':'s'} ago`,endsToday:'Expires today',endsIn:n=>`Expires in ${n} day${n===1?'':'s'}`,
+  endedAgo:n=>`Expired ${n} day${n===1?'':'s'} ago`,endsToday:'Expires today',noDate:'Add the expiry date',addDate:'Add date',ownerCode:'Owner & partners code (see everything)',staffCode:'Cashier & staff code (photos only)',endsIn:n=>`Expires in ${n} day${n===1?'':'s'}`,
   msgsH:'Messages with Qaydora',msgPh:'Type your message',noMsgs:'No messages yet.',fromQ:'Qaydora',fromR:'Restaurant',
   navHome:'Home',navShoot:'Photo',navMsgs:'Messages',navInv:'Invoices',logout:'Sign out',
   inboxH:'Invoice inbox',inboxSub:"Fill in the details from the photo, then approve. Nothing reaches the restaurant's profit before you approve.",restsH:'Restaurants',newRest:'New restaurant',restName:'Restaurant name',area:'Area',owner:'Owner',createRest:'Create with link code',restaurant:'Restaurant',replyPh:'Your reply',
@@ -322,8 +322,8 @@ $('joinForm').onsubmit = async e => { e.preventDefault();
 
 /* ---------- restaurant side ---------- */
 const dLeft = d => Math.round((new Date(d) - new Date(today())) / 864e5);
-const dState = d => { const x = dLeft(d); return x < 0 ? 'late' : x <= 30 ? 'soon' : 'ok'; };
-const dTxt = d => { const x = dLeft(d); return x < 0 ? t('endedAgo')(-x) : x === 0 ? t('endsToday') : t('endsIn')(x); };
+const dState = d => { if (!d) return 'none'; const x = dLeft(d); return x < 0 ? 'late' : x <= 30 ? 'soon' : 'ok'; };
+const dTxt = d => { if (!d) return t('noDate'); const x = dLeft(d); return x < 0 ? t('endedAgo')(-x) : x === 0 ? t('endsToday') : t('endsIn')(x); };
 let docs = [];
 const docName = d => (lang === 'en' && d.name_en) ? d.name_en : d.name;
 
@@ -341,11 +341,11 @@ async function loadRest() {
   if (tt) { const p = tt.sales - tt.purchases; $('pDay').textContent = tt.day === today() ? t('profitToday') : t('lastReviewed') + tt.day; $('pToday').textContent = num(p) + t('aed'); $('pSales').textContent = num(tt.sales); $('pBuy').textContent = num(tt.purchases); }
   else { $('pDay').textContent = t('profitToday'); $('pToday').textContent = t('noFigures'); }
   $('pMonth').textContent = num(mm.reduce((a, d) => a + (d.sales - d.purchases), 0));
-  docs = dc.data; renderDocs(); loadChat('rChat', rest.id, false);
+  docs = dc.data; $('profitCard').hidden = !(me && me.role === 'owner'); renderDocs(); loadChat('rChat', rest.id, false);
 }
 function renderDocs() {
-  $('docList').innerHTML = docs.map(d => { const s = dState(d.expires_on); return `<div class="item"><i class="dot d-${s}"></i><div class="grow"><div>${esc(docName(d))}</div><div class="meta">${esc(d.expires_on)} · ${dTxt(d.expires_on)}</div>
-    ${s !== 'ok' ? `<div class="row"><button class="btn sm pri" type="button" data-dmsg="${d.id}">${d.is_gas ? t('gasMsg') : t('remindMsg')}</button><button class="btn sm" type="button" data-drenew="${d.id}">${t('renewed')}</button></div>` : ''}</div></div>`; }).join('') || `<div class="empty">${t('noDocs')}</div>`;
+  $('docList').innerHTML = docs.map(d => { const s = dState(d.expires_on); return `<div class="item"><i class="dot d-${s}"></i><div class="grow"><div>${esc(docName(d))}</div><div class="meta">${d.expires_on ? esc(d.expires_on) + ' · ' : ''}${dTxt(d.expires_on)}</div>
+    ${s === 'none' ? `<div class="row"><button class="btn sm pri" type="button" data-drenew="${d.id}">${t('addDate')}</button></div>` : s !== 'ok' ? `<div class="row"><button class="btn sm pri" type="button" data-dmsg="${d.id}">${d.is_gas ? t('gasMsg') : t('remindMsg')}</button><button class="btn sm" type="button" data-drenew="${d.id}">${t('renewed')}</button></div>` : ''}</div></div>`; }).join('') || `<div class="empty">${t('noDocs')}</div>`;
   const bad = docs.filter(d => dState(d.expires_on) === 'late'), soon = docs.filter(d => dState(d.expires_on) === 'soon'), top = bad[0] || soon[0];
   $('docAlert').innerHTML = top ? `<div class="alert ${bad.length ? '' : 'w'}"><i class="dot d-${bad.length ? 'late' : 'soon'}"></i><div class="grow"><b>${esc(docName(top))}: ${dTxt(top.expires_on)}</b><div class="meta">${bad.length ? bad.length + t('expired') : ''}${bad.length && soon.length ? ' · ' : ''}${soon.length ? soon.length + t('soon') : ''}</div></div><button class="btn sm" type="button" data-go="docs">${t('view')}</button></div>` : '';
 }
@@ -418,7 +418,7 @@ async function loadAdmin() {
   </form>`).join('') || `<div class="panel empty">${t('nothingWaiting')}</div>`;
   $('aRests').innerHTML = rests.map(R => { const d = dc.data.filter(x => x.restaurant_id === R.id), late = d.filter(x => dState(x.expires_on) === 'late').length, soon = d.filter(x => dState(x.expires_on) === 'soon').length, pend = inv.data.filter(x => x.restaurant_id === R.id).length;
     return `<div class="panel"><h2>${esc(R.name)}</h2><div class="meta">${esc(R.area || '')}${R.owner_name ? ' · ' + esc(R.owner_name) : ''}</div>
-    <div style="margin-top:8px">${t('joinCode')}<span class="code">${esc(R.join_code)}</span></div>
+    <div class="g2" style="margin-top:8px"><div><div class="meta">${t('ownerCode')}</div><span class="code">${esc(R.owner_code || '')}</span></div><div><div class="meta">${t('staffCode')}</div><span class="code">${esc(R.join_code)}</span></div></div>
     <div class="meta" style="margin-top:6px">${t('pending')}${pend}${t('docsLate')}${late}${t('docsSoon')}${soon}</div>
     <label class="sw" style="margin:6px 0 0;color:var(--ink)"><span>${t('autoRestaurant')}</span><input type="checkbox" data-rauto="${R.id}" ${R.auto_read ? 'checked' : ''}></label>
     <label class="sw" style="margin:0;color:var(--ink)"><span>${t('vatReg')}</span><input type="checkbox" data-rvat="${R.id}" ${R.vat_registered ? 'checked' : ''}></label></div>`; }).join('') || `<div class="empty">${t('noRests')}</div>`;
@@ -452,7 +452,7 @@ $('admin').addEventListener('submit', async e => { const f = e.target.closest('[
   const { error } = await SB.from('invoices').update(row).eq('id', f.dataset.inv); if (error) return fail(error); toast(t('tApproved')); loadAdmin(); });
 $('newRest').onsubmit = async e => { e.preventDefault();
   const { data, error } = await SB.from('restaurants').insert({ name: $('nName').value.trim(), area: $('nArea').value.trim() || null, owner_name: $('nOwner').value.trim() || null }).select().single();
-  if (error) return fail(error); $('newRest').reset(); toast(t('joinCode') + data.join_code); loadAdmin(); };
+  if (error) return fail(error); $('newRest').reset(); toast(t('ownerCode') + ': ' + data.owner_code + ' · ' + t('staffCode') + ': ' + data.join_code); loadAdmin(); };
 $('aPick').onchange = () => loadChat('aChat', $('aPick').value, true);
 $('aSend').onsubmit = async e => { e.preventDefault(); const { error } = await SB.from('messages').insert({ restaurant_id: $('aPick').value, body: $('aText').value.trim(), from_admin: true }); if (error) return fail(error); $('aText').value = ''; loadChat('aChat', $('aPick').value, true); };
 
