@@ -170,6 +170,12 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       <p class="sub" data-t="inboxSub">املأ البيانات من الصورة ثم وافق. لا يظهر شيء في أرباح المطعم قبل موافقتك.</p>
       <div class="panel" style="margin-top:14px"><label class="sw" style="margin:0;color:var(--ink)"><span><strong data-t="autoReadH">القراءة الآلية للفواتير</strong><br><span class="meta" data-t="autoReadSub">عند التشغيل تُقرأ كل فاتورة تصل وتُملأ بياناتها، وتراجعها أنت. عند الإيقاف تملؤها بنفسك.</span></span><input type="checkbox" id="autoAll"></label></div>
       <div id="aInbox"></div>
+      <div class="panel" style="margin-top:14px"><h2 data-t="expH">تصدير الفواتير</h2>
+        <p class="sub" data-t="expSub">ملف Excel / CSV للفواتير وتقارير الكاشير الموافَق عليها. يُفتح في Excel وGoogle Sheets ويُستورد في Zoho أو Odoo.</p>
+        <label for="xRest" data-t="restaurant">المطعم</label><select id="xRest"></select>
+        <div class="g2"><div><label for="xFrom" data-t="from">من</label><input id="xFrom" type="date"></div><div><label for="xTo" data-t="to">إلى</label><input id="xTo" type="date"></div></div>
+        <button class="btn pri" type="button" id="xBtn" style="margin-top:12px" data-t="expBtn">تنزيل الملف</button>
+      </div>
     </div>
     <div data-v="rests" hidden>
       <h1 data-t="restsH">المطاعم</h1>
@@ -229,7 +235,7 @@ const L = {
   inboxH:'صندوق الفواتير',inboxSub:'املأ البيانات من الصورة ثم وافق. لا يظهر شيء في أرباح المطعم قبل موافقتك.',restsH:'المطاعم',newRest:'مطعم جديد',restName:'اسم المطعم',area:'المنطقة',owner:'صاحب المطعم',createRest:'إنشاء ورمز ربط',restaurant:'المطعم',replyPh:'ردّك',
   supplier:'المورد',trn:'الرقم الضريبي للمورد',invNo:'رقم الفاتورة',date:'التاريخ',exVat:'قبل الضريبة',vat:'الضريبة',total:'الإجمالي',dayTotal:'إجمالي مبيعات اليوم',approve:'موافقة',missingPh:'ما الناقص؟ (للرفض)',returnR:'إرجاع للمطعم',noteL:'ملاحظة: ',noPhoto:'تعذّر تحميل الصورة',nothingWaiting:'لا شيء بانتظارك.',joinCode:'رمز الربط: ',pending:'بانتظار المراجعة: ',docsLate:' · أوراق منتهية: ',docsSoon:' · تنتهي قريبًا: ',noRests:'لا مطاعم بعد.',
   st:{uploaded:'بانتظار المراجعة',read:'قيد المراجعة',approved:'تمّت المراجعة',missing:'تنقصها معلومة'},
-  docSent:'مستند مُرسل',vatH:'إقرار ضريبة القيمة المضافة',vatSub:'مسودة للتجربة والمقارنة. تُحسب من المستندات الموافَق عليها فقط. لا تُقدَّم لأي جهة.',navVat:'الضريبة',restTrn:'الرقم الضريبي للمطعم',emirate:'الإمارة',firstQ:'بداية الفترات الضريبية (حسب شهادة التسجيل)',saveProfile:'حفظ بيانات المطعم',period:'الفترة الضريبية',
+  docSent:'مستند مُرسل',expH:'تصدير الفواتير',expSub:'ملف Excel / CSV للفواتير وتقارير الكاشير الموافَق عليها. يُفتح في Excel وGoogle Sheets ويُستورد في Zoho أو Odoo.',from:'من',to:'إلى',expBtn:'تنزيل الملف',expNone:'لا توجد مستندات موافَق عليها في هذه الفترة',expDone:n=>'تم تصدير '+n+' مستند',vatH:'إقرار ضريبة القيمة المضافة',vatSub:'مسودة للتجربة والمقارنة. تُحسب من المستندات الموافَق عليها فقط. لا تُقدَّم لأي جهة.',navVat:'الضريبة',restTrn:'الرقم الضريبي للمطعم',emirate:'الإمارة',firstQ:'بداية الفترات الضريبية (حسب شهادة التسجيل)',saveProfile:'حفظ بيانات المطعم',period:'الفترة الضريبية',
   em:{abu_dhabi:'أبوظبي',dubai:'دبي',sharjah:'الشارقة',ajman:'عجمان',umm_al_quwain:'أم القيوين',ras_al_khaimah:'رأس الخيمة',fujairah:'الفجيرة'},
   qStart:m=>['يناير / أبريل / يوليو / أكتوبر','فبراير / مايو / أغسطس / نوفمبر','مارس / يونيو / سبتمبر / ديسمبر'][m-1],
   vBox:'البند',vDesc:'الوصف',vAmt:'المبلغ (درهم)',vVat:'الضريبة (درهم)',
@@ -254,7 +260,7 @@ const L = {
   inboxH:'Invoice inbox',inboxSub:"Fill in the details from the photo, then approve. Nothing reaches the restaurant's profit before you approve.",restsH:'Restaurants',newRest:'New restaurant',restName:'Restaurant name',area:'Area',owner:'Owner',createRest:'Create with link code',restaurant:'Restaurant',replyPh:'Your reply',
   supplier:'Supplier',trn:'Supplier TRN',invNo:'Invoice no.',date:'Date',exVat:'Before VAT',vat:'VAT',total:'Total',dayTotal:"Day's total sales",approve:'Approve',missingPh:"What's missing? (to return)",returnR:'Return to restaurant',noteL:'Note: ',noPhoto:'Could not load the photo',nothingWaiting:'Nothing waiting for you.',joinCode:'Link code: ',pending:'Waiting for review: ',docsLate:' · Expired documents: ',docsSoon:' · Expiring soon: ',noRests:'No restaurants yet.',
   st:{uploaded:'Waiting for review',read:'Under review',approved:'Reviewed',missing:'Missing information'},
-  docSent:'Document sent',vatH:'VAT return',vatSub:'Draft for testing and comparison. Built only from approved documents. Not submitted anywhere.',navVat:'VAT',restTrn:'Restaurant TRN',emirate:'Emirate',firstQ:'Tax periods start (as on the VAT certificate)',saveProfile:'Save restaurant details',period:'Tax period',
+  docSent:'Document sent',expH:'Export invoices',expSub:'Excel / CSV file of approved invoices and cashier reports. Opens in Excel and Google Sheets, and imports into Zoho or Odoo.',from:'From',to:'To',expBtn:'Download file',expNone:'No approved documents in this period',expDone:n=>n+' document(s) exported',vatH:'VAT return',vatSub:'Draft for testing and comparison. Built only from approved documents. Not submitted anywhere.',navVat:'VAT',restTrn:'Restaurant TRN',emirate:'Emirate',firstQ:'Tax periods start (as on the VAT certificate)',saveProfile:'Save restaurant details',period:'Tax period',
   em:{abu_dhabi:'Abu Dhabi',dubai:'Dubai',sharjah:'Sharjah',ajman:'Ajman',umm_al_quwain:'Umm Al Quwain',ras_al_khaimah:'Ras Al Khaimah',fujairah:'Fujairah'},
   qStart:m=>['Jan / Apr / Jul / Oct','Feb / May / Aug / Nov','Mar / Jun / Sep / Dec'][m-1],
   vBox:'Box',vDesc:'Description',vAmt:'Amount (AED)',vVat:'VAT (AED)',
@@ -424,7 +430,7 @@ async function loadAdmin() {
     <label class="sw" style="margin:0;color:var(--ink)"><span>${t('vatReg')}</span><input type="checkbox" data-rvat="${R.id}" ${R.vat_registered ? 'checked' : ''}></label></div>`; }).join('') || `<div class="empty">${t('noRests')}</div>`;
   $('aPick').innerHTML = rests.map(R => `<option value="${R.id}">${esc(R.name)}</option>`).join('');
   if (rests.length) loadChat('aChat', $('aPick').value, true);
-  fillVatForm();
+  fillVatForm(); fillExport();
 }
 $('admin').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) go('admin', b.dataset.go);
@@ -535,6 +541,28 @@ $('admin').addEventListener('click', e => { if (e.target.id !== 'vCsv') return;
   const csv = '﻿' + vatRows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = 'VAT-' + ($('vPeriod').value.split('|')[0] || 'period') + '.csv'; document.body.appendChild(a); a.click(); a.remove(); });
+
+/* ---------- export ---------- */
+function fillExport() {
+  const sel = $('xRest'), keep = sel.value;
+  sel.innerHTML = rests.map(R => `<option value="${R.id}">${esc(R.name)}</option>`).join('');
+  if (keep && rests.some(R => R.id === keep)) sel.value = keep;
+  if (!$('xFrom').value) { const d = new Date(); $('xFrom').value = ymd(new Date(d.getFullYear(), d.getMonth(), 1)); $('xTo').value = ymd(new Date(d.getFullYear(), d.getMonth() + 1, 0)); }
+}
+$('xBtn').onclick = async () => {
+  const R = rests.find(x => x.id === $('xRest').value); if (!R) return;
+  const from = $('xFrom').value, to = $('xTo').value;
+  let q = SB.from('invoices').select('kind,supplier,supplier_trn,invoice_no,invoice_date,amount_ex_vat,vat,total,note,created_at').eq('restaurant_id', R.id).eq('status', 'approved').order('invoice_date');
+  if (from) q = q.gte('invoice_date', from); if (to) q = q.lte('invoice_date', to);
+  const { data, error } = await q; if (error) return fail(error);
+  if (!data.length) return toast(t('expNone'));
+  const ex = v => v.amount_ex_vat != null ? +v.amount_ex_vat : (+v.total || 0) - (+v.vat || 0);
+  const rows = [['Date', 'Type', 'Supplier', 'Supplier TRN', 'Invoice No', 'Amount before VAT (AED)', 'VAT (AED)', 'Total (AED)', 'VAT recoverable (valid TRN)', 'Note', 'Received on']]
+    .concat(data.map(v => [v.invoice_date || '', v.kind === 'z_report' ? 'Sales - cashier report' : 'Purchase', v.supplier || '', v.supplier_trn || '', v.invoice_no || '', r2(ex(v)), r2(v.vat), r2(v.total), v.kind === 'purchase' && +v.vat > 0 && /^\d{15}$/.test(String(v.supplier_trn || '')) ? 'Yes' : 'No', v.note || '', (v.created_at || '').slice(0, 10)]));
+  const csv = '﻿' + rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'Qaydora-' + R.name.replace(/[^\w؀-ۿ-]+/g, '-') + '-' + (from || 'all') + '-' + (to || '') + '.csv';
+  document.body.appendChild(a); a.click(); a.remove(); toast(t('expDone')(data.length)); };
 
 $('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('qdr-lang', lang); } catch (e) {} applyLang(); if (rest && !$('rest').hidden) loadRest(); if (me && me.role === 'admin' && !$('admin').hidden) loadAdmin(); };
 applyLang();
