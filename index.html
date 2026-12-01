@@ -223,6 +223,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n => Math.round(+n || 0).toLocaleString('en-US');
 const uaeTime = s => { try { return new Date(s).toLocaleString('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).replace(',', ''); } catch (e) { return String(s).slice(0, 16).replace('T', ' '); } };
+const uaeDate = s => s ? uaeTime(s).slice(0, 10) : '';
 const today = () => new Date().toLocaleDateString('en-CA');
 
 const L = {
@@ -344,7 +345,7 @@ async function loadRest() {
     SB.from('documents').select('*').eq('restaurant_id', rest.id).order('expires_on')
   ]);
   if (inv.error || dp.error || dc.error) return fail(inv.error || dp.error || dc.error);
-  $('rLast').innerHTML = inv.data.map(v => `<div class="item"><div class="grow"><div>${v.status === 'uploaded' || v.status === 'read' ? t('docSent') : KIND(v.kind)}${v.supplier ? ' · ' + esc(v.supplier) : ''}</div><div class="meta">${esc(v.created_at.slice(0, 10))}${v.total ? ' · ' + num(v.total) + t('aed') : ''}${v.missing_reason ? ' · ' + esc(v.missing_reason) : ''}</div></div><span class="st ${STC[v.status]}">${stL(v.status)}</span></div>`).join('') || `<div class="empty">${t('nothingSent')}</div>`;
+  $('rLast').innerHTML = inv.data.map(v => `<div class="item"><div class="grow"><div>${v.status === 'uploaded' || v.status === 'read' ? t('docSent') : KIND(v.kind)}${v.supplier ? ' · ' + esc(v.supplier) : ''}</div><div class="meta">${esc(uaeDate(v.created_at))}${v.total ? ' · ' + num(v.total) + t('aed') : ''}${v.missing_reason ? ' · ' + esc(v.missing_reason) : ''}</div></div><span class="st ${STC[v.status]}">${stL(v.status)}</span></div>`).join('') || `<div class="empty">${t('nothingSent')}</div>`;
   const tt = dp.data[0], month = today().slice(0, 7), mm = dp.data.filter(d => d.day.startsWith(month));
   if (tt) { const p = tt.sales - tt.purchases; $('pDay').textContent = tt.day === today() ? t('profitToday') : t('lastReviewed') + tt.day; $('pToday').textContent = num(p) + t('aed'); $('pSales').textContent = num(tt.sales); $('pBuy').textContent = num(tt.purchases); }
   else { $('pDay').textContent = t('profitToday'); $('pToday').textContent = t('noFigures'); }
@@ -503,7 +504,7 @@ async function runVat() {
   const [from, to, due] = $('vPeriod').value.split('|');
   const { data, error } = await SB.from('invoices').select('id,kind,status,supplier,supplier_trn,invoice_no,invoice_date,amount_ex_vat,vat,total,created_at').eq('restaurant_id', R.id);
   if (error) return fail(error);
-  const inP = v => v.invoice_date ? (v.invoice_date >= from && v.invoice_date <= to) : (v.created_at.slice(0, 10) >= from && v.created_at.slice(0, 10) <= to);
+  const inP = v => v.invoice_date ? (v.invoice_date >= from && v.invoice_date <= to) : (uaeDate(v.created_at) >= from && uaeDate(v.created_at) <= to);
   const rows = data.filter(inP), ok = rows.filter(v => v.status === 'approved'), pending = rows.filter(v => v.status !== 'approved');
   const ex = v => v.amount_ex_vat != null ? +v.amount_ex_vat : (+v.total || 0) - (+v.vat || 0);
   const sales = ok.filter(v => v.kind === 'z_report'), buys = ok.filter(v => v.kind === 'purchase');
@@ -560,7 +561,7 @@ $('xBtn').onclick = async () => {
   if (!data.length) return toast(t('expNone'));
   const ex = v => v.amount_ex_vat != null ? +v.amount_ex_vat : (+v.total || 0) - (+v.vat || 0);
   const rows = [['Date', 'Type', 'Supplier', 'Supplier TRN', 'Invoice No', 'Amount before VAT (AED)', 'VAT (AED)', 'Total (AED)', 'VAT recoverable (valid TRN)', 'Note', 'Received on']]
-    .concat(data.map(v => [v.invoice_date || '', v.kind === 'z_report' ? 'Sales - cashier report' : 'Purchase', v.supplier || '', v.supplier_trn || '', v.invoice_no || '', r2(ex(v)), r2(v.vat), r2(v.total), v.kind === 'purchase' && +v.vat > 0 && /^\d{15}$/.test(String(v.supplier_trn || '')) ? 'Yes' : 'No', v.note || '', (v.created_at || '').slice(0, 10)]));
+    .concat(data.map(v => [v.invoice_date || '', v.kind === 'z_report' ? 'Sales - cashier report' : 'Purchase', v.supplier || '', v.supplier_trn || '', v.invoice_no || '', r2(ex(v)), r2(v.vat), r2(v.total), v.kind === 'purchase' && +v.vat > 0 && /^\d{15}$/.test(String(v.supplier_trn || '')) ? 'Yes' : 'No', v.note || '', uaeDate(v.created_at)]));
   const csv = '﻿' + rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = 'Qaydora-' + R.name.replace(/[^\w؀-ۿ-]+/g, '-') + '-' + (from || 'all') + '-' + (to || '') + '.csv';
