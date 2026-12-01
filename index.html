@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1630">
 <title>قيدورا للمطاعم</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Qaydora restaurant app, live version (Supabase). Phone first. */
-:root{--bg:#ffffff;--ink:#0b1630;--soft:#5a6680;--line:#dfe5f0;--panel:#f4f7fc;--blue:#0a7cff;--navy:#0b1630;--good:#14a05a;--warn:#c98400;--bad:#e5484d;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#e8eefc;--soft:#9aa8c4;--line:#24304a;--panel:#121b2e;color-scheme:dark}}
+:root{--bg:#ffffff;--ink:#0b1630;--soft:#5a6680;--line:#dfe5f0;--panel:#f4f7fc;--blue:#0a7cff;--blueTxt:#0057c2;--navy:#0b1630;--good:#14a05a;--warn:#c98400;--bad:#e5484d;--goodTxt:#0b6e3d;--warnTxt:#8a5a00;--badTxt:#b42318;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#e8eefc;--soft:#9aa8c4;--line:#24304a;--panel:#121b2e;--blueTxt:#6fb1ff;--goodTxt:#4fd98f;--warnTxt:#f2b84b;--badTxt:#ff8a8d;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(16px,4vw);padding-top:calc(12px + env(safe-area-inset-top,0px));background:var(--navy);color:#fff}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700}
-.logo{width:32px;height:32px;border-radius:8px;background:var(--blue);display:grid;place-items:center}
+.logo{flex:none;width:32px;height:32px;border-radius:8px;background:var(--blue);display:grid;place-items:center}
 .who{font-size:14px;color:#c9d4ea;display:inline-block;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .top>div:last-child{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .wrap{max-width:1000px;margin:0 auto;padding:18px max(16px,4vw) 96px}
@@ -36,13 +37,13 @@ label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
 .grow{flex:1}
 .meta{font-size:13px;color:var(--soft)}
 .st{font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;font-weight:500}
-.s-new{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
-.s-ok{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
-.s-miss{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.s-new{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warnTxt)}
+.s-ok{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--goodTxt)}
+.s-miss{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--badTxt)}
 .empty{color:var(--soft);text-align:center;padding:14px 0}
 .nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 .nav button{flex:1;min-height:48px;border:0;background:none;cursor:pointer;font-size:13px;color:var(--soft);border-radius:10px}
-.nav button[aria-current=true]{color:var(--blue);font-weight:700;background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.nav button[aria-current=true]{color:var(--blueTxt);font-weight:700;background:color-mix(in srgb,var(--blue) 9%,transparent)}
 .alert{display:flex;gap:10px;align-items:center;border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);background:color-mix(in srgb,var(--bad) 10%,transparent)}
 .alert.w{border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent)}
 .profit{border-radius:16px;padding:18px 20px;margin:14px 0;background:var(--navy);color:#fff}
@@ -58,27 +59,28 @@ label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
 .kind label:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);font-weight:700}
 .chat{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto}
 .msg{max-width:82%;padding:8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
-.msg.me{align-self:flex-start;background:var(--blue);color:#fff;border-color:var(--blue)}
+.msg.me{align-self:flex-start;background:#0062d6;color:#fff;border-color:#0062d6}
 .msg small{display:block;opacity:.75;font-size:12px}
+.msg.me small{opacity:1;color:#e6efff}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .row input{flex:1}
 .code{font-family:ui-monospace,monospace;font-size:20px;letter-spacing:2px;font-weight:700}
 pre.msgbox{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px}
-.toast{position:fixed;inset-inline:0;bottom:84px;margin:auto;width:max-content;max-width:90vw;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;max-width:90vw;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
-@media(max-width:560px){.who{display:none}.top{padding-block:10px}.top .btn.sm{min-height:36px;padding:2px 10px;font-size:13px}}
+@media(max-width:560px){#brandTxt{display:none}.who{max-width:34vw}.top{padding-block:10px}.top .btn.sm{min-height:40px;padding:2px 10px;font-size:13px}}
 .tip{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft);background:color-mix(in srgb,var(--blue) 8%,transparent);border-radius:10px;padding:10px 12px;margin-top:12px}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
 .sw input{width:46px;height:26px;min-height:0;appearance:none;-webkit-appearance:none;border-radius:999px;background:var(--line);position:relative;cursor:pointer;border:0;padding:0;flex:none}
 .sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
 .sw input:checked{background:var(--good)}
 .sw input:checked::after{inset-inline-start:23px}
-.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-weight:500}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blueTxt);font-weight:500}
 table.vat{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 table.vat th,table.vat td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
 table.vat td.n,table.vat th.n{text-align:end;white-space:nowrap}
 table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
-.box{display:inline-block;min-width:34px;font-size:12px;font-weight:700;color:var(--blue)}
+.box{display:inline-block;min-width:34px;font-size:12px;font-weight:700;color:var(--blueTxt)}
 .warn{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--ink)}
 .scroll{overflow-x:auto}
 [hidden]{display:none!important}
@@ -87,7 +89,7 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 <body>
 <header class="top">
   <div class="brand"><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3" fill="#fff"/><path d="M8.5 13l2.5 2.5L16 10" stroke="#0a7cff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="brandTxt">Qaydora · قيدورا</span></div>
-  <div><span class="who" id="who"></span> <button class="btn sm" id="langBtn" type="button" style="background:transparent;color:#fff;border-color:#3b4a6b" aria-label="Language">English</button> <button class="btn sm" id="out" type="button" hidden style="background:transparent;color:#fff;border-color:#3b4a6b" data-t="logout">خروج</button></div>
+  <div><span class="who" id="who" dir="auto"></span> <button class="btn sm" id="langBtn" type="button" lang="en" style="background:transparent;color:#fff;border-color:#3b4a6b">English</button> <button class="btn sm" id="out" type="button" hidden style="background:transparent;color:#fff;border-color:#3b4a6b" data-t="logout">خروج</button></div>
 </header>
 
 <!-- AUTH -->
@@ -107,8 +109,8 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
   <h1 data-t="joinH">اربط حسابك بالمطعم</h1>
   <p class="sub" data-t="joinSub">أدخل رمز المطعم الذي أعطاك إياه قيدورا.</p>
   <form id="joinForm" class="panel" style="margin-top:14px">
-    <label for="jCode" data-t="code">رمز المطعم</label><input id="jCode" required autocapitalize="characters" data-tp="codePh" placeholder="مثال: QDR001">
-    <label for="jName" data-t="yourName">اسمك</label><input id="jName" required data-tp="namePh" placeholder="مثال: رشيد – كاشير">
+    <label for="jCode" data-t="code">رمز المطعم</label><input id="jCode" dir="ltr" required autocapitalize="characters" autocomplete="off" data-tp="codePh" placeholder="مثال: QDR001">
+    <label for="jName" data-t="yourName">اسمك</label><input id="jName" dir="auto" required data-tp="namePh" placeholder="مثال: رشيد – كاشير">
     <button class="btn pri" type="submit" style="width:100%;margin-top:14px" data-t="link">ربط</button>
   </form>
 </section>
@@ -117,7 +119,7 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 <section id="rest" hidden>
   <div class="wrap">
     <div data-v="home">
-      <h1 id="rName"></h1><p class="sub" id="rArea"></p>
+      <h1 id="rName" dir="auto"></h1><p class="sub" id="rArea" dir="auto"></p>
       <div id="docAlert"></div>
       <div class="profit" id="profitCard">
         <div class="meta" style="color:#a9b8d8" id="pDay">ربح اليوم</div>
@@ -134,8 +136,8 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       <form class="panel" id="upForm" style="margin-top:14px">
         <div class="tip"><span aria-hidden="true">💡</span><span data-t="photoTip">قرّب الهاتف حتى تملأ الفاتورة الشاشة، في مكان مضاء، ومن دون ظل.</span></div>
         <label for="upFile" data-t="photo">الصورة</label><input id="upFile" type="file" accept="image/*" capture="environment" required>
-        <img id="upPrev" class="shot" alt="معاينة الصورة" hidden style="margin-top:10px">
-        <label for="upNote" data-t="note">ملاحظة (اختياري)</label><input id="upNote" data-tp="notePh" placeholder="مثال: دُفعت كاش">
+        <img id="upPrev" class="shot" alt="معاينة الصورة" data-talt="prevAlt" hidden style="margin-top:10px">
+        <label for="upNote" data-t="note">ملاحظة (اختياري)</label><input id="upNote" dir="auto" data-tp="notePh" placeholder="مثال: دُفعت كاش">
         <button class="btn pri" id="upBtn" type="submit" style="width:100%;margin-top:14px" data-t="send">إرسال</button>
       </form>
     </div>
@@ -143,23 +145,23 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       <h1 data-t="docsH">أوراقي</h1>
       <p class="sub" data-t="docsSub">تنبيه قبل 30 يومًا من انتهاء أي ورقة.</p>
       <div class="panel" style="margin-top:12px" id="docList"></div>
-      <div class="panel" id="docMsg" hidden><h2 data-t="readyMsg">رسالة جاهزة</h2><p class="sub" data-t="readyMsgSub">انسخها وأرسلها بنفسك.</p><pre class="msgbox" id="docMsgText"></pre><button class="btn pri" type="button" id="copyMsg" data-t="copyMsg">نسخ الرسالة</button></div>
+      <div class="panel" id="docMsg" hidden><h2 data-t="readyMsg">رسالة جاهزة</h2><p class="sub" data-t="readyMsgSub">انسخها وأرسلها بنفسك.</p><pre class="msgbox" id="docMsgText" dir="auto"></pre><button class="btn pri" type="button" id="copyMsg" data-t="copyMsg">نسخ الرسالة</button></div>
       <form class="panel" id="docForm"><h2 data-t="addDoc">أضف ورقة</h2>
-        <label for="docName" data-t="docName">اسم الورقة</label><input id="docName" required>
-        <label for="docExp" data-t="docExp">تاريخ الانتهاء</label><input id="docExp" type="date" required>
+        <label for="docName" data-t="docName">اسم الورقة</label><input id="docName" dir="auto" required>
+        <label for="docExp" data-t="docExp">تاريخ الانتهاء</label><input id="docExp" type="date" dir="ltr" required>
         <button class="btn" type="submit" style="margin-top:12px" data-t="add">إضافة</button></form>
     </div>
     <div data-v="msgs" hidden>
       <h1 data-t="msgsH">رسائل مع قيدورا</h1>
       <div class="panel" style="margin-top:14px"><div class="chat" id="rChat"></div>
-        <form class="row" id="rSend"><input id="rText" data-tp="msgPh" placeholder="اكتب رسالتك" aria-label="الرسالة" required><button class="btn pri" type="submit" data-t="send">إرسال</button></form></div>
+        <form class="row" id="rSend"><input id="rText" dir="auto" data-tp="msgPh" placeholder="اكتب رسالتك" aria-label="الرسالة" data-ta="msgL" required><button class="btn pri" type="submit" data-t="send">إرسال</button></form></div>
     </div>
   </div>
-  <nav class="nav" aria-label="القائمة">
+  <nav class="nav" aria-label="القائمة" data-ta="menuL">
     <button type="button" data-go="home" aria-current="true" data-t="navHome">الرئيسية</button>
     <button type="button" data-go="shoot" data-t="navShoot">تصوير</button>
-    <button type="button" data-go="docs" data-t="docsH">أوراقي</button>
-    <button type="button" data-go="msgs" data-t="navMsgs">الرسائل</button>
+    <button type="button" data-go="docs" data-t="docsH" id="navDocs">أوراقي</button>
+    <button type="button" data-go="msgs" data-t="navMsgs" id="navMsgsR">الرسائل</button>
   </nav>
 </section>
 
@@ -174,7 +176,7 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       <div class="panel" style="margin-top:14px"><h2 data-t="expH">تصدير الفواتير</h2>
         <p class="sub" data-t="expSub">ملف Excel / CSV للفواتير وتقارير الكاشير الموافَق عليها. يُفتح في Excel وGoogle Sheets ويُستورد في Zoho أو Odoo.</p>
         <label for="xRest" data-t="restaurant">المطعم</label><select id="xRest"></select>
-        <div class="g2"><div><label for="xFrom" data-t="from">من</label><input id="xFrom" type="date"></div><div><label for="xTo" data-t="to">إلى</label><input id="xTo" type="date"></div></div>
+        <div class="g2"><div><label for="xFrom" data-t="from">من</label><input id="xFrom" type="date" dir="ltr"></div><div><label for="xTo" data-t="to">إلى</label><input id="xTo" type="date" dir="ltr"></div></div>
         <button class="btn pri" type="button" id="xBtn" style="margin-top:12px" data-t="expBtn">تنزيل الملف</button>
       </div>
     </div>
@@ -182,8 +184,8 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       <h1 data-t="restsH">المطاعم</h1>
       <div id="aRests" style="margin-top:14px"></div>
       <form class="panel" id="newRest"><h2 data-t="newRest">مطعم جديد</h2>
-        <label for="nName" data-t="restName">اسم المطعم</label><input id="nName" required>
-        <div class="g2"><div><label for="nArea" data-t="area">المنطقة</label><input id="nArea"></div><div><label for="nOwner" data-t="owner">صاحب المطعم</label><input id="nOwner"></div></div>
+        <label for="nName" data-t="restName">اسم المطعم</label><input id="nName" dir="auto" required>
+        <div class="g2"><div><label for="nArea" data-t="area">المنطقة</label><input id="nArea" dir="auto"></div><div><label for="nOwner" data-t="owner">صاحب المطعم</label><input id="nOwner" dir="auto"></div></div>
         <button class="btn pri" type="submit" style="margin-top:12px" data-t="createRest">إنشاء ورمز ربط</button></form>
     </div>
     <div data-v="avat" hidden>
@@ -191,11 +193,11 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       <p class="sub" data-t="vatSub">مسودة للتجربة والمقارنة. تُحسب من المستندات الموافَق عليها فقط. لا تُقدَّم لأي جهة.</p>
       <div class="panel" style="margin-top:14px">
         <label for="vRest" data-t="restaurant">المطعم</label><select id="vRest"></select>
-        <div class="g2"><div><label for="vTrn" data-t="restTrn">الرقم الضريبي للمطعم</label><input id="vTrn" inputmode="numeric" maxlength="15"></div>
+        <div class="g2"><div><label for="vTrn" data-t="restTrn">الرقم الضريبي للمطعم</label><input id="vTrn" inputmode="numeric" maxlength="15" dir="ltr"></div>
         <div><label for="vEmirate" data-t="emirate">الإمارة</label><select id="vEmirate"></select></div></div>
         <label for="vFirst" data-t="firstQ">بداية الفترات الضريبية (حسب شهادة التسجيل)</label><select id="vFirst"></select>
         <button class="btn sm" type="button" id="vSaveProfile" style="margin-top:10px" data-t="saveProfile">حفظ بيانات المطعم</button>
-        <label for="vPeriod" data-t="period">الفترة الضريبية</label><select id="vPeriod"></select>
+        <label for="vPeriod" data-t="period">الفترة الضريبية</label><select id="vPeriod" dir="ltr"></select>
       </div>
       <div id="vOut"></div>
     </div>
@@ -203,10 +205,10 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       <h1 data-t="navMsgs">الرسائل</h1>
       <label for="aPick" data-t="restaurant">المطعم</label><select id="aPick"></select>
       <div class="panel" style="margin-top:12px"><div class="chat" id="aChat"></div>
-        <form class="row" id="aSend"><input id="aText" data-tp="replyPh" placeholder="ردّك" aria-label="الرد" required><button class="btn pri" type="submit" data-t="send">إرسال</button></form></div>
+        <form class="row" id="aSend"><input id="aText" dir="auto" data-tp="replyPh" placeholder="ردّك" aria-label="الرد" data-ta="replyL" required><button class="btn pri" type="submit" data-t="send">إرسال</button></form></div>
     </div>
   </div>
-  <nav class="nav" aria-label="القائمة">
+  <nav class="nav" aria-label="القائمة" data-ta="menuL">
     <button type="button" data-go="inbox" aria-current="true" data-t="navInv">الفواتير</button>
     <button type="button" data-go="rests" data-t="restsH">المطاعم</button>
     <button type="button" data-go="avat" data-t="navVat">الضريبة</button>
@@ -221,10 +223,15 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 const SB = supabase.createClient('https://wotmxfntopqvscstnrnn.supabase.co', 'sb_publishable_NpLe_xlq7Rb4tCXTmAhIqw_J7kMEkzy');
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num = n => Math.round(+n || 0).toLocaleString('en-US');
+const num = n => (Math.round(+n || 0) + 0).toLocaleString('en-US');
 const uaeTime = s => { try { return new Date(s).toLocaleString('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).replace(',', ''); } catch (e) { return String(s).slice(0, 16).replace('T', ' '); } };
 const uaeDate = s => s ? uaeTime(s).slice(0, 10) : '';
-const today = () => new Date().toLocaleDateString('en-CA');
+const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dubai' });
+const shiftDay = (ymdStr, n) => { const d = new Date(ymdStr + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const arDays = n => { if (n === 1) return 'يوم واحد'; if (n === 2) return 'يومين'; const h = n % 100; return n + (h >= 3 && h <= 10 ? ' أيام' : n > 10 && h <= 2 ? ' يوم' : ' يومًا'); };
+const csvCell = c => { let s = String(c ?? ''); if (typeof c === 'string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const busy = async (btn, fn) => { if (btn && btn.disabled) return; if (btn) btn.disabled = true; try { return await fn(); } finally { if (btn) btn.disabled = false; } };
+const REST_COLS = 'id,name,area,owner_name,monthly_fee,fee_paid,auto_read,vat_registered,trn,emirate,vat_first_month,created_at';
 
 const L = {
  ar:{authIn:'تسجيل الدخول',authUp:'حساب جديد',authSub:'حساب مطعمك مع قيدورا.',email:'البريد الإلكتروني',pass:'كلمة المرور (8 أحرف على الأقل)',btnIn:'دخول',btnUp:'إنشاء الحساب',swToUp:'ليس لديك حساب؟ أنشئ حسابًا',swToIn:'لديك حساب؟ سجّل الدخول',
@@ -232,24 +239,25 @@ const L = {
   profitToday:'ربح اليوم',lastReviewed:'آخر يوم مراجَع · ',noFigures:'لا أرقام بعد',sales:'المبيعات',purchases:'المشتريات',thisMonth:'هذا الشهر',profitNote:'من الفواتير وتقارير الكاشير بعد مراجعتها.',aed:' درهم',
   shootBtn:'📷 صوّر فاتورة',lastSent:'آخر ما أُرسل',nothingSent:'لم تُرسل أي صورة بعد.',shootH:'صوّر وأرسل',shootSub:'صوّر أي فاتورة أو تقرير إقفال الكاشير. صورة واضحة تكفي، ولا داعي لكتابة أي شيء.',kPurchase:'فاتورة مشتريات',kZ:'تقرير إقفال الكاشير',photo:'الصورة',note:'ملاحظة (اختياري)',notePh:'مثال: دُفعت كاش',send:'إرسال',sending:'جارٍ الإرسال…',
   docsH:'أوراقي',docsSub:'تنبيه قبل 30 يومًا من انتهاء أي ورقة.',readyMsg:'رسالة جاهزة',readyMsgSub:'انسخها وأرسلها بنفسك.',copyMsg:'نسخ الرسالة',addDoc:'أضف ورقة',docName:'اسم الورقة',docExp:'تاريخ الانتهاء',add:'إضافة',noDocs:'لا أوراق بعد.',gasMsg:'رسالة لشركة الغاز',remindMsg:'رسالة تذكير',renewed:'جُدّدت',save:'حفظ',newExp:'تاريخ الانتهاء الجديد',view:'عرض',expired:' منتهية',soon:' تنتهي قريبًا',
-  endedAgo:n=>`انتهت منذ ${n} ${n>=3&&n<=10?'أيام':'يومًا'}`,endsToday:'تنتهي اليوم',noDate:'أضف تاريخ الانتهاء',addDate:'إضافة التاريخ',ownerCode:'رمز المالك والشركاء (يرون كل شيء)',staffCode:'رمز الكاشير والعمال (تصوير فقط)',endsIn:n=>`تنتهي بعد ${n} ${n>=3&&n<=10?'أيام':'يومًا'}`,
+  endedAgo:n=>`انتهت منذ ${arDays(n)}`,endsToday:'تنتهي اليوم',noDate:'أضف تاريخ الانتهاء',addDate:'إضافة التاريخ',ownerCode:'رمز المالك والشركاء (يرون كل شيء)',staffCode:'رمز الكاشير والعمال (تصوير فقط)',endsIn:n=>`تنتهي بعد ${arDays(n)}`,
   msgsH:'رسائل مع قيدورا',msgPh:'اكتب رسالتك',noMsgs:'لا رسائل بعد.',fromQ:'قيدورا',fromR:'المطعم',
   navHome:'الرئيسية',navShoot:'تصوير',navMsgs:'الرسائل',navInv:'الفواتير',logout:'خروج',
-  inboxH:'صندوق الفواتير',inboxSub:'املأ البيانات من الصورة ثم وافق. لا يظهر شيء في أرباح المطعم قبل موافقتك.',restsH:'المطاعم',newRest:'مطعم جديد',restName:'اسم المطعم',area:'المنطقة',owner:'صاحب المطعم',createRest:'إنشاء ورمز ربط',restaurant:'المطعم',replyPh:'ردّك',
+  inboxH:'صندوق الفواتير',inboxSub:'املأ البيانات من الصورة ثم وافق. لا يظهر شيء في أرباح المطعم قبل موافقتك.',restsH:'المطاعم',newRest:'مطعم جديد',restName:'اسم المطعم',area:'المنطقة',owner:'صاحب المطعم',createRest:'إنشاء المطعم ورمزيه',restaurant:'المطعم',replyPh:'ردّك',
   supplier:'المورد',trn:'الرقم الضريبي للمورد',invNo:'رقم الفاتورة',date:'التاريخ',exVat:'قبل الضريبة',vat:'الضريبة',total:'الإجمالي',dayTotal:'إجمالي مبيعات اليوم',approve:'موافقة',missingPh:'ما الناقص؟ (للرفض)',returnR:'إرجاع للمطعم',noteL:'ملاحظة: ',noPhoto:'تعذّر تحميل الصورة',nothingWaiting:'لا شيء بانتظارك.',joinCode:'رمز الربط: ',pending:'بانتظار المراجعة: ',docsLate:' · أوراق منتهية: ',docsSoon:' · تنتهي قريبًا: ',noRests:'لا مطاعم بعد.',
   st:{uploaded:'بانتظار المراجعة',read:'قيد المراجعة',approved:'تمّت المراجعة',missing:'تنقصها معلومة'},
-  docSent:'مستند مُرسل',expH:'تصدير الفواتير',expSub:'ملف Excel / CSV للفواتير وتقارير الكاشير الموافَق عليها. يُفتح في Excel وGoogle Sheets ويُستورد في Zoho أو Odoo.',from:'من',to:'إلى',expBtn:'تنزيل الملف',expNone:'لا توجد مستندات موافَق عليها في هذه الفترة',expDone:n=>'تم تصدير '+n+' مستند',vatH:'إقرار ضريبة القيمة المضافة',vatSub:'مسودة للتجربة والمقارنة. تُحسب من المستندات الموافَق عليها فقط. لا تُقدَّم لأي جهة.',navVat:'الضريبة',restTrn:'الرقم الضريبي للمطعم',emirate:'الإمارة',firstQ:'بداية الفترات الضريبية (حسب شهادة التسجيل)',saveProfile:'حفظ بيانات المطعم',period:'الفترة الضريبية',
+  docSent:'صورة مُرسلة',expH:'تصدير الفواتير',expSub:'ملف Excel / CSV للفواتير وتقارير الكاشير الموافَق عليها. يُفتح في Excel وGoogle Sheets ويُستورد في Zoho أو Odoo.',from:'من',to:'إلى',expBtn:'تنزيل الملف',expNone:'لا توجد فواتير موافَق عليها في هذه الفترة',expDone:n=>'عدد الفواتير المصدَّرة: '+n,vatH:'إقرار ضريبة القيمة المضافة',vatSub:'مسودة للتجربة والمقارنة. تُحسب من الفواتير وتقارير الكاشير الموافَق عليها فقط. لا تُقدَّم لأي جهة.',navVat:'الضريبة',restTrn:'الرقم الضريبي للمطعم',emirate:'الإمارة',firstQ:'بداية الفترات الضريبية (حسب شهادة التسجيل)',saveProfile:'حفظ بيانات المطعم',period:'الفترة الضريبية',
   em:{abu_dhabi:'أبوظبي',dubai:'دبي',sharjah:'الشارقة',ajman:'عجمان',umm_al_quwain:'أم القيوين',ras_al_khaimah:'رأس الخيمة',fujairah:'الفجيرة'},
   qStart:m=>['يناير / أبريل / يوليو / أكتوبر','فبراير / مايو / أغسطس / نوفمبر','مارس / يونيو / سبتمبر / ديسمبر'][m-1],
   vBox:'البند',vDesc:'الوصف',vAmt:'المبلغ (درهم)',vVat:'الضريبة (درهم)',
   b1:e=>'التوريدات الخاضعة للنسبة الأساسية في '+e,b9:'النفقات الخاضعة للنسبة الأساسية',b12:'إجمالي الضريبة المستحقة عن الفترة',b13:'إجمالي الضريبة القابلة للاسترداد عن الفترة',b14:'صافي الضريبة المستحقة (أو القابلة للاسترداد) عن الفترة',
-  dueBy:'آخر أجل للتقديم والدفع: ',pendingW:n=>n+' مستند في هذه الفترة لم يُوافَق عليه بعد ولم يُحتسب. راجعها قبل الاعتماد على الأرقام.',
-  exclH:'فواتير بضريبة لم تُحتسب في البند 9',noTrn:'لا يوجد رقم ضريبي صحيح للمورد',vatZeroN:n=>n+' فاتورة بدون ضريبة (لا تدخل في الإقرار).',
+  dueBy:'آخر أجل للتقديم والدفع: ',pendingW:n=>'فواتير في هذه الفترة لم يُوافَق عليها بعد ولم تُحتسب: '+n+'. راجعها قبل الاعتماد على الأرقام.',
+  exclH:'فواتير بضريبة لم تُحتسب في البند 9',noTrn:'لا يوجد رقم ضريبي صحيح للمورد',vatZeroN:n=>'فواتير بدون ضريبة (لا تدخل في الإقرار): '+n,
   notReg:'هذا المطعم غير مسجّل في ضريبة القيمة المضافة، فلا إقرار له.',
-  vNotes:'للمراجعة قبل الاستعمال الحقيقي: (1) أسماء البنود وأرقامها تُطابق مع نموذج EmaraTax الحالي. (2) منذ 1 يناير 2026 يشترط استرداد ضريبة المدخلات الاحتفاظ بالفاتورة الضريبية في صيغة فاتورة إلكترونية متى كان إصدارها مطلوبًا وفق نظام الفوترة الإلكترونية (المادة 55 بعد تعديلها). (3) البنود الأخرى (السياح، الاحتساب العكسي، الصفرية، المعفاة، الاستيراد) غير مغطاة في هذه المسودة.',
+  vNotes:'للمراجعة قبل الاستعمال الحقيقي: (1) أسماء البنود وأرقامها تُطابق مع نموذج EmaraTax الحالي. (2) شروط استرداد ضريبة المدخلات، ومنها متطلبات الفوترة الإلكترونية، تُراجَع في الموقع الرسمي tax.gov.ae قبل الاعتماد على الأرقام. (3) البنود الأخرى (السياح، الاحتساب العكسي، الصفرية، المعفاة، الاستيراد) غير مغطاة في هذه المسودة.',
   csv:'تنزيل CSV للمقارنة في Excel',tSaved:'تم الحفظ',badTrn:'الرقم الضريبي 15 رقمًا',
   kindL:'النوع',shootSubAll:'',photoTip:'قرّب الهاتف حتى تملأ الفاتورة الشاشة، في مكان مضاء، ومن دون ظل.',autoReadH:'القراءة الآلية للفواتير',autoReadSub:'عند التشغيل تُقرأ كل فاتورة تصل وتُملأ بياناتها، وتراجعها أنت. عند الإيقاف تملؤها بنفسك.',readThis:'اقرأ هذه الفاتورة',reading:'جارٍ القراءة…',autoFilled:'مُلئت آليًا — راجعها',readFail:'تعذّرت القراءة: ',unreadable:'الصورة غير واضحة',autoRestaurant:'القراءة الآلية لهذا المطعم',vatReg:'مسجّل في ضريبة القيمة المضافة',notVatReg:'غير مسجّل في الضريبة: الضريبة 0',tOn:'تم التشغيل',tOff:'تم الإيقاف',tReadDone:'قُرئت الفاتورة',tNoKey:'القراءة الآلية غير مفعّلة بعد',tReadSkip:'لم تُقرأ: ',
-  tErr:'حدث خطأ، حاول مرة أخرى',tSignupFail:'تعذّر إنشاء الحساب: ',tBadLogin:'البريد أو كلمة المرور غير صحيحة',tConfirm:'أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.',tBadCode:'الرمز غير صحيح',tLinked:'تم الربط',tPickDate:'اختر التاريخ الجديد',tDocUpd:'حُدّثت الورقة',tCopied:'نُسخت الرسالة',tCopyManual:'اضغط نسخ من القائمة',tDocAdded:'أُضيفت الورقة',tBadImg:'تعذّر فتح الصورة',tShootFirst:'التقط صورة أولًا',tUpFail:'لم تُرسل الصورة، تأكد من الإنترنت وحاول مجددًا',tSent:'وصلت الصورة إلى قيدورا',tWhyMissing:'اكتب ما الناقص',tReturned:'أُرجعت للمطعم',tApproved:'تمت الموافقة',
+  tErr:'حدث خطأ، حاول مرة أخرى',tSignupFail:'تعذّر إنشاء الحساب: ',tBadLogin:'البريد أو كلمة المرور غير صحيحة',tConfirm:'أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.',tBadCode:'الرمز غير صحيح',tLinked:'تم الربط',tPickDate:'اختر التاريخ الجديد',tDocUpd:'حُدّثت الورقة',tCopied:'نُسخت الرسالة',tCopyManual:'اضغط نسخ من القائمة',tDocAdded:'أُضيفت الورقة',tBadImg:'تعذّر فتح الصورة',tShootFirst:'التقط صورة أولًا',tUpFail:'لم تُرسل الصورة، تأكد من الإنترنت وحاول مجددًا',tSent:'وصلت الصورة إلى قيدورا',tWhyMissing:'اكتب ما الناقص',tReturned:'أُرجعت للمطعم',tApproved:'تمّت المراجعة والموافقة',
+  prevAlt:'معاينة الصورة',msgL:'الرسالة',replyL:'الرد',menuL:'القائمة',tVatEmpty:'المطعم مسجّل في الضريبة: اكتب مبلغ الضريبة (0 إن لم توجد)',tBadSum:'قبل الضريبة + الضريبة لا يساوي الإجمالي',tNeg:'لا تُقبل مبالغ سالبة',tBigImg:'الصورة كبيرة جدًا أو ليست صورة',tRestMade:'أُنشئ المطعم. رمزاه في القائمة أدناه.',
   gas:(r,a,ended,d)=>`السلام عليكم،\nنحن ${r}${a?' ('+a+')':''}.\nشهادة سلامة تمديدات الغاز لدينا ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nنرجو تحديد موعد للفحص وإصدار الشهادة المجدّدة، وإفادتنا بالمستندات المطلوبة منّا.\nشكرًا لكم.`,
   remind:(n,ended,d)=>`تذكير: ${n} ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nالمطلوب: بدء إجراءات التجديد وإرسال النسخة الجديدة.`},
  en:{authIn:'Sign in',authUp:'Create account',authSub:'Your restaurant account with Qaydora.',email:'Email',pass:'Password (at least 8 characters)',btnIn:'Sign in',btnUp:'Create account',swToUp:"Don't have an account? Create one",swToIn:'Have an account? Sign in',
@@ -257,24 +265,25 @@ const L = {
   profitToday:"Today's profit",lastReviewed:'Last reviewed day · ',noFigures:'No figures yet',sales:'Sales',purchases:'Purchases',thisMonth:'This month',profitNote:'From invoices and cashier reports after review.',aed:' AED',
   shootBtn:'📷 Photo an invoice',lastSent:'Recently sent',nothingSent:'No photos sent yet.',shootH:'Take a photo and send',shootSub:'Photo any invoice or the cashier closing report. One clear photo is enough. No typing needed.',kPurchase:'Purchase invoice',kZ:'Cashier closing report (Z)',photo:'Photo',note:'Note (optional)',notePh:'e.g. paid in cash',send:'Send',sending:'Sending…',
   docsH:'My documents',docsSub:'Alert 30 days before any document expires.',readyMsg:'Ready message',readyMsgSub:'Copy it and send it yourself.',copyMsg:'Copy message',addDoc:'Add a document',docName:'Document name',docExp:'Expiry date',add:'Add',noDocs:'No documents yet.',gasMsg:'Message to gas company',remindMsg:'Reminder message',renewed:'Renewed',save:'Save',newExp:'New expiry date',view:'View',expired:' expired',soon:' expiring soon',
-  endedAgo:n=>`Expired ${n} day${n===1?'':'s'} ago`,endsToday:'Expires today',noDate:'Add the expiry date',addDate:'Add date',ownerCode:'Owner & partners code (see everything)',staffCode:'Cashier & staff code (photos only)',endsIn:n=>`Expires in ${n} day${n===1?'':'s'}`,
+  endedAgo:n=>`Expired ${n} day${n===1?'':'s'} ago`,endsToday:'Expires today',noDate:'Add the expiry date',addDate:'Add date',ownerCode:'Owner & partners code (can see everything)',staffCode:'Cashier & staff code (photos only)',endsIn:n=>`Expires in ${n} day${n===1?'':'s'}`,
   msgsH:'Messages with Qaydora',msgPh:'Type your message',noMsgs:'No messages yet.',fromQ:'Qaydora',fromR:'Restaurant',
   navHome:'Home',navShoot:'Photo',navMsgs:'Messages',navInv:'Invoices',logout:'Sign out',
-  inboxH:'Invoice inbox',inboxSub:"Fill in the details from the photo, then approve. Nothing reaches the restaurant's profit before you approve.",restsH:'Restaurants',newRest:'New restaurant',restName:'Restaurant name',area:'Area',owner:'Owner',createRest:'Create with link code',restaurant:'Restaurant',replyPh:'Your reply',
+  inboxH:'Invoice inbox',inboxSub:"Fill in the details from the photo, then approve. Nothing reaches the restaurant's profit before you approve.",restsH:'Restaurants',newRest:'New restaurant',restName:'Restaurant name',area:'Area',owner:'Owner',createRest:'Create restaurant and codes',restaurant:'Restaurant',replyPh:'Your reply',
   supplier:'Supplier',trn:'Supplier TRN',invNo:'Invoice no.',date:'Date',exVat:'Before VAT',vat:'VAT',total:'Total',dayTotal:"Day's total sales",approve:'Approve',missingPh:"What's missing? (to return)",returnR:'Return to restaurant',noteL:'Note: ',noPhoto:'Could not load the photo',nothingWaiting:'Nothing waiting for you.',joinCode:'Link code: ',pending:'Waiting for review: ',docsLate:' · Expired documents: ',docsSoon:' · Expiring soon: ',noRests:'No restaurants yet.',
   st:{uploaded:'Waiting for review',read:'Under review',approved:'Reviewed',missing:'Missing information'},
-  docSent:'Document sent',expH:'Export invoices',expSub:'Excel / CSV file of approved invoices and cashier reports. Opens in Excel and Google Sheets, and imports into Zoho or Odoo.',from:'From',to:'To',expBtn:'Download file',expNone:'No approved documents in this period',expDone:n=>n+' document(s) exported',vatH:'VAT return',vatSub:'Draft for testing and comparison. Built only from approved documents. Not submitted anywhere.',navVat:'VAT',restTrn:'Restaurant TRN',emirate:'Emirate',firstQ:'Tax periods start (as on the VAT certificate)',saveProfile:'Save restaurant details',period:'Tax period',
+  docSent:'Photo sent',expH:'Export invoices',expSub:'Excel / CSV file of approved invoices and cashier reports. Opens in Excel and Google Sheets, and imports into Zoho or Odoo.',from:'From',to:'To',expBtn:'Download file',expNone:'No approved invoices in this period',expDone:n=>'Invoices exported: '+n,vatH:'VAT return',vatSub:'Draft for testing and comparison. Built only from approved invoices and cashier reports. Not submitted anywhere.',navVat:'VAT',restTrn:'Restaurant TRN',emirate:'Emirate',firstQ:'Tax periods start (as on the VAT certificate)',saveProfile:'Save restaurant details',period:'Tax period',
   em:{abu_dhabi:'Abu Dhabi',dubai:'Dubai',sharjah:'Sharjah',ajman:'Ajman',umm_al_quwain:'Umm Al Quwain',ras_al_khaimah:'Ras Al Khaimah',fujairah:'Fujairah'},
   qStart:m=>['Jan / Apr / Jul / Oct','Feb / May / Aug / Nov','Mar / Jun / Sep / Dec'][m-1],
   vBox:'Box',vDesc:'Description',vAmt:'Amount (AED)',vVat:'VAT (AED)',
   b1:e=>'Standard rated supplies in '+e,b9:'Standard rated expenses',b12:'Total value of due tax for the period',b13:'Total value of recoverable tax for the period',b14:'Payable tax for the period',
-  dueBy:'File and pay by: ',pendingW:n=>n+' document(s) in this period are not approved yet and are not counted. Review them before relying on the figures.',
-  exclH:'Invoices with VAT left out of Box 9',noTrn:'No valid supplier TRN',vatZeroN:n=>n+' invoice(s) without VAT (not part of the return).',
+  dueBy:'File and pay by: ',pendingW:n=>'Invoices in this period not approved yet and not counted: '+n+'. Review them before relying on the figures.',
+  exclH:'Invoices with VAT left out of Box 9',noTrn:'No valid supplier TRN',vatZeroN:n=>'Invoices without VAT (not part of the return): '+n,
   notReg:'This restaurant is not VAT registered, so it has no return.',
-  vNotes:'Check before real use: (1) Box names and numbers against the current EmaraTax form. (2) Since 1 January 2026, recovering input tax requires keeping the tax invoice as an electronic invoice where one is required under the Electronic Invoicing System (amended Article 55). (3) Other boxes (tourist refunds, reverse charge, zero-rated, exempt, imports) are not covered by this draft.',
+  vNotes:'Check before real use: (1) Box names and numbers against the current EmaraTax form. (2) Check the conditions for recovering input tax, including any e-invoicing requirements, on the official site tax.gov.ae before relying on the figures. (3) Other boxes (tourist refunds, reverse charge, zero-rated, exempt, imports) are not covered by this draft.',
   csv:'Download CSV for Excel',tSaved:'Saved',badTrn:'TRN must be 15 digits',
   kindL:'Type',shootSubAll:'',photoTip:'Hold the phone close so the invoice fills the screen, in good light, with no shadow.',autoReadH:'Automatic invoice reading',autoReadSub:'When on, every invoice that arrives is read and filled in, and you review it. When off, you fill it in yourself.',readThis:'Read this invoice',reading:'Reading…',autoFilled:'Filled automatically — check it',readFail:'Could not read: ',unreadable:'Photo not clear',autoRestaurant:'Automatic reading for this restaurant',vatReg:'VAT registered',notVatReg:'Not VAT registered: VAT is 0',tOn:'Turned on',tOff:'Turned off',tReadDone:'Invoice read',tNoKey:'Automatic reading is not set up yet',tReadSkip:'Not read: ',
-  tErr:'Something went wrong. Please try again.',tSignupFail:'Could not create the account: ',tBadLogin:'Wrong email or password',tConfirm:'We sent a confirmation link to your email. Open it, then sign in.',tBadCode:'Wrong code',tLinked:'Linked',tPickDate:'Choose the new date',tDocUpd:'Document updated',tCopied:'Message copied',tCopyManual:'Use Copy from the menu',tDocAdded:'Document added',tBadImg:'Could not open the photo',tShootFirst:'Take a photo first',tUpFail:'Photo not sent. Check the internet and try again.',tSent:'Photo sent to Qaydora',tWhyMissing:"Write what's missing",tReturned:'Returned to the restaurant',tApproved:'Approved',
+  tErr:'Something went wrong. Please try again.',tSignupFail:'Could not create the account: ',tBadLogin:'Wrong email or password',tConfirm:'We sent a confirmation link to your email. Open it, then sign in.',tBadCode:'Wrong code',tLinked:'Linked',tPickDate:'Choose the new date',tDocUpd:'Document updated',tCopied:'Message copied',tCopyManual:'Use Copy from the menu',tDocAdded:'Document added',tBadImg:'Could not open the photo',tShootFirst:'Take a photo first',tUpFail:'Photo not sent. Check the internet and try again.',tSent:'Photo sent to Qaydora',tWhyMissing:"Write what's missing",tReturned:'Returned to the restaurant',tApproved:'Reviewed and approved',
+  prevAlt:'Photo preview',msgL:'Message',replyL:'Reply',menuL:'Menu',tVatEmpty:'This restaurant is VAT registered: enter the VAT amount (0 if none)',tBadSum:'Before VAT + VAT does not equal the total',tNeg:'Negative amounts are not accepted',tBigImg:'The photo is too large or not an image',tRestMade:'Restaurant created. Its codes are in the list below.',
   gas:(r,a,ended,d)=>`Hello,\nThis is ${r}${a?' ('+a+')':''}.\nOur gas installation safety certificate ${ended?'expired on':'expires on'} ${d}.\nPlease book an inspection, issue the renewed certificate, and tell us which documents you need from us.\nThank you.`,
   remind:(n,ended,d)=>`Reminder: ${n} ${ended?'expired on':'expires on'} ${d}.\nAction: start the renewal and send the new copy.`}
 };
@@ -285,13 +294,15 @@ function applyLang() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
-  $('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+  document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', t(el.dataset.ta)));
+  document.querySelectorAll('[data-talt]').forEach(el => el.alt = t(el.dataset.talt));
+  $('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية'; $('langBtn').lang = lang === 'ar' ? 'en' : 'ar';
   $('brandTxt').textContent = lang === 'ar' ? 'Qaydora · قيدورا' : 'Qaydora';
   setAuthText();
 }
-function setAuthText() { $('authTitle').textContent = signup ? t('authUp') : t('authIn'); $('aBtn').textContent = signup ? t('btnUp') : t('btnIn'); $('aSwitch').textContent = signup ? t('swToIn') : t('swToUp'); }
-const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2400); };
-const fail = (e, m) => { console.error(e); toast(m || t('tErr')); };
+function setAuthText() { $('aPass').autocomplete = signup ? 'new-password' : 'current-password'; $('authTitle').textContent = signup ? t('authUp') : t('authIn'); $('aBtn').textContent = signup ? t('btnUp') : t('btnIn'); $('aSwitch').textContent = signup ? t('swToIn') : t('swToUp'); }
+const toast = (m, ms) => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms || 3200); };
+const fail = (e, m) => { console.error(e); toast(m || t('tErr'), 5500); };
 const STC = {uploaded:'s-new', read:'s-new', approved:'s-ok', missing:'s-miss'};
 const stL = s => t('st')[s];
 const KIND = k => k === 'purchase' ? t('kPurchase') : t('kZ');
@@ -310,7 +321,7 @@ async function boot() {
   if (!me) { show('join'); $('who').textContent = session.user.email; return; }
   $('who').textContent = me.display_name || session.user.email;
   if (me.role === 'admin') { show('admin'); loadAdmin(); return; }
-  const r = await SB.from('restaurants').select('*').eq('id', me.restaurant_id).single();
+  const r = await SB.from('restaurants').select(REST_COLS).eq('id', me.restaurant_id).single();
   if (r.error) return fail(r.error);
   rest = r.data; show('rest'); loadRest();
 }
@@ -324,10 +335,11 @@ $('authForm').onsubmit = async e => { e.preventDefault(); $('aBtn').disabled = t
   if (res.error) return toast(signup ? t('tSignupFail') + res.error.message : t('tBadLogin'));
   if (signup && !res.data.session) return toast(t('tConfirm'));
   boot(); };
-$('out').onclick = async () => { await SB.auth.signOut(); me = rest = null; $('who').textContent = ''; show('auth'); };
-$('joinForm').onsubmit = async e => { e.preventDefault();
-  const { error } = await SB.rpc('join_restaurant', { code: $('jCode').value, display: $('jName').value.trim() });
-  if (error) return toast(t('tBadCode')); toast(t('tLinked')); boot(); };
+$('out').onclick = async () => { $('out').disabled = true; try { await SB.auth.signOut(); } catch (e) {} location.reload(); };
+$('joinForm').onsubmit = e => { e.preventDefault(); busy($('joinForm').querySelector('button[type=submit]'), async () => {
+  const { error } = await SB.rpc('join_restaurant', { code: $('jCode').value.trim().toUpperCase(), display: $('jName').value.trim() });
+  if (error) return /invalid code/i.test(error.message || '') ? toast(t('tBadCode'), 5000) : fail(error);
+  toast(t('tLinked')); boot(); }); };
 
 /* ---------- restaurant side ---------- */
 const dLeft = d => Math.round((new Date(d) - new Date(today())) / 864e5);
@@ -338,45 +350,50 @@ const docName = d => (lang === 'en' && d.name_en) ? d.name_en : d.name;
 
 async function loadRest() {
   $('rName').textContent = rest.name; $('rArea').textContent = rest.area || '';
-  const since = new Date(Date.now() - 40 * 864e5).toLocaleDateString('en-CA');
+  const owner = !!(me && me.role === 'owner'), td = today(), since = shiftDay(td, -40);
+  $('profitCard').hidden = !owner; $('navDocs').hidden = !owner; $('navMsgsR').hidden = !owner; $('docAlert').hidden = !owner;
+  const none = Promise.resolve({ data: [], error: null });
   const [inv, dp, dc] = await Promise.all([
     SB.from('invoices').select('id,kind,status,supplier,total,invoice_date,missing_reason,created_at').eq('restaurant_id', rest.id).order('created_at', { ascending: false }).limit(8),
-    SB.from('daily_profit').select('*').eq('restaurant_id', rest.id).gte('day', since).order('day', { ascending: false }),
-    SB.from('documents').select('*').eq('restaurant_id', rest.id).order('expires_on')
+    owner ? SB.from('daily_profit').select('*').eq('restaurant_id', rest.id).gte('day', since).lte('day', td).order('day', { ascending: false }) : none,
+    owner ? SB.from('documents').select('*').eq('restaurant_id', rest.id).order('expires_on') : none
   ]);
   if (inv.error || dp.error || dc.error) return fail(inv.error || dp.error || dc.error);
-  $('rLast').innerHTML = inv.data.map(v => `<div class="item"><div class="grow"><div>${v.status === 'uploaded' || v.status === 'read' ? t('docSent') : KIND(v.kind)}${v.supplier ? ' · ' + esc(v.supplier) : ''}</div><div class="meta">${esc(uaeDate(v.created_at))}${v.total ? ' · ' + num(v.total) + t('aed') : ''}${v.missing_reason ? ' · ' + esc(v.missing_reason) : ''}</div></div><span class="st ${STC[v.status]}">${stL(v.status)}</span></div>`).join('') || `<div class="empty">${t('nothingSent')}</div>`;
-  const tt = dp.data[0], month = today().slice(0, 7), mm = dp.data.filter(d => d.day.startsWith(month));
-  if (tt) { const p = tt.sales - tt.purchases; $('pDay').textContent = tt.day === today() ? t('profitToday') : t('lastReviewed') + tt.day; $('pToday').textContent = num(p) + t('aed'); $('pSales').textContent = num(tt.sales); $('pBuy').textContent = num(tt.purchases); }
-  else { $('pDay').textContent = t('profitToday'); $('pToday').textContent = t('noFigures'); }
-  $('pMonth').textContent = num(mm.reduce((a, d) => a + (d.sales - d.purchases), 0));
-  docs = dc.data; $('profitCard').hidden = !(me && me.role === 'owner'); renderDocs(); loadChat('rChat', rest.id, false);
+  $('rLast').innerHTML = inv.data.map(v => `<div class="item"><div class="grow"><div>${v.status === 'uploaded' || v.status === 'read' ? t('docSent') : KIND(v.kind)}${owner && v.supplier ? ' · <bdi>' + esc(v.supplier) + '</bdi>' : ''}</div><div class="meta"><bdi dir="ltr">${esc(uaeDate(v.created_at))}</bdi>${owner && v.total ? ' · ' + num(v.total) + t('aed') : ''}${v.missing_reason ? ' · <bdi>' + esc(v.missing_reason) + '</bdi>' : ''}</div></div><span class="st ${STC[v.status]}">${stL(v.status)}</span></div>`).join('') || `<div class="empty">${t('nothingSent')}</div>`;
+  const tt = dp.data[0], month = td.slice(0, 7), mm = dp.data.filter(d => d.day.startsWith(month));
+  if (tt) { const p = tt.sales - tt.purchases; $('pDay').innerHTML = tt.day === td ? esc(t('profitToday')) : esc(t('lastReviewed')) + '<bdi dir="ltr">' + esc(tt.day) + '</bdi>'; $('pToday').textContent = num(p) + t('aed'); $('pSales').textContent = num(tt.sales); $('pBuy').textContent = num(tt.purchases); }
+  else { $('pDay').textContent = t('profitToday'); $('pToday').textContent = t('noFigures'); $('pSales').textContent = '—'; $('pBuy').textContent = '—'; }
+  $('pMonth').textContent = num(mm.reduce((a, d) => a + (d.sales - d.purchases), 0)) + t('aed');
+  docs = dc.data; renderDocs(); if (owner) loadChat('rChat', rest.id, false);
 }
 function renderDocs() {
-  $('docList').innerHTML = docs.map(d => { const s = dState(d.expires_on); return `<div class="item"><i class="dot d-${s}"></i><div class="grow"><div>${esc(docName(d))}</div><div class="meta">${d.expires_on ? esc(d.expires_on) + ' · ' : ''}${dTxt(d.expires_on)}</div>
-    ${s === 'none' ? `<div class="row"><button class="btn sm pri" type="button" data-drenew="${d.id}">${t('addDate')}</button></div>` : s !== 'ok' ? `<div class="row"><button class="btn sm pri" type="button" data-dmsg="${d.id}">${d.is_gas ? t('gasMsg') : t('remindMsg')}</button><button class="btn sm" type="button" data-drenew="${d.id}">${t('renewed')}</button></div>` : ''}</div></div>`; }).join('') || `<div class="empty">${t('noDocs')}</div>`;
+  $('docList').innerHTML = docs.map(d => { const s = dState(d.expires_on); return `<div class="item"><i class="dot d-${s}"></i><div class="grow"><div><bdi>${esc(docName(d))}</bdi></div><div class="meta">${d.expires_on ? '<bdi dir="ltr">' + esc(d.expires_on) + '</bdi> · ' : ''}${dTxt(d.expires_on)}</div>
+    ${s === 'none' ? `<div class="row"><button class="btn sm pri" type="button" data-drenew="${esc(d.id)}">${t('addDate')}</button></div>` : s !== 'ok' ? `<div class="row"><button class="btn sm pri" type="button" data-dmsg="${esc(d.id)}">${d.is_gas ? t('gasMsg') : t('remindMsg')}</button><button class="btn sm" type="button" data-drenew="${esc(d.id)}">${t('renewed')}</button></div>` : ''}</div></div>`; }).join('') || `<div class="empty">${t('noDocs')}</div>`;
   const bad = docs.filter(d => dState(d.expires_on) === 'late'), soon = docs.filter(d => dState(d.expires_on) === 'soon'), top = bad[0] || soon[0];
-  $('docAlert').innerHTML = top ? `<div class="alert ${bad.length ? '' : 'w'}"><i class="dot d-${bad.length ? 'late' : 'soon'}"></i><div class="grow"><b>${esc(docName(top))}: ${dTxt(top.expires_on)}</b><div class="meta">${bad.length ? bad.length + t('expired') : ''}${bad.length && soon.length ? ' · ' : ''}${soon.length ? soon.length + t('soon') : ''}</div></div><button class="btn sm" type="button" data-go="docs">${t('view')}</button></div>` : '';
+  $('docAlert').innerHTML = top ? `<div class="alert ${bad.length ? '' : 'w'}"><i class="dot d-${bad.length ? 'late' : 'soon'}"></i><div class="grow"><b><bdi>${esc(docName(top))}</bdi>: ${dTxt(top.expires_on)}</b><div class="meta">${bad.length ? bad.length + t('expired') : ''}${bad.length && soon.length ? ' · ' : ''}${soon.length ? soon.length + t('soon') : ''}</div></div><button class="btn sm" type="button" data-go="docs">${t('view')}</button></div>` : '';
 }
 function docMessage(d) {
   const ended = dState(d.expires_on) === 'late';
-  return d.is_gas ? t('gas')(rest.name, rest.area, ended, d.expires_on) : t('remind')(docName(d), ended, d.expires_on);
+  if (d.is_gas) { const AR = /[\u0600-\u06FF]/, ml = AR.test(rest.name || '') ? 'ar' : 'en', area = rest.area && AR.test(rest.area) === (ml === 'ar') ? rest.area : '';
+    return L[ml].gas(rest.name, area, ended, d.expires_on); }
+  return t('remind')(docName(d), ended, d.expires_on);
 }
 $('rest').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) go('rest', b.dataset.go);
   if (b.dataset.dmsg) { $('docMsgText').textContent = docMessage(docs.find(d => d.id === b.dataset.dmsg)); $('docMsg').hidden = false; $('docMsg').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  if (b.dataset.drenew && !b.parentElement.querySelector('.newexp')) b.insertAdjacentHTML('afterend', `<input class="newexp" type="date" aria-label="${t('newExp')}"><button class="btn sm pri" type="button" data-dsave="${b.dataset.drenew}">${t('save')}</button>`);
+  if (b.dataset.drenew && !b.parentElement.querySelector('.newexp')) b.insertAdjacentHTML('afterend', `<input class="newexp" type="date" dir="ltr" aria-label="${t('newExp')}"><button class="btn sm pri" type="button" data-dsave="${esc(b.dataset.drenew)}">${t('save')}</button>`);
   if (b.dataset.dsave) { const v = b.parentElement.querySelector('.newexp').value; if (!v) return toast(t('tPickDate'));
-    const { error } = await SB.from('documents').update({ expires_on: v }).eq('id', b.dataset.dsave); if (error) return fail(error); $('docMsg').hidden = true; toast(t('tDocUpd')); loadRest(); } });
+    busy(b, async () => { const { error } = await SB.from('documents').update({ expires_on: v }).eq('id', b.dataset.dsave); if (error) return fail(error); $('docMsg').hidden = true; toast(t('tDocUpd')); await loadRest(); }); } });
 $('copyMsg').onclick = async () => { try { await navigator.clipboard.writeText($('docMsgText').textContent); toast(t('tCopied')); } catch (e) { const r = document.createRange(); r.selectNodeContents($('docMsgText')); getSelection().removeAllRanges(); getSelection().addRange(r); toast(t('tCopyManual')); } };
-$('docForm').onsubmit = async e => { e.preventDefault(); const name = $('docName').value.trim();
+$('docForm').onsubmit = e => { e.preventDefault(); const name = $('docName').value.trim(); if (!name) return;
+  busy($('docForm').querySelector('button[type=submit]'), async () => {
   const { error } = await SB.from('documents').insert({ restaurant_id: rest.id, name, expires_on: $('docExp').value, is_gas: /غاز|gas/i.test(name) });
-  if (error) return fail(error); $('docForm').reset(); toast(t('tDocAdded')); loadRest(); };
+  if (error) return fail(error); $('docForm').reset(); toast(t('tDocAdded')); await loadRest(); }); };
 
 function shrink(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/jpeg', 0.75); }; im.onerror = rej; im.src = r.result; }; r.onerror = rej; r.readAsDataURL(file); }); }
 let shot = null;
-$('upFile').onchange = async () => { const f = $('upFile').files[0]; if (!f) return; try { shot = await shrink(f); $('upPrev').src = URL.createObjectURL(shot); $('upPrev').hidden = false; } catch (e) { fail(e, t('tBadImg')); } };
-$('upForm').onsubmit = async e => { e.preventDefault(); if (!shot) return toast(t('tShootFirst'));
+$('upFile').onchange = async () => { const f = $('upFile').files[0]; shot = null; $('upPrev').hidden = true; if (!f) return; if ((f.type && !/^image\//.test(f.type)) || f.size > 25 * 1024 * 1024) { $('upFile').value = ''; return toast(t('tBigImg'), 5000); } try { shot = await shrink(f); $('upPrev').src = URL.createObjectURL(shot); $('upPrev').hidden = false; } catch (e) { fail(e, t('tBadImg')); } };
+$('upForm').onsubmit = async e => { e.preventDefault(); if (!shot) return toast(t('tShootFirst')); if ($('upBtn').disabled) return;
   $('upBtn').disabled = true; $('upBtn').textContent = t('sending');
   const path = `${rest.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
   const up = await SB.storage.from('invoices').upload(path, shot, { contentType: 'image/jpeg' });
@@ -392,53 +409,59 @@ $('upForm').onsubmit = async e => { e.preventDefault(); if (!shot) return toast(
 async function loadChat(el, rid, asAdmin) {
   const { data, error } = await SB.from('messages').select('*').eq('restaurant_id', rid).order('created_at').limit(100);
   if (error) return fail(error);
-  const box = $(el); box.innerHTML = data.map(m => `<div class="msg ${m.from_admin === asAdmin ? 'me' : ''}">${esc(m.body)}<small>${m.from_admin ? t('fromQ') : t('fromR')} · ${esc(uaeTime(m.created_at))}</small></div>`).join('') || `<div class="empty">${t('noMsgs')}</div>`;
+  const box = $(el); box.innerHTML = data.map(m => `<div class="msg ${m.from_admin === asAdmin ? 'me' : ''}" dir="auto">${esc(m.body)}<small>${m.from_admin ? t('fromQ') : t('fromR')} · <bdi dir="ltr">${esc(uaeTime(m.created_at))}</bdi></small></div>`).join('') || `<div class="empty">${t('noMsgs')}</div>`;
   box.scrollTop = box.scrollHeight;
 }
-$('rSend').onsubmit = async e => { e.preventDefault(); const { error } = await SB.from('messages').insert({ restaurant_id: rest.id, body: $('rText').value.trim(), from_admin: false }); if (error) return fail(error); $('rText').value = ''; loadChat('rChat', rest.id, false); };
+$('rSend').onsubmit = e => { e.preventDefault(); const body = $('rText').value.trim(); if (!body) return; busy($('rSend').querySelector('button'), async () => { const { error } = await SB.from('messages').insert({ restaurant_id: rest.id, body, from_admin: false }); if (error) return fail(error); $('rText').value = ''; await loadChat('rChat', rest.id, false); }); };
 
 /* ---------- admin ---------- */
 let rests = [];
 async function loadAdmin() {
-  const [r, inv, dc, st] = await Promise.all([
-    SB.from('restaurants').select('*').order('created_at'),
+  const [r, inv, dc, st, cr] = await Promise.all([
+    SB.from('restaurants').select(REST_COLS).order('created_at'),
     SB.from('invoices').select('*').in('status', ['uploaded', 'read']).order('created_at'),
     SB.from('documents').select('restaurant_id,expires_on'),
-    SB.from('settings').select('auto_read').eq('id', 1).single()
+    SB.from('settings').select('auto_read').eq('id', 1).single(),
+    SB.rpc('admin_restaurant_codes')
   ]);
   if (r.error || inv.error || dc.error) return fail(r.error || inv.error || dc.error);
-  $('autoAll').checked = !!(st.data && st.data.auto_read);
-  rests = r.data; const rn = id => (rests.find(x => x.id === id) || {}).name || ''; const vr = id => (rests.find(x => x.id === id) || {}).vat_registered !== false;
+  if (!st.error) $('autoAll').checked = !!(st.data && st.data.auto_read);
+  let codes = cr.error ? null : cr.data;
+  if (!codes) { const f = await SB.from('restaurants').select('id,join_code,owner_code'); codes = f.error ? [] : f.data; }
+  const code = (id, k) => ((codes || []).find(x => x.id === id) || {})[k] || '';
+  rests = r.data; const rn = id => (rests.find(x => x.id === id) || {}).name || ''; const vr = id => (rests.find(x => x.id === id) || {}).vat_registered === true;
   const urls = await Promise.all(inv.data.map(v => SB.storage.from('invoices').createSignedUrl(v.photo_path, 3600)));
-  $('aInbox').innerHTML = inv.data.map((v, i) => `<form class="panel" data-inv="${v.id}" data-vr="${vr(v.restaurant_id) ? 1 : 0}">
-    <div class="row" style="margin:0 0 8px;justify-content:space-between"><strong>${esc(rn(v.restaurant_id))}</strong><span class="meta">${KIND(v.kind)} · ${esc(uaeTime(v.created_at))}</span></div>
-    ${urls[i].data ? `<a href="${esc(urls[i].data.signedUrl)}" target="_blank" rel="noopener"><img class="shot" src="${esc(urls[i].data.signedUrl)}" alt=""></a>` : `<div class="empty">${t('noPhoto')}</div>`}
-    ${v.note ? `<div class="meta" style="margin-top:6px">${t('noteL')}${esc(v.note)}</div>` : ''}
+  $('aInbox').innerHTML = inv.data.map((v, i) => `<form class="panel" data-inv="${esc(v.id)}" data-vr="${vr(v.restaurant_id) ? 1 : 0}">
+    <div class="row" style="margin:0 0 8px;justify-content:space-between"><strong><bdi>${esc(rn(v.restaurant_id))}</bdi></strong><span class="meta">${KIND(v.kind)} · <bdi dir="ltr">${esc(uaeTime(v.created_at))}</bdi></span></div>
+    ${urls[i].data ? `<a href="${esc(urls[i].data.signedUrl)}" target="_blank" rel="noopener"><img class="shot" src="${esc(urls[i].data.signedUrl)}" alt="${esc(t('prevAlt'))}"></a>` : `<div class="empty">${t('noPhoto')}</div>`}
+    ${v.note ? `<div class="meta" style="margin-top:6px">${t('noteL')}<bdi>${esc(v.note)}</bdi></div>` : ''}
     ${v.read_auto ? `<div style="margin-top:8px"><span class="badge">${t('autoFilled')}</span></div>` : ''}
-    ${v.read_error ? `<div class="meta" style="margin-top:6px;color:var(--bad)">${t('readFail')}${esc(v.read_error === 'unreadable photo' ? t('unreadable') : v.read_error)}</div>` : ''}
-    ${v.status === 'uploaded' ? `<div class="row"><button class="btn sm" type="button" data-read="${v.id}">${t('readThis')}</button></div>` : ''}
+    ${v.read_error ? `<div class="meta" style="margin-top:6px;color:var(--badTxt)">${t('readFail')}${esc(v.read_error === 'unreadable photo' ? t('unreadable') : v.read_error)}</div>` : ''}
+    ${v.status === 'uploaded' ? `<div class="row"><button class="btn sm" type="button" data-read="${esc(v.id)}">${t('readThis')}</button></div>` : ''}
     <div><label>${t('kindL')}</label><select name="kind"><option value="purchase" ${v.kind === 'purchase' ? 'selected' : ''}>${t('kPurchase')}</option><option value="z_report" ${v.kind === 'z_report' ? 'selected' : ''}>${t('kZ')}</option></select></div>
-    <div class="g2"><div><label>${t('supplier')}</label><input name="supplier" value="${esc(v.supplier)}"></div><div><label>${t('trn')}</label><input name="supplier_trn" inputmode="numeric" value="${esc(v.supplier_trn)}"></div></div>
-    <div class="g2"><div><label>${t('invNo')}</label><input name="invoice_no" value="${esc(v.invoice_no)}"></div><div><label>${t('date')}</label><input name="invoice_date" type="date" value="${esc(v.invoice_date)}" required></div></div>
-    <div class="g2"><div><label>${t('exVat')}</label><input name="amount_ex_vat" type="number" step="0.01" value="${esc(v.amount_ex_vat)}"></div><div><label>${t('vat')}</label><input name="vat" type="number" step="0.01" value="${esc(v.vat)}"></div></div>
-    <label>${t('total')}</label><input name="total" type="number" step="0.01" value="${esc(v.total)}" required>
+    <div class="g2"><div><label>${t('supplier')}</label><input name="supplier" dir="auto" value="${esc(v.supplier)}"></div><div><label>${t('trn')}</label><input name="supplier_trn" inputmode="numeric" dir="ltr" value="${esc(v.supplier_trn)}"></div></div>
+    <div class="g2"><div><label>${t('invNo')}</label><input name="invoice_no" dir="ltr" value="${esc(v.invoice_no)}"></div><div><label>${t('date')}</label><input name="invoice_date" type="date" dir="ltr" value="${esc(v.invoice_date)}" required></div></div>
+    <div class="g2"><div><label>${t('exVat')}</label><input name="amount_ex_vat" type="number" step="any" min="0" dir="ltr" value="${esc(v.amount_ex_vat)}"></div><div><label>${t('vat')}</label><input name="vat" type="number" step="any" min="0" dir="ltr" value="${esc(v.vat)}"></div></div>
+    <label>${t('total')}</label><input name="total" type="number" step="any" min="0" dir="ltr" value="${esc(v.total)}" required>
     ${vr(v.restaurant_id) ? '' : `<div class="meta">${t('notVatReg')}</div>`}
-    <div class="row"><button class="btn pri" type="submit">${t('approve')}</button><input name="missing_reason" placeholder="${t('missingPh')}"><button class="btn" type="button" data-missing="${v.id}">${t('returnR')}</button></div>
+    <div class="row"><button class="btn pri" type="submit">${t('approve')}</button><input name="missing_reason" dir="auto" placeholder="${t('missingPh')}"><button class="btn" type="button" data-missing="${esc(v.id)}">${t('returnR')}</button></div>
   </form>`).join('') || `<div class="panel empty">${t('nothingWaiting')}</div>`;
   $('aRests').innerHTML = rests.map(R => { const d = dc.data.filter(x => x.restaurant_id === R.id), late = d.filter(x => dState(x.expires_on) === 'late').length, soon = d.filter(x => dState(x.expires_on) === 'soon').length, pend = inv.data.filter(x => x.restaurant_id === R.id).length;
-    return `<div class="panel"><h2>${esc(R.name)}</h2><div class="meta">${esc(R.area || '')}${R.owner_name ? ' · ' + esc(R.owner_name) : ''}</div>
-    <div class="g2" style="margin-top:8px"><div><div class="meta">${t('ownerCode')}</div><span class="code">${esc(R.owner_code || '')}</span></div><div><div class="meta">${t('staffCode')}</div><span class="code">${esc(R.join_code)}</span></div></div>
+    return `<div class="panel" id="rc-${esc(R.id)}"><h2 dir="auto">${esc(R.name)}</h2><div class="meta"><bdi>${esc(R.area || '')}</bdi>${R.owner_name ? ' · <bdi>' + esc(R.owner_name) + '</bdi>' : ''}</div>
+    <div class="g2" style="margin-top:8px"><div><div class="meta">${t('ownerCode')}</div><span class="code" dir="ltr">${esc(code(R.id, 'owner_code'))}</span></div><div><div class="meta">${t('staffCode')}</div><span class="code" dir="ltr">${esc(code(R.id, 'join_code'))}</span></div></div>
     <div class="meta" style="margin-top:6px">${t('pending')}${pend}${t('docsLate')}${late}${t('docsSoon')}${soon}</div>
-    <label class="sw" style="margin:6px 0 0;color:var(--ink)"><span>${t('autoRestaurant')}</span><input type="checkbox" data-rauto="${R.id}" ${R.auto_read ? 'checked' : ''}></label>
-    <label class="sw" style="margin:0;color:var(--ink)"><span>${t('vatReg')}</span><input type="checkbox" data-rvat="${R.id}" ${R.vat_registered ? 'checked' : ''}></label></div>`; }).join('') || `<div class="empty">${t('noRests')}</div>`;
-  $('aPick').innerHTML = rests.map(R => `<option value="${R.id}">${esc(R.name)}</option>`).join('');
+    <label class="sw" style="margin:6px 0 0;color:var(--ink)"><span>${t('autoRestaurant')}</span><input type="checkbox" data-rauto="${esc(R.id)}" ${R.auto_read ? 'checked' : ''}></label>
+    <label class="sw" style="margin:0;color:var(--ink)"><span>${t('vatReg')}</span><input type="checkbox" data-rvat="${esc(R.id)}" ${R.vat_registered === true ? 'checked' : ''}></label></div>`; }).join('') || `<div class="empty">${t('noRests')}</div>`;
+  const keepPick = $('aPick').value;
+  $('aPick').innerHTML = rests.map(R => `<option value="${esc(R.id)}">${esc(R.name)}</option>`).join('');
+  if (keepPick && rests.some(R => R.id === keepPick)) $('aPick').value = keepPick;
   if (rests.length) loadChat('aChat', $('aPick').value, true);
   fillVatForm(); fillExport();
 }
 $('admin').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) go('admin', b.dataset.go);
   if (b.dataset.missing) { const f = b.closest('form'), why = f.elements.missing_reason.value.trim(); if (!why) return toast(t('tWhyMissing'));
-    const { error } = await SB.from('invoices').update({ status: 'missing', missing_reason: why }).eq('id', b.dataset.missing); if (error) return fail(error); toast(t('tReturned')); loadAdmin(); } });
+    busy(b, async () => { const { error } = await SB.from('invoices').update({ status: 'missing', missing_reason: why }).eq('id', b.dataset.missing); if (error) return fail(error); toast(t('tReturned')); await loadAdmin(); }); } });
 $('admin').addEventListener('click', async e => { const b = e.target.closest('[data-read]'); if (!b) return;
   b.disabled = true; b.textContent = t('reading');
   const { data, error } = await SB.functions.invoke('read-invoice', { body: { invoice_id: b.dataset.read, force: true } });
@@ -451,19 +474,35 @@ $('admin').addEventListener('change', async e => { const x = e.target;
   if (x.dataset.rauto) { const { error } = await SB.from('restaurants').update({ auto_read: x.checked }).eq('id', x.dataset.rauto); if (error) { x.checked = !x.checked; return fail(error); } return toast(x.checked ? t('tOn') : t('tOff')); }
   if (x.dataset.rvat) { const { error } = await SB.from('restaurants').update({ vat_registered: x.checked }).eq('id', x.dataset.rvat); if (error) { x.checked = !x.checked; return fail(error); } toast(x.checked ? t('tOn') : t('tOff')); return loadAdmin(); } });
 $('admin').addEventListener('input', e => { const f = e.target.closest('[data-inv]'); if (!f) return;
-  const el = f.elements, rate = f.dataset.vr === '1' ? 0.05 : 0, r2 = n => Math.round(n * 100) / 100;
-  if (e.target.name === 'amount_ex_vat') { const ex = parseFloat(el.amount_ex_vat.value); if (isNaN(ex)) return; el.vat.value = r2(ex * rate); el.total.value = r2(ex + r2(ex * rate)); }
-  else if (e.target.name === 'vat') { const ex = parseFloat(el.amount_ex_vat.value), v = parseFloat(el.vat.value); if (!isNaN(ex) && !isNaN(v)) el.total.value = r2(ex + v); }
-  else if (e.target.name === 'total') { const tot = parseFloat(el.total.value); if (isNaN(tot)) return; const ex = r2(tot / (1 + rate)); el.amount_ex_vat.value = ex; el.vat.value = r2(tot - ex); } });
-$('admin').addEventListener('submit', async e => { const f = e.target.closest('[data-inv]'); if (!f) return; e.preventDefault();
+  f.dataset.dirty = '1';
+  const el = f.elements, rate = f.dataset.vr === '1' ? 0.05 : 0, r2 = n => Math.round(n * 100) / 100, n = e.target.name;
+  if (['amount_ex_vat', 'vat', 'total'].includes(n)) delete e.target.dataset.auto;
+  const free = x => x.value === '' || x.dataset.auto === '1', put = (x, v) => { if (free(x)) { x.value = v; x.dataset.auto = '1'; } };
+  const manualVat = el.vat.value !== '' && el.vat.dataset.auto !== '1';
+  const manualTot = el.total.value !== '' && el.total.dataset.auto !== '1';
+  if (n === 'amount_ex_vat') { const ex = parseFloat(el.amount_ex_vat.value); if (isNaN(ex)) return;
+    if (manualTot && !manualVat) put(el.vat, r2(parseFloat(el.total.value) - ex)); else { put(el.vat, r2(ex * rate)); const v = parseFloat(el.vat.value); if (!isNaN(v)) put(el.total, r2(ex + v)); } }
+  else if (n === 'vat') { const ex = parseFloat(el.amount_ex_vat.value), v = parseFloat(el.vat.value); if (isNaN(v)) return;
+    const manualEx = el.amount_ex_vat.value !== '' && el.amount_ex_vat.dataset.auto !== '1';
+    if (manualTot && !manualEx) put(el.amount_ex_vat, r2(parseFloat(el.total.value) - v)); else if (!isNaN(ex)) put(el.total, r2(ex + v)); }
+  else if (n === 'total') { const tot = parseFloat(el.total.value); if (isNaN(tot)) return;
+    if (manualVat) put(el.amount_ex_vat, r2(tot - parseFloat(el.vat.value)));
+    else { const exMan = el.amount_ex_vat.value !== '' && el.amount_ex_vat.dataset.auto !== '1'; if (exMan) put(el.vat, r2(tot - parseFloat(el.amount_ex_vat.value))); else { const ex = r2(tot / (1 + rate)); put(el.amount_ex_vat, ex); put(el.vat, r2(tot - ex)); } } } });
+$('admin').addEventListener('submit', e => { const f = e.target.closest('[data-inv]'); if (!f) return; e.preventDefault();
   const fd = new FormData(f), row = { status: 'approved', missing_reason: null };
   ['kind','supplier','supplier_trn','invoice_no','invoice_date','amount_ex_vat','vat','total'].forEach(k => { if (fd.has(k)) { const v = String(fd.get(k)).trim(); row[k] = v === '' ? null : v; } });
-  const { error } = await SB.from('invoices').update(row).eq('id', f.dataset.inv); if (error) return fail(error); toast(t('tApproved')); loadAdmin(); });
-$('newRest').onsubmit = async e => { e.preventDefault();
-  const { data, error } = await SB.from('restaurants').insert({ name: $('nName').value.trim(), area: $('nArea').value.trim() || null, owner_name: $('nOwner').value.trim() || null }).select().single();
-  if (error) return fail(error); $('newRest').reset(); toast(t('ownerCode') + ': ' + data.owner_code + ' · ' + t('staffCode') + ': ' + data.join_code); loadAdmin(); };
+  if (row.supplier_trn) row.supplier_trn = row.supplier_trn.replace(/\D/g, '') || null;
+  const nums = ['amount_ex_vat', 'vat', 'total'].map(k => row[k] == null ? null : +row[k]);
+  if (nums.some(x => x != null && (isNaN(x) || x < 0))) return toast(t('tNeg'), 5000);
+  if (f.dataset.vr === '1' && row.vat == null) return toast(t('tVatEmpty'), 5500);
+  const [exv, vv, tv] = nums; if (exv != null && vv != null && tv != null && Math.abs(exv + vv - tv) > 0.01) return toast(t('tBadSum'), 5500);
+  busy(f.querySelector('button[type=submit]'), async () => { const { error } = await SB.from('invoices').update(row).eq('id', f.dataset.inv); if (error) return fail(error); toast(t('tApproved')); await loadAdmin(); }); });
+$('newRest').onsubmit = e => { e.preventDefault(); busy($('newRest').querySelector('button[type=submit]'), async () => {
+  const { data, error } = await SB.from('restaurants').insert({ name: $('nName').value.trim(), area: $('nArea').value.trim() || null, owner_name: $('nOwner').value.trim() || null }).select('id').single();
+  if (error) return fail(error); $('newRest').reset(); await loadAdmin(); toast(t('tRestMade'), 5000);
+  const card = $('rc-' + data.id); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); };
 $('aPick').onchange = () => loadChat('aChat', $('aPick').value, true);
-$('aSend').onsubmit = async e => { e.preventDefault(); const { error } = await SB.from('messages').insert({ restaurant_id: $('aPick').value, body: $('aText').value.trim(), from_admin: true }); if (error) return fail(error); $('aText').value = ''; loadChat('aChat', $('aPick').value, true); };
+$('aSend').onsubmit = e => { e.preventDefault(); const body = $('aText').value.trim(), rid = $('aPick').value; if (!body || !rid) return; busy($('aSend').querySelector('button'), async () => { const { error } = await SB.from('messages').insert({ restaurant_id: rid, body, from_admin: true }); if (error) return fail(error); $('aText').value = ''; await loadChat('aChat', rid, true); }); };
 
 /* ---------- VAT return draft ---------- */
 const EMS = ['abu_dhabi','dubai','sharjah','ajman','umm_al_quwain','ras_al_khaimah','fujairah'];
@@ -471,8 +510,8 @@ const r2 = n => Math.round((+n || 0) * 100) / 100;
 const fmt = n => r2(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 function periods(first) {
-  const out = [], now = new Date();
-  let y = now.getFullYear(), m = now.getMonth() + 1;
+  const out = [], td = today();
+  let y = +td.slice(0, 4), m = +td.slice(5, 7);
   while ((m - first + 12) % 3 !== 0) { m--; if (m < 1) { m = 12; y--; } }
   for (let i = 0; i < 6; i++) {
     const s = new Date(y, m - 1, 1), e = new Date(y, m + 2, 0);
@@ -484,7 +523,7 @@ function periods(first) {
 let vatRows = [];
 function fillVatForm() {
   const sel = $('vRest'), keep = sel.value;
-  sel.innerHTML = rests.map(R => `<option value="${R.id}">${esc(R.name)}</option>`).join('');
+  sel.innerHTML = rests.map(R => `<option value="${esc(R.id)}">${esc(R.name)}</option>`).join('');
   if (keep && rests.some(R => R.id === keep)) sel.value = keep;
   $('vEmirate').innerHTML = EMS.map(e => `<option value="${e}">${esc(t('em')[e])}</option>`).join('');
   $('vFirst').innerHTML = [1, 2, 3].map(m => `<option value="${m}">${esc(t('qStart')(m))}</option>`).join('');
@@ -494,18 +533,22 @@ function loadVatRest() {
   const R = rests.find(x => x.id === $('vRest').value); if (!R) { $('vOut').innerHTML = ''; return; }
   $('vTrn').value = R.trn || ''; $('vEmirate').value = R.emirate || 'abu_dhabi'; $('vFirst').value = R.vat_first_month || 1;
   const ps = periods(R.vat_first_month || 1), keep = $('vPeriod').value;
-  $('vPeriod').innerHTML = ps.map(p => `<option value="${p.from}|${p.to}|${p.due}">${p.from} → ${p.to}</option>`).join('');
+  $('vPeriod').innerHTML = ps.map(p => `<option value="${p.from}|${p.to}|${p.due}">${p.from} – ${p.to}</option>`).join('');
   if (ps.some(p => `${p.from}|${p.to}|${p.due}` === keep)) $('vPeriod').value = keep;
   runVat();
 }
 async function runVat() {
   const R = rests.find(x => x.id === $('vRest').value); if (!R) return;
-  if (!R.vat_registered) { $('vOut').innerHTML = `<div class="panel">${t('notReg')}</div>`; return; }
+  if (R.vat_registered !== true) { $('vOut').innerHTML = `<div class="panel">${t('notReg')}</div>`; return; }
   const [from, to, due] = $('vPeriod').value.split('|');
-  const { data, error } = await SB.from('invoices').select('id,kind,status,supplier,supplier_trn,invoice_no,invoice_date,amount_ex_vat,vat,total,created_at').eq('restaurant_id', R.id);
-  if (error) return fail(error);
+  const cols = 'id,kind,status,supplier,supplier_trn,invoice_no,invoice_date,amount_ex_vat,vat,total,created_at';
+  const [qa, qp] = await Promise.all([
+    SB.from('invoices').select(cols).eq('restaurant_id', R.id).eq('status', 'approved').gte('invoice_date', from).lte('invoice_date', to).order('invoice_date').limit(5000),
+    SB.from('invoices').select(cols).eq('restaurant_id', R.id).neq('status', 'approved').limit(5000)
+  ]);
+  if (qa.error || qp.error) return fail(qa.error || qp.error);
   const inP = v => v.invoice_date ? (v.invoice_date >= from && v.invoice_date <= to) : (uaeDate(v.created_at) >= from && uaeDate(v.created_at) <= to);
-  const rows = data.filter(inP), ok = rows.filter(v => v.status === 'approved'), pending = rows.filter(v => v.status !== 'approved');
+  const ok = qa.data, pending = qp.data.filter(inP);
   const ex = v => v.amount_ex_vat != null ? +v.amount_ex_vat : (+v.total || 0) - (+v.vat || 0);
   const sales = ok.filter(v => v.kind === 'z_report'), buys = ok.filter(v => v.kind === 'purchase');
   const trnOk = v => /^\d{15}$/.test(String(v.supplier_trn || ''));
@@ -528,29 +571,30 @@ async function runVat() {
     <p class="meta" style="margin:10px 0 0">${t('dueBy')}<strong>${esc(due)}</strong></p>
     ${zero.length ? `<p class="meta" style="margin:6px 0 0">${t('vatZeroN')(zero.length)}</p>` : ''}
     <button class="btn sm" type="button" id="vCsv" style="margin-top:10px">${t('csv')}</button></div>
-    ${excl.length ? `<div class="panel"><h2>${t('exclH')}</h2>${excl.map(v => `<div class="item"><div class="grow"><div>${esc(v.supplier || '—')} · ${esc(v.invoice_date || '')}</div><div class="meta">${t('noTrn')}</div></div><strong>${fmt(v.vat)}</strong></div>`).join('')}</div>` : ''}
+    ${excl.length ? `<div class="panel"><h2>${t('exclH')}</h2>${excl.map(v => `<div class="item"><div class="grow"><div><bdi>${esc(v.supplier || '—')}</bdi> · ${esc(v.invoice_date || '')}</div><div class="meta">${t('noTrn')}</div></div><strong>${fmt(v.vat)}</strong></div>`).join('')}</div>` : ''}
     <div class="warn">${t('vNotes')}</div>`;
 }
 $('vRest').onchange = loadVatRest;
 $('vPeriod').onchange = runVat;
-$('vSaveProfile').onclick = async () => {
+$('vSaveProfile').onclick = () => busy($('vSaveProfile'), async () => {
+  if (!rests.some(x => x.id === $('vRest').value)) return;
   const trn = $('vTrn').value.replace(/\D/g, '');
   if (trn && trn.length !== 15) return toast(t('badTrn'));
   const upd = { trn: trn || null, emirate: $('vEmirate').value, vat_first_month: +$('vFirst').value };
   const { error } = await SB.from('restaurants').update(upd).eq('id', $('vRest').value);
   if (error) return fail(error);
-  Object.assign(rests.find(x => x.id === $('vRest').value), upd); toast(t('tSaved')); loadVatRest(); };
+  Object.assign(rests.find(x => x.id === $('vRest').value), upd); toast(t('tSaved')); loadVatRest(); });
 $('admin').addEventListener('click', e => { if (e.target.id !== 'vCsv') return;
-  const csv = '﻿' + vatRows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n');
+  const csv = '﻿' + vatRows.map(r => r.map(csvCell).join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = 'VAT-' + ($('vPeriod').value.split('|')[0] || 'period') + '.csv'; document.body.appendChild(a); a.click(); a.remove(); });
 
 /* ---------- export ---------- */
 function fillExport() {
   const sel = $('xRest'), keep = sel.value;
-  sel.innerHTML = rests.map(R => `<option value="${R.id}">${esc(R.name)}</option>`).join('');
+  sel.innerHTML = rests.map(R => `<option value="${esc(R.id)}">${esc(R.name)}</option>`).join('');
   if (keep && rests.some(R => R.id === keep)) sel.value = keep;
-  if (!$('xFrom').value) { const d = new Date(); $('xFrom').value = ymd(new Date(d.getFullYear(), d.getMonth(), 1)); $('xTo').value = ymd(new Date(d.getFullYear(), d.getMonth() + 1, 0)); }
+  if (!$('xFrom').value) { const td = today(), y = +td.slice(0, 4), m = +td.slice(5, 7); $('xFrom').value = ymd(new Date(y, m - 1, 1)); $('xTo').value = ymd(new Date(y, m, 0)); }
 }
 $('xBtn').onclick = async () => {
   const R = rests.find(x => x.id === $('xRest').value); if (!R) return;
@@ -561,13 +605,13 @@ $('xBtn').onclick = async () => {
   if (!data.length) return toast(t('expNone'));
   const ex = v => v.amount_ex_vat != null ? +v.amount_ex_vat : (+v.total || 0) - (+v.vat || 0);
   const rows = [['Date', 'Type', 'Supplier', 'Supplier TRN', 'Invoice No', 'Amount before VAT (AED)', 'VAT (AED)', 'Total (AED)', 'VAT recoverable (valid TRN)', 'Note', 'Received on']]
-    .concat(data.map(v => [v.invoice_date || '', v.kind === 'z_report' ? 'Sales - cashier report' : 'Purchase', v.supplier || '', v.supplier_trn || '', v.invoice_no || '', r2(ex(v)), r2(v.vat), r2(v.total), v.kind === 'purchase' && +v.vat > 0 && /^\d{15}$/.test(String(v.supplier_trn || '')) ? 'Yes' : 'No', v.note || '', uaeDate(v.created_at)]));
-  const csv = '﻿' + rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n');
+    .concat(data.map(v => [v.invoice_date || '', v.kind === 'z_report' ? 'Sales - cashier report' : 'Purchase', v.supplier || '', v.supplier_trn || '', v.invoice_no || '', r2(ex(v)), r2(v.vat), r2(v.total), R.vat_registered === true && v.kind === 'purchase' && +v.vat > 0 && /^\d{15}$/.test(String(v.supplier_trn || '')) ? 'Yes' : 'No', v.note || '', uaeDate(v.created_at)]));
+  const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = 'Qaydora-' + R.name.replace(/[^\w؀-ۿ-]+/g, '-') + '-' + (from || 'all') + '-' + (to || '') + '.csv';
   document.body.appendChild(a); a.click(); a.remove(); toast(t('expDone')(data.length)); };
 
-$('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('qdr-lang', lang); } catch (e) {} applyLang(); if (rest && !$('rest').hidden) loadRest(); if (me && me.role === 'admin' && !$('admin').hidden) loadAdmin(); };
+$('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('qdr-lang', lang); } catch (e) {} applyLang(); $('docMsg').hidden = true; if (rest && !$('rest').hidden) loadRest(); if (me && me.role === 'admin' && !$('admin').hidden) { if ($('aInbox').querySelector('[data-dirty]')) fillVatForm(); else loadAdmin(); } };
 applyLang();
 boot();
 }
