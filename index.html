@@ -16,13 +16,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(16px,4vw);padding-top:calc(12px + env(safe-area-inset-top,0px));background:var(--navy);color:#fff}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700}
 .logo{width:32px;height:32px;border-radius:8px;background:var(--blue);display:grid;place-items:center}
-.who{font-size:14px;color:#c9d4ea}
+.who{font-size:14px;color:#c9d4ea;display:inline-block;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.top>div:last-child{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .wrap{max-width:1000px;margin:0 auto;padding:18px max(16px,4vw) 96px}
 h1{font-size:clamp(23px,4vw,32px);line-height:1.15;margin:0 0 4px}
 h2{font-size:18px;margin:0 0 10px}
 .sub{color:var(--soft);margin:0}
 .btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.btn.pri{background:#0062d6;border-color:#0062d6;color:#fff;-webkit-text-fill-color:#fff;font-weight:600}
 .btn.sm{min-height:38px;padding:4px 12px;font-size:14px}
 .btn:disabled{opacity:.55;cursor:wait}
 .btn:focus-visible,input:focus-visible,select:focus-visible,.nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -221,6 +222,7 @@ const SB = supabase.createClient('https://wotmxfntopqvscstnrnn.supabase.co', 'sb
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n => Math.round(+n || 0).toLocaleString('en-US');
+const uaeTime = s => { try { return new Date(s).toLocaleString('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).replace(',', ''); } catch (e) { return String(s).slice(0, 16).replace('T', ' '); } };
 const today = () => new Date().toLocaleDateString('en-CA');
 
 const L = {
@@ -361,7 +363,7 @@ function docMessage(d) {
 }
 $('rest').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) go('rest', b.dataset.go);
-  if (b.dataset.dmsg) { $('docMsgText').textContent = docMessage(docs.find(d => d.id === b.dataset.dmsg)); $('docMsg').hidden = false; }
+  if (b.dataset.dmsg) { $('docMsgText').textContent = docMessage(docs.find(d => d.id === b.dataset.dmsg)); $('docMsg').hidden = false; $('docMsg').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   if (b.dataset.drenew && !b.parentElement.querySelector('.newexp')) b.insertAdjacentHTML('afterend', `<input class="newexp" type="date" aria-label="${t('newExp')}"><button class="btn sm pri" type="button" data-dsave="${b.dataset.drenew}">${t('save')}</button>`);
   if (b.dataset.dsave) { const v = b.parentElement.querySelector('.newexp').value; if (!v) return toast(t('tPickDate'));
     const { error } = await SB.from('documents').update({ expires_on: v }).eq('id', b.dataset.dsave); if (error) return fail(error); $('docMsg').hidden = true; toast(t('tDocUpd')); loadRest(); } });
@@ -389,7 +391,7 @@ $('upForm').onsubmit = async e => { e.preventDefault(); if (!shot) return toast(
 async function loadChat(el, rid, asAdmin) {
   const { data, error } = await SB.from('messages').select('*').eq('restaurant_id', rid).order('created_at').limit(100);
   if (error) return fail(error);
-  const box = $(el); box.innerHTML = data.map(m => `<div class="msg ${m.from_admin === asAdmin ? 'me' : ''}">${esc(m.body)}<small>${m.from_admin ? t('fromQ') : t('fromR')} · ${esc(m.created_at.slice(0, 16).replace('T', ' '))}</small></div>`).join('') || `<div class="empty">${t('noMsgs')}</div>`;
+  const box = $(el); box.innerHTML = data.map(m => `<div class="msg ${m.from_admin === asAdmin ? 'me' : ''}">${esc(m.body)}<small>${m.from_admin ? t('fromQ') : t('fromR')} · ${esc(uaeTime(m.created_at))}</small></div>`).join('') || `<div class="empty">${t('noMsgs')}</div>`;
   box.scrollTop = box.scrollHeight;
 }
 $('rSend').onsubmit = async e => { e.preventDefault(); const { error } = await SB.from('messages').insert({ restaurant_id: rest.id, body: $('rText').value.trim(), from_admin: false }); if (error) return fail(error); $('rText').value = ''; loadChat('rChat', rest.id, false); };
@@ -408,7 +410,7 @@ async function loadAdmin() {
   rests = r.data; const rn = id => (rests.find(x => x.id === id) || {}).name || ''; const vr = id => (rests.find(x => x.id === id) || {}).vat_registered !== false;
   const urls = await Promise.all(inv.data.map(v => SB.storage.from('invoices').createSignedUrl(v.photo_path, 3600)));
   $('aInbox').innerHTML = inv.data.map((v, i) => `<form class="panel" data-inv="${v.id}" data-vr="${vr(v.restaurant_id) ? 1 : 0}">
-    <div class="row" style="margin:0 0 8px;justify-content:space-between"><strong>${esc(rn(v.restaurant_id))}</strong><span class="meta">${KIND(v.kind)} · ${esc(v.created_at.slice(0, 16).replace('T', ' '))}</span></div>
+    <div class="row" style="margin:0 0 8px;justify-content:space-between"><strong>${esc(rn(v.restaurant_id))}</strong><span class="meta">${KIND(v.kind)} · ${esc(uaeTime(v.created_at))}</span></div>
     ${urls[i].data ? `<a href="${esc(urls[i].data.signedUrl)}" target="_blank" rel="noopener"><img class="shot" src="${esc(urls[i].data.signedUrl)}" alt=""></a>` : `<div class="empty">${t('noPhoto')}</div>`}
     ${v.note ? `<div class="meta" style="margin-top:6px">${t('noteL')}${esc(v.note)}</div>` : ''}
     ${v.read_auto ? `<div style="margin-top:8px"><span class="badge">${t('autoFilled')}</span></div>` : ''}
