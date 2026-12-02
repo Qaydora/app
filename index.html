@@ -84,6 +84,26 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .warn{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--ink)}
 .scroll{overflow-x:auto}
 [hidden]{display:none!important}
+.ckq{padding:12px 0;border-bottom:1px solid var(--line)}
+.ckq:last-child{border-bottom:0}
+.ckq p{margin:0 0 8px;font-weight:600}
+.tri{display:flex;gap:6px}
+.tri button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px}
+.tri button[aria-pressed=true][data-c=g]{background:color-mix(in srgb,var(--good) 18%,transparent);border-color:var(--good);font-weight:700}
+.tri button[aria-pressed=true][data-c=y]{background:color-mix(in srgb,var(--warn) 20%,transparent);border-color:var(--warn);font-weight:700}
+.tri button[aria-pressed=true][data-c=r]{background:color-mix(in srgb,var(--bad) 18%,transparent);border-color:var(--bad);font-weight:700}
+.ckq input{margin-top:8px;min-height:40px;font-size:15px}
+.ckrep{background:#fff;color:#0b1630;border:1px solid var(--line);border-radius:14px;padding:20px}
+.ckrep .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:3px solid #c9a227;padding-bottom:10px;margin-bottom:12px}
+.ckrep .hd b{font-size:20px;color:#0b1630}
+.ckrep .sum{display:flex;gap:8px;margin:10px 0 14px}
+.ckrep .sum div{flex:1;text-align:center;border-radius:10px;padding:8px 4px;font-size:13px}
+.ckrep .sum strong{display:block;font-size:24px}
+.ckrep .ln{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #e6eaf2}
+.ckrep .ln .dot{margin-top:6px}
+.ckrep .ln small{display:block;color:#5a6680}
+.ckrep .ft{margin-top:14px;font-size:13px;color:#5a6680}
+@media print{.top,.nav,.toast,.noprint{display:none!important}body{background:#fff}.wrap{padding:0}.ckrep{border:0;padding:0}.dot,.ckrep .sum div{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -201,6 +221,23 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       </div>
       <div id="vOut"></div>
     </div>
+    <div data-v="check" hidden>
+      <div class="noprint">
+        <h1 data-t="ckH">الفحص السريع</h1>
+        <p class="sub" data-t="ckSub">20 دقيقة مع صاحب المطعم: قيّم كل بند، ثم اترك له تقريرًا من صفحة واحدة.</p>
+        <div class="panel" style="margin-top:14px">
+          <div class="g2"><div><label for="ckName" data-t="restName">اسم المطعم</label><input id="ckName" dir="auto"></div>
+          <div><label for="ckArea" data-t="area">المنطقة</label><input id="ckArea" dir="auto"></div></div>
+          <label for="ckOwner" data-t="owner">صاحب المطعم</label><input id="ckOwner" dir="auto">
+        </div>
+        <div class="panel" id="ckList"></div>
+        <div class="row"><button class="btn pri" type="button" id="ckMake" style="flex:1" data-t="ckMake">إنشاء التقرير</button><button class="btn" type="button" id="ckReset" data-t="ckReset">فحص جديد</button></div>
+      </div>
+      <div id="ckOut" style="margin-top:16px" hidden>
+        <div class="ckrep" id="ckRep"></div>
+        <div class="row noprint"><button class="btn pri" type="button" id="ckPrint" style="flex:1" data-t="ckPrint">طباعة / حفظ PDF</button><button class="btn" type="button" id="ckCopy" style="flex:1" data-t="ckCopy">نسخ لواتساب</button></div>
+      </div>
+    </div>
     <div data-v="amsgs" hidden>
       <h1 data-t="navMsgs">الرسائل</h1>
       <label for="aPick" data-t="restaurant">المطعم</label><select id="aPick"></select>
@@ -212,6 +249,7 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
     <button type="button" data-go="inbox" aria-current="true" data-t="navInv">الفواتير</button>
     <button type="button" data-go="rests" data-t="restsH">المطاعم</button>
     <button type="button" data-go="avat" data-t="navVat">الضريبة</button>
+    <button type="button" data-go="check" data-t="ckNav">الفحص</button>
     <button type="button" data-go="amsgs" data-t="navMsgs">الرسائل</button>
   </nav>
 </section>
@@ -234,7 +272,13 @@ const busy = async (btn, fn) => { if (btn && btn.disabled) return; if (btn) btn.
 const REST_COLS = 'id,name,area,owner_name,monthly_fee,fee_paid,auto_read,vat_registered,trn,emirate,vat_first_month,created_at';
 
 const L = {
- ar:{authIn:'تسجيل الدخول',authUp:'حساب جديد',authSub:'حساب مطعمك مع قيدورا.',email:'البريد الإلكتروني',pass:'كلمة المرور (8 أحرف على الأقل)',btnIn:'دخول',btnUp:'إنشاء الحساب',swToUp:'ليس لديك حساب؟ أنشئ حسابًا',swToIn:'لديك حساب؟ سجّل الدخول',
+ ar:{
+  ckNav:'الفحص',ckH:'الفحص السريع',ckSub:'20 دقيقة مع صاحب المطعم: قيّم كل بند، ثم اترك له تقريرًا من صفحة واحدة.',
+  ckItems:['فواتير المشتريات محفوظة ومرتّبة','فواتير الموردين يظهر فيها الرقم الضريبي ومبلغ الضريبة بوضوح','تقرير إقفال الكاشير يُحفظ كل يوم','الكاش اليومي يُطابَق مع تقرير الكاشير','مبيعات منصات التوصيل تُطابَق مع ما يصل إلى البنك','تكلفة أهم الأطباق معروفة ومحسوبة','وضع ضريبة القيمة المضافة واضح: الإقرارات تُقدَّم في وقتها، أو المبيعات تُتابَع إن لم يكن المطعم مسجّلًا','الرخص والشهادات سارية (الرخصة التجارية، شهادة الغاز، الدفاع المدني…)','للمطعم حساب بنكي منفصل عن الحساب الشخصي'],
+  ckG:'سليم',ckY:'يحتاج انتباه',ckR:'خطر',ckNotePh:'ملاحظة (اختياري)',ckMake:'إنشاء التقرير',ckReset:'فحص جديد',ckPrint:'طباعة / حفظ PDF',ckCopy:'نسخ لواتساب',
+  ckNeed:n=>'قيّم كل البنود أولًا. الباقي: '+n,ckRepH:'تقرير الفحص السريع',ckDate:'التاريخ: ',ckNext:'الخطوة التالية: نعالج البنود الحمراء أولًا، ثم الصفراء. قيدورا تتولّى ذلك ضمن مسك الدفاتر الشهري.',
+  ckFoot:'هذا فحص أولي سريع مبني على ما شوهد في الزيارة، وليس تدقيقًا ولا رأيًا قانونيًا.',ckContact:'قيدورا لمسك الدفاتر والمحاسبة · واتساب ‎+971 56 618 8739 · qaydora.ae',ckResetQ:'سيُمسح الفحص الحالي. متابعة؟',
+  authIn:'تسجيل الدخول',authUp:'حساب جديد',authSub:'حساب مطعمك مع قيدورا.',email:'البريد الإلكتروني',pass:'كلمة المرور (8 أحرف على الأقل)',btnIn:'دخول',btnUp:'إنشاء الحساب',swToUp:'ليس لديك حساب؟ أنشئ حسابًا',swToIn:'لديك حساب؟ سجّل الدخول',
   joinH:'اربط حسابك بالمطعم',joinSub:'أدخل رمز المطعم الذي أعطاك إياه قيدورا.',code:'رمز المطعم',codePh:'مثال: QDR001',yourName:'اسمك',namePh:'مثال: رشيد – كاشير',link:'ربط',
   profitToday:'ربح اليوم',lastReviewed:'آخر يوم مراجَع · ',noFigures:'لا أرقام بعد',sales:'المبيعات',purchases:'المشتريات',thisMonth:'هذا الشهر',profitNote:'من الفواتير وتقارير الكاشير بعد مراجعتها.',aed:' درهم',
   shootBtn:'📷 صوّر فاتورة',lastSent:'آخر ما أُرسل',nothingSent:'لم تُرسل أي صورة بعد.',shootH:'صوّر وأرسل',shootSub:'صوّر أي فاتورة أو تقرير إقفال الكاشير. صورة واضحة تكفي، ولا داعي لكتابة أي شيء.',kPurchase:'فاتورة مشتريات',kZ:'تقرير إقفال الكاشير',photo:'الصورة',note:'ملاحظة (اختياري)',notePh:'مثال: دُفعت كاش',send:'إرسال',sending:'جارٍ الإرسال…',
@@ -260,7 +304,13 @@ const L = {
   prevAlt:'معاينة الصورة',msgL:'الرسالة',replyL:'الرد',menuL:'القائمة',tVatEmpty:'المطعم مسجّل في الضريبة: اكتب مبلغ الضريبة (0 إن لم توجد)',tBadSum:'قبل الضريبة + الضريبة لا يساوي الإجمالي',tNeg:'لا تُقبل مبالغ سالبة',tBigImg:'الصورة كبيرة جدًا أو ليست صورة',tRestMade:'أُنشئ المطعم. رمزاه في القائمة أدناه.',
   gas:(r,a,ended,d)=>`السلام عليكم،\nنحن ${r}${a?' ('+a+')':''}.\nشهادة سلامة تمديدات الغاز لدينا ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nنرجو تحديد موعد للفحص وإصدار الشهادة المجدّدة، وإفادتنا بالمستندات المطلوبة منّا.\nشكرًا لكم.`,
   remind:(n,ended,d)=>`تذكير: ${n} ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nالمطلوب: بدء إجراءات التجديد وإرسال النسخة الجديدة.`},
- en:{authIn:'Sign in',authUp:'Create account',authSub:'Your restaurant account with Qaydora.',email:'Email',pass:'Password (at least 8 characters)',btnIn:'Sign in',btnUp:'Create account',swToUp:"Don't have an account? Create one",swToIn:'Have an account? Sign in',
+ en:{
+  ckNav:'Check',ckH:'Quick check',ckSub:'20 minutes with the owner: rate each item, then leave a one-page report.',
+  ckItems:['Purchase invoices are kept and organised','Supplier invoices clearly show the TRN and the VAT amount','The cashier closing (Z) report is kept every day','Daily cash is matched to the cashier report','Delivery-platform sales are matched to what reaches the bank','The cost of the main dishes is known and calculated','VAT position is clear: returns filed on time, or sales are monitored if not registered','Licences and certificates are valid (trade licence, gas certificate, Civil Defence…)','The restaurant has a bank account separate from the personal one'],
+  ckG:'Fine',ckY:'Needs attention',ckR:'Risk',ckNotePh:'Note (optional)',ckMake:'Create report',ckReset:'New check',ckPrint:'Print / save PDF',ckCopy:'Copy for WhatsApp',
+  ckNeed:n=>'Rate every item first. Left: '+n,ckRepH:'Quick check report',ckDate:'Date: ',ckNext:'Next step: fix the red items first, then the yellow ones. Qaydora handles this as part of monthly bookkeeping.',
+  ckFoot:'This is a short first check based on what was seen during the visit. It is not an audit or legal advice.',ckContact:'Qaydora Bookkeeping & Accounting · WhatsApp +971 56 618 8739 · qaydora.ae',ckResetQ:'The current check will be cleared. Continue?',
+  authIn:'Sign in',authUp:'Create account',authSub:'Your restaurant account with Qaydora.',email:'Email',pass:'Password (at least 8 characters)',btnIn:'Sign in',btnUp:'Create account',swToUp:"Don't have an account? Create one",swToIn:'Have an account? Sign in',
   joinH:'Link your account to the restaurant',joinSub:'Enter the restaurant code Qaydora gave you.',code:'Restaurant code',codePh:'e.g. QDR001',yourName:'Your name',namePh:'e.g. Rashid – Cashier',link:'Link',
   profitToday:"Today's profit",lastReviewed:'Last reviewed day · ',noFigures:'No figures yet',sales:'Sales',purchases:'Purchases',thisMonth:'This month',profitNote:'From invoices and cashier reports after review.',aed:' AED',
   shootBtn:'📷 Photo an invoice',lastSent:'Recently sent',nothingSent:'No photos sent yet.',shootH:'Take a photo and send',shootSub:'Photo any invoice or the cashier closing report. One clear photo is enough. No typing needed.',kPurchase:'Purchase invoice',kZ:'Cashier closing report (Z)',photo:'Photo',note:'Note (optional)',notePh:'e.g. paid in cash',send:'Send',sending:'Sending…',
@@ -612,6 +662,36 @@ $('xBtn').onclick = async () => {
   document.body.appendChild(a); a.click(); a.remove(); toast(t('expDone')(data.length)); };
 
 $('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('qdr-lang', lang); } catch (e) {} applyLang(); $('docMsg').hidden = true; if (rest && !$('rest').hidden) loadRest(); if (me && me.role === 'admin' && !$('admin').hidden) { if ($('aInbox').querySelector('[data-dirty]')) fillVatForm(); else loadAdmin(); } };
+
+/* Quick check (Walid's 20-minute visit tool). Kept on this device only. */
+let CK = { s: {}, n: {} };
+try { CK = Object.assign(CK, JSON.parse(localStorage.getItem('qdr-check') || '{}')); } catch (e) {}
+['ckName','ckArea','ckOwner'].forEach(id => { try { $(id).value = CK[id] || ''; } catch (e) {} $(id).addEventListener('input', () => { CK[id] = $(id).value; ckSave(); }); });
+function ckSave() { try { localStorage.setItem('qdr-check', JSON.stringify(CK)); } catch (e) {} }
+const CKC = { g: 'ok', y: 'soon', r: 'late' };
+function renderCheck() {
+  $('ckList').innerHTML = t('ckItems').map((q, i) => `<div class="ckq"><p>${i + 1}. ${esc(q)}</p><div class="tri" role="group" aria-label="${esc(q)}">${['g','y','r'].map(c => `<button type="button" data-ck="${i}" data-c="${c}" aria-pressed="${CK.s[i] === c}"><i class="dot d-${CKC[c]}"></i> ${t('ck' + c.toUpperCase())}</button>`).join('')}</div><input data-ckn="${i}" dir="auto" placeholder="${esc(t('ckNotePh'))}" value="${esc(CK.n[i] || '')}"></div>`).join('');
+  if (!$('ckOut').hidden) ckReport();
+}
+$('ckList').addEventListener('click', e => { const b = e.target.closest('[data-ck]'); if (!b) return; CK.s[b.dataset.ck] = b.dataset.c; ckSave(); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('ckList').addEventListener('input', e => { const i = e.target.dataset.ckn; if (i == null) return; CK.n[i] = e.target.value; ckSave(); });
+function ckRows() { const items = t('ckItems'), ord = { r: 0, y: 1, g: 2 }; return items.map((q, i) => ({ q, c: CK.s[i], n: (CK.n[i] || '').trim() })).filter(x => x.c).sort((a, b) => ord[a.c] - ord[b.c]); }
+function ckReport() {
+  const rows = ckRows(), cnt = c => rows.filter(x => x.c === c).length;
+  const col = { g: '#14a05a', y: '#c98400', r: '#e5484d' };
+  $('ckRep').innerHTML = `<div class="hd"><div><b>${t('ckRepH')}</b><div dir="auto" style="font-size:17px;margin-top:4px">${esc($('ckName').value || '—')}</div><div class="meta" style="color:#5a6680">${[$('ckArea').value, $('ckOwner').value].filter(Boolean).map(esc).join(' · ')}</div></div><div style="text-align:end"><b style="font-size:16px">Qaydora · قيدورا</b><div style="font-size:13px;color:#5a6680">${t('ckDate')}<bdi>${today()}</bdi></div></div></div>
+  <div class="sum">${['r','y','g'].map(c => `<div style="background:${col[c]}1f"><strong style="color:${col[c]}">${cnt(c)}</strong>${t('ck' + c.toUpperCase())}</div>`).join('')}</div>
+  ${rows.map(x => `<div class="ln"><i class="dot d-${CKC[x.c]}"></i><div class="grow">${esc(x.q)}${x.n ? `<small dir="auto">${esc(x.n)}</small>` : ''}</div></div>`).join('')}
+  <p style="font-weight:600;margin:14px 0 0">${t('ckNext')}</p><div class="ft">${t('ckFoot')}<br>${t('ckContact').split(' · ').map(s => '<bdi>' + esc(s) + '</bdi>').join(' · ')}</div>`;
+}
+$('ckMake').onclick = () => { const left = t('ckItems').length - Object.keys(CK.s).length; if (left > 0) return toast(t('ckNeed')(left)); ckReport(); $('ckOut').hidden = false; $('ckOut').scrollIntoView({ behavior: 'smooth' }); };
+$('ckPrint').onclick = () => window.print();
+$('ckCopy').onclick = async () => { const em = { r: '🔴', y: '🟡', g: '🟢' };
+  const txt = [t('ckRepH') + ' – ' + ($('ckName').value || ''), t('ckDate') + today(), '', ...ckRows().map(x => em[x.c] + ' ' + x.q + (x.n ? ' (' + x.n + ')' : '')), '', t('ckNext'), '', t('ckContact')].join('\n');
+  try { await navigator.clipboard.writeText(txt); toast(t('tCopied')); } catch (e) { toast(t('tCopyManual')); } };
+$('ckReset').onclick = () => { if (!confirm(t('ckResetQ'))) return; CK = { s: {}, n: {} }; ckSave(); ['ckName','ckArea','ckOwner'].forEach(id => $(id).value = ''); $('ckOut').hidden = true; renderCheck(); };
+$('langBtn').addEventListener('click', renderCheck);
+renderCheck();
 applyLang();
 boot();
 }
