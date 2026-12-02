@@ -275,6 +275,8 @@ const L = {
  ar:{
   ckNav:'الفحص',ckH:'الفحص السريع',ckSub:'20 دقيقة مع صاحب المطعم: قيّم كل بند، ثم اترك له تقريرًا من صفحة واحدة.',
   ckItems:['فواتير المشتريات محفوظة ومرتّبة','فواتير الموردين يظهر فيها الرقم الضريبي ومبلغ الضريبة بوضوح','تقرير إقفال الكاشير يُحفظ كل يوم','الكاش اليومي يُطابَق مع تقرير الكاشير','مبيعات منصات التوصيل تُطابَق مع ما يصل إلى البنك','تكلفة أهم الأطباق معروفة ومحسوبة','وضع ضريبة القيمة المضافة واضح: الإقرارات تُقدَّم في وقتها، أو المبيعات تُتابَع إن لم يكن المطعم مسجّلًا','الرخص والشهادات سارية (الرخصة التجارية، شهادة الغاز، الدفاع المدني…)','للمطعم حساب بنكي منفصل عن الحساب الشخصي'],
+  ckBad:['فواتير المشتريات غير محفوظة أو غير مرتّبة','فواتير موردين لا يظهر فيها الرقم الضريبي أو مبلغ الضريبة بوضوح','تقرير إقفال الكاشير لا يُحفظ كل يوم','الكاش اليومي لا يُطابَق مع تقرير الكاشير','مبيعات منصات التوصيل لا تُطابَق مع ما يصل إلى البنك','تكلفة أهم الأطباق غير معروفة','وضع ضريبة القيمة المضافة غير واضح','رخص أو شهادات منتهية أو قريبة الانتهاء','لا يوجد حساب بنكي منفصل للمطعم عن الحساب الشخصي'],
+  ckPart:'جزئيًا: ',ckLegend:'🔴 غير موجود · 🟡 موجود جزئيًا · 🟢 موجود وسليم',
   ckG:'سليم',ckY:'يحتاج انتباه',ckR:'خطر',ckNotePh:'ملاحظة (اختياري)',ckMake:'إنشاء التقرير',ckReset:'فحص جديد',ckPrint:'طباعة / حفظ PDF',ckCopy:'نسخ لواتساب',
   ckNeed:n=>'قيّم كل البنود أولًا. الباقي: '+n,ckRepH:'تقرير الفحص السريع',ckDate:'التاريخ: ',ckNext:'الخطوة التالية: نعالج البنود الحمراء أولًا، ثم الصفراء. قيدورا تتولّى ذلك ضمن مسك الدفاتر الشهري.',
   ckFoot:'هذا فحص أولي سريع مبني على ما شوهد في الزيارة، وليس تدقيقًا ولا رأيًا قانونيًا.',ckContact:'قيدورا لمسك الدفاتر والمحاسبة · واتساب ‎+971 56 618 8739 · qaydora.ae',ckResetQ:'سيُمسح الفحص الحالي. متابعة؟',
@@ -307,6 +309,8 @@ const L = {
  en:{
   ckNav:'Check',ckH:'Quick check',ckSub:'20 minutes with the owner: rate each item, then leave a one-page report.',
   ckItems:['Purchase invoices are kept and organised','Supplier invoices clearly show the TRN and the VAT amount','The cashier closing (Z) report is kept every day','Daily cash is matched to the cashier report','Delivery-platform sales are matched to what reaches the bank','The cost of the main dishes is known and calculated','VAT position is clear: returns filed on time, or sales are monitored if not registered','Licences and certificates are valid (trade licence, gas certificate, Civil Defence…)','The restaurant has a bank account separate from the personal one'],
+  ckBad:['Purchase invoices are not kept or not organised','Some supplier invoices do not clearly show the TRN or the VAT amount','The cashier closing (Z) report is not kept every day','Daily cash is not matched to the cashier report','Delivery-platform sales are not matched to what reaches the bank','The cost of the main dishes is not known','The VAT position is not clear','Some licences or certificates have expired or expire soon','The restaurant has no bank account separate from the personal one'],
+  ckPart:'Partly: ',ckLegend:'🔴 Not in place · 🟡 Partly in place · 🟢 In place',
   ckG:'Fine',ckY:'Needs attention',ckR:'Risk',ckNotePh:'Note (optional)',ckMake:'Create report',ckReset:'New check',ckPrint:'Print / save PDF',ckCopy:'Copy for WhatsApp',
   ckNeed:n=>'Rate every item first. Left: '+n,ckRepH:'Quick check report',ckDate:'Date: ',ckNext:'Next step: fix the red items first, then the yellow ones. Qaydora handles this as part of monthly bookkeeping.',
   ckFoot:'This is a short first check based on what was seen during the visit. It is not an audit or legal advice.',ckContact:'Qaydora Bookkeeping & Accounting · WhatsApp +971 56 618 8739 · qaydora.ae',ckResetQ:'The current check will be cleared. Continue?',
@@ -675,19 +679,20 @@ function renderCheck() {
 }
 $('ckList').addEventListener('click', e => { const b = e.target.closest('[data-ck]'); if (!b) return; CK.s[b.dataset.ck] = b.dataset.c; ckSave(); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 $('ckList').addEventListener('input', e => { const i = e.target.dataset.ckn; if (i == null) return; CK.n[i] = e.target.value; ckSave(); });
-function ckRows() { const items = t('ckItems'), ord = { r: 0, y: 1, g: 2 }; return items.map((q, i) => ({ q, c: CK.s[i], n: (CK.n[i] || '').trim() })).filter(x => x.c).sort((a, b) => ord[a.c] - ord[b.c]); }
+function ckRows() { const items = t('ckItems'), ord = { r: 0, y: 1, g: 2 }; const bad = t('ckBad'); return items.map((q, i) => ({ q: CK.s[i] === 'r' ? bad[i] : CK.s[i] === 'y' ? t('ckPart') + q : q, c: CK.s[i], n: (CK.n[i] || '').trim() })).filter(x => x.c).sort((a, b) => ord[a.c] - ord[b.c]); }
 function ckReport() {
   const rows = ckRows(), cnt = c => rows.filter(x => x.c === c).length;
   const col = { g: '#14a05a', y: '#c98400', r: '#e5484d' };
   $('ckRep').innerHTML = `<div class="hd"><div><b>${t('ckRepH')}</b><div dir="auto" style="font-size:17px;margin-top:4px">${esc($('ckName').value || '—')}</div><div class="meta" style="color:#5a6680">${[$('ckArea').value, $('ckOwner').value].filter(Boolean).map(esc).join(' · ')}</div></div><div style="text-align:end"><b style="font-size:16px">Qaydora · قيدورا</b><div style="font-size:13px;color:#5a6680">${t('ckDate')}<bdi>${today()}</bdi></div></div></div>
   <div class="sum">${['r','y','g'].map(c => `<div style="background:${col[c]}1f"><strong style="color:${col[c]}">${cnt(c)}</strong>${t('ck' + c.toUpperCase())}</div>`).join('')}</div>
+  <div style="font-size:13px;color:#5a6680;margin:-6px 0 8px">${t('ckLegend')}</div>
   ${rows.map(x => `<div class="ln"><i class="dot d-${CKC[x.c]}"></i><div class="grow">${esc(x.q)}${x.n ? `<small dir="auto">${esc(x.n)}</small>` : ''}</div></div>`).join('')}
   <p style="font-weight:600;margin:14px 0 0">${t('ckNext')}</p><div class="ft">${t('ckFoot')}<br>${t('ckContact').split(' · ').map(s => '<bdi>' + esc(s) + '</bdi>').join(' · ')}</div>`;
 }
 $('ckMake').onclick = () => { const left = t('ckItems').length - Object.keys(CK.s).length; if (left > 0) return toast(t('ckNeed')(left)); ckReport(); $('ckOut').hidden = false; $('ckOut').scrollIntoView({ behavior: 'smooth' }); };
 $('ckPrint').onclick = () => window.print();
 $('ckCopy').onclick = async () => { const em = { r: '🔴', y: '🟡', g: '🟢' };
-  const txt = [t('ckRepH') + ' – ' + ($('ckName').value || ''), t('ckDate') + today(), '', ...ckRows().map(x => em[x.c] + ' ' + x.q + (x.n ? ' (' + x.n + ')' : '')), '', t('ckNext'), '', t('ckContact')].join('\n');
+  const txt = [t('ckRepH') + ' – ' + ($('ckName').value || ''), t('ckDate') + today(), t('ckLegend'), '', ...ckRows().map(x => em[x.c] + ' ' + x.q + (x.n ? ' (' + x.n + ')' : '')), '', t('ckNext'), '', t('ckContact')].join('\n');
   try { await navigator.clipboard.writeText(txt); toast(t('tCopied')); } catch (e) { toast(t('tCopyManual')); } };
 $('ckReset').onclick = () => { if (!confirm(t('ckResetQ'))) return; CK = { s: {}, n: {} }; ckSave(); ['ckName','ckArea','ckOwner'].forEach(id => $(id).value = ''); $('ckOut').hidden = true; renderCheck(); };
 $('langBtn').addEventListener('click', renderCheck);
