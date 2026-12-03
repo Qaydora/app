@@ -176,7 +176,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 .kind label:has(input:checked){border-color:var(--gold);background:var(--goldBg)}
 .tip{background:var(--goldBg);color:var(--ink)}
 [data-v]:not([hidden]){animation:qUp .28s ease both}
-body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
 .langpick{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center}
 .langpick .lg{width:92px;height:92px;border-radius:24px;background:#0B1B3A;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 .langpick h1{font-size:28px;margin:0 0 4px;color:#fff}
@@ -186,6 +185,37 @@ body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
 .langpick .en{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 .langrow{display:flex;justify-content:center;margin:22px 0 4px}
 .langrow .btn{border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+.who{display:block;font-size:13.5px;color:#C9D4EA;font-weight:600;max-width:52vw;line-height:1.2}
+#brandTxt{display:block!important;font-size:17px;line-height:1.2}
+.brand>div:last-child{display:flex;flex-direction:column}
+#out{display:none!important}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:0 0 28px 28px;padding:34px max(20px,4vw) 30px;text-align:center;margin:0 0 18px}
+.hero .lg{width:96px;height:96px;border-radius:26px;background:#0B1B3A;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+.hero h1{color:#fff;margin-bottom:6px}
+.hero p{color:#C3CCE0;margin:0 auto;max-width:520px;font-size:15.5px}
+.hero .tag{color:var(--gold2);font-weight:800;font-size:19px;margin-bottom:6px}
+.pubwrap{max-width:560px;margin:0 auto;padding:0 max(16px,4vw) 40px}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:16px;font-size:17px;font-weight:800;margin:10px 0;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+.bigbtn.gold{background:var(--gold);border-color:var(--gold);color:#0B1B3A}
+.bigbtn.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:#fff}
+.svc{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.svc:last-child{border-bottom:0}
+.svc .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--goldBg);color:var(--goldTxt)}
+.svc .ic svg{width:22px;height:22px}
+.svc b{display:block;font-size:16px}
+.svc p{margin:2px 0 0;color:var(--soft);font-size:14.5px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-weight:800}
+.steps b{display:block}
+.steps p{margin:2px 0 0;color:var(--soft);font-size:14.5px}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{padding:7px 0;display:flex;gap:10px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--goldBg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%238A6A08' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.foot{text-align:center;color:var(--soft);font-size:13px;margin-top:18px;line-height:1.9}
+.linkbtn{background:none;border:0;color:var(--blueTxt);font-weight:700;cursor:pointer;padding:8px;font-size:15px}
 @keyframes qUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -201,6 +231,7 @@ body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
 <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M10 20v-6h4v6"/></symbol>
 <symbol id="i-tax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
 </defs></svg>
 <div class="langpick" id="langPick" hidden role="dialog" aria-modal="true" aria-label="Language">
@@ -210,9 +241,38 @@ body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
   <button class="btn en" type="button" data-pick="en" lang="en">English</button></div>
 </div>
 <header class="top">
-  <div class="brand"><div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="280 200 550 485"><circle cx="510" cy="432" r="192" fill="none" stroke="#1282FF" stroke-width="48"/><rect x="418" y="313" width="184" height="237" rx="26" fill="#fff"/><rect x="444" y="340" width="133" height="48" rx="8" fill="#1282FF"/><rect x="444" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="444" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="444" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><path d="M535 555L628 645L790 442" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="brandTxt">قيدورا</span></div>
-  <div><span class="who" id="who" dir="auto"></span> <button class="btn sm" id="langBtn" type="button" lang="en" style="background:transparent;color:#fff;border-color:#3b4a6b">English</button> <button class="btn sm" id="out" type="button" hidden style="background:transparent;color:#fff;border-color:#3b4a6b" data-t="logout">خروج</button></div>
+  <div class="brand"><div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="280 200 550 485"><circle cx="510" cy="432" r="192" fill="none" stroke="#1282FF" stroke-width="48"/><rect x="418" y="313" width="184" height="237" rx="26" fill="#fff"/><rect x="444" y="340" width="133" height="48" rx="8" fill="#1282FF"/><rect x="444" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="444" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="444" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><path d="M535 555L628 645L790 442" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span id="brandTxt" data-t="brandName">قيدورا</span><span class="who" id="who" dir="auto"></span></div></div>
+  <div><button class="btn sm" id="langBtn" type="button" lang="en" style="background:transparent;color:#fff;border-color:#3b4a6b">English</button> <button class="btn sm" id="out" type="button" hidden style="background:transparent;color:#fff;border-color:#3b4a6b" data-t="logout">خروج</button></div>
 </header>
+
+<!-- WELCOME (public) -->
+<section id="welcome" hidden>
+  <div class="hero"><div class="lg"><svg width="64" height="64" viewBox="280 200 550 485"><circle cx="510" cy="432" r="192" fill="none" stroke="#1282FF" stroke-width="48"/><rect x="418" y="313" width="184" height="237" rx="26" fill="#fff"/><rect x="444" y="340" width="133" height="48" rx="8" fill="#1282FF"/><rect x="444" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="444" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="444" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><path d="M535 555L628 645L790 442" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1 data-t="pubName">قيدورا للمحاسبة</h1><p class="tag" data-t="pubTag"></p><p data-t="pubSub"></p></div>
+  <div class="pubwrap">
+    <button class="bigbtn gold" type="button" data-pub="about" data-t="pubAboutBtn"></button>
+    <button class="bigbtn" type="button" data-pub="auth" data-t="pubLoginBtn"></button>
+    <a class="bigbtn wa" data-wa="1" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="pubWa"></span></a>
+  </div>
+</section>
+<!-- ABOUT (public) -->
+<section id="about" hidden>
+  <div class="hero"><h1 data-t="pubName">قيدورا للمحاسبة</h1><p data-t="abSub"></p>
+    <div class="chips"><span data-t="ch1"></span><span data-t="ch2"></span><span data-t="ch3"></span><span data-t="ch4"></span></div></div>
+  <div class="pubwrap">
+    <div class="panel"><h2 data-t="abSvcH"></h2>
+      <div class="svc"><span class="ic"><svg><use href="#i-inbox"/></svg></span><div><b data-t="s1T"></b><p data-t="s1D"></p></div></div><div class="svc"><span class="ic"><svg><use href="#i-tax"/></svg></span><div><b data-t="s2T"></b><p data-t="s2D"></p></div></div><div class="svc"><span class="ic"><svg><use href="#i-store"/></svg></span><div><b data-t="s3T"></b><p data-t="s3D"></p></div></div><div class="svc"><span class="ic"><svg><use href="#i-doc"/></svg></span><div><b data-t="s4T"></b><p data-t="s4D"></p></div></div><div class="svc"><span class="ic"><svg><use href="#i-dish"/></svg></span><div><b data-t="s5T"></b><p data-t="s5D"></p></div></div></div>
+    <div class="panel"><h2 data-t="abHowH"></h2><ol class="steps">
+      <li><div><b data-t="h1T"></b><p data-t="h1D"></p></div></li><li><div><b data-t="h2T"></b><p data-t="h2D"></p></div></li>
+      <li><div><b data-t="h3T"></b><p data-t="h3D"></p></div></li><li><div><b data-t="h4T"></b><p data-t="h4D"></p></div></li></ol></div>
+    <div class="panel"><h2 data-t="abAppH"></h2><ul class="ticks"><li data-t="ap1"></li><li data-t="ap2"></li><li data-t="ap3"></li><li data-t="ap4"></li></ul></div>
+    <div class="panel" style="text-align:center"><h2 data-t="abCtaH"></h2><p class="sub" data-t="abArea"></p>
+      <a class="bigbtn wa" data-wa="1" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="abCtaBtn"></span></a>
+      <button class="bigbtn" type="button" data-pub="auth" data-t="pubLoginBtn"></button></div>
+    <p class="foot"><span data-t="abLic"></span><br><bdi dir="ltr">+971 56 618 8739</bdi> · <bdi dir="ltr">info@qaydora.ae</bdi> · <bdi dir="ltr">qaydora.ae</bdi></p>
+    <p style="text-align:center"><button class="linkbtn" type="button" data-pub="welcome" data-t="pubBack"></button></p>
+  </div>
+</section>
 
 <!-- AUTH -->
 <section id="auth" class="wrap" style="max-width:460px">
@@ -224,6 +284,7 @@ body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
     <button class="btn pri" id="aBtn" type="submit" style="width:100%;margin-top:14px">دخول</button>
   </form>
   <button class="btn" id="aSwitch" type="button" style="width:100%">ليس لديك حساب؟ أنشئ حسابًا</button>
+  <p style="text-align:center;margin-top:10px"><button class="linkbtn" type="button" data-pub="about" data-t="pubAboutBtn"></button></p>
 </section>
 
 <!-- JOIN -->
@@ -244,7 +305,7 @@ body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
       <h1 id="rName" dir="auto"></h1><p class="sub" id="rArea" dir="auto"></p>
       <div id="docAlert"></div>
       <div class="profit" id="profitCard">
-        <div class="meta" style="color:#a9b8d8" id="pDay">ربح اليوم</div>
+        <div class="meta" style="color:#a9b8d8" id="pDay" data-t="profitToday">ربح اليوم</div>
         <div class="big" id="pToday">—</div>
         <div class="eq"><div><span data-t="sales">المبيعات</span><b id="pSales">0</b></div><div><span data-t="purchases">المشتريات</span><b id="pBuy">0</b></div><div><span data-t="thisMonth">هذا الشهر</span><b id="pMonth">0</b></div></div>
         <div style="font-size:12px;color:#a9b8d8" data-t="profitNote">من الفواتير وتقارير الكاشير بعد مراجعتها.</div>
@@ -252,7 +313,7 @@ body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
       <div class="qa"><button class="btn" type="button" data-go="shoot"><span class="ic"><svg><use href="#i-cam"/></svg></span><span data-t="qaShoot">صوّر فاتورة</span></button>
         <button class="btn" type="button" data-go="msgs" id="qaMsgs"><span class="ic b"><svg><use href="#i-chat"/></svg></span><span data-t="qaMsg">راسل قيدورا</span></button></div>
       <div class="panel" style="margin-top:16px"><h2 data-t="lastSent">آخر ما أُرسل</h2><div id="rLast"></div></div>
-      <div class="langrow"><button class="btn sm" type="button" data-lang="1">🌐 <span class="lname">English</span></button></div>
+      <div class="langrow"><button class="btn sm" type="button" data-logout="1" data-t="logout">خروج</button></div>
     </div>
     <div data-v="shoot" hidden>
       <h1 data-t="shootH">صوّر وأرسل</h1>
@@ -371,7 +432,7 @@ body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
   <div class="sheet" id="moreSheet" hidden>
     <button type="button" data-go="check"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="ckNav">الفحص</span></button>
     <button type="button" data-go="amsgs"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-t="navMsgs">الرسائل</span></button>
-    <button type="button" data-lang="1"><span aria-hidden="true" style="font-size:20px;width:24px;text-align:center">🌐</span><span class="lname">English</span></button>
+    <button type="button" data-logout="1"><svg aria-hidden="true"><use href="#i-out"/></svg><span data-t="logout">خروج</span></button>
   </div>
 </section>
 <div class="toast" id="toast" role="status"></div>
@@ -394,6 +455,25 @@ const REST_COLS = 'id,name,area,owner_name,monthly_fee,fee_paid,auto_read,vat_re
 
 const L = {
  ar:{
+  brandName:'قيدورا',pubName:'قيدورا للمحاسبة',pubTag:'دفاترك منظّمة، وضرائبك في وقتها.',
+  pubSub:'مسك الدفاتر والاستشارات الضريبية للمطاعم والمحلات والشركات الصغيرة في أبوظبي والعين والظفرة.',
+  pubAboutBtn:'تعرّف على قيدورا',pubLoginBtn:'لديّ حساب: تسجيل الدخول',pubWa:'تواصل معنا عبر واتساب',pubBack:'رجوع',
+  abSub:'محاسب قريب منك، نزورك في مقر عملك.',ch1:'خبرة +18 سنة في الإمارات',ch2:'مرخّص في أبوظبي',ch3:'الزيارة الأولى مجانية',ch4:'تقرير شهري بالعربية',
+  abSvcH:'خدماتنا',
+  s1T:'مسك الدفاتر',s1D:'نسجّل المبيعات والمشتريات والمصاريف كل شهر، ونطابقها مع البنك والصندوق.',
+  s2T:'الاستشارات الضريبية',s2D:'ضريبة القيمة المضافة وضريبة الشركات: متى يلزمك التسجيل، ومواعيد الإقرارات، بكلام واضح.',
+  s3T:'دراسات الجدوى',s3D:'تفكّر في مشروع أو فرع جديد؟ نراجع الأرقام قبل أن تستثمر.',
+  s4T:'الاستشارات الإدارية',s4D:'نرتّب إجراءات العمل والدورة المستندية في منشأتك.',
+  s5T:'تحليل البيانات',s5D:'تكلفة كل طبق، ومبيعات منصات التوصيل، وأرقام تبني عليها قرارك.',
+  abHowH:'طريقة العمل',
+  h1T:'نزورك',h1D:'نأتي إلى مطعمك أو مكتبك ونتعرّف على طريقة عملك.',
+  h2T:'ترسل الفواتير من هاتفك',h2D:'تصوّر الفاتورة أو تقرير الكاشير في تطبيق قيدورا، ونحن نسجّلها.',
+  h3T:'نمسك دفاترك',h3D:'نسجّل كل عملية ونطابقها مع البنك والصندوق.',
+  h4T:'تستلم تقريرًا شهريًا',h4D:'صفحة واحدة فيها الربح والتكاليف والضريبة المستحقة.',
+  abAppH:'ما تجده في تطبيق قيدورا',ap1:'ربح اليوم والشهر من الفواتير التي راجعناها',ap2:'تكلفة كل طبق وربح كل صحن',ap3:'تنبيه قبل 30 يومًا من انتهاء الرخص والشهادات',ap4:'رسائل مباشرة مع محاسبك',
+  abCtaH:'الزيارة الأولى مجانية',abArea:'نخدم أبوظبي والعين والظفرة.',abCtaBtn:'اطلب زيارة عبر واتساب',
+  abLic:'رخصة عمل حر من أبوظبي رقم CN-6866218',
+  waMsg:'السلام عليكم، أرغب في زيارة من قيدورا لمنشأتي.',
   navMore:'المزيد',dsTgt:'الهدف',qaShoot:'صوّر فاتورة',qaMsg:'راسل قيدورا',
   dsNav:'الأطباق',dsH:'تكلفة الأطباق',dsSub:'كم يكلّف كل طبق، وكم يربح المطعم في كل صحن.',dsOwnNav:'أطباقي',dsOwnH:'أطباقي',dsOwnSub:'تكلفة كل طبق والربح في كل صحن، كما تحسبها قيدورا.',
   dsNoRest:'أضف مطعمًا أولًا من شاشة المطاعم.',dsSetH:'إعدادات المطعم',dsTarget:'نسبة تكلفة الطعام المستهدفة %',dsCom:'عمولة منصة التوصيل %',dsSave:'حفظ',
@@ -449,6 +529,25 @@ const L = {
   gas:(r,a,ended,d)=>`السلام عليكم،\nنحن ${r}${a?' ('+a+')':''}.\nشهادة سلامة تمديدات الغاز لدينا ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nنرجو تحديد موعد للفحص وإصدار الشهادة المجدّدة، وإفادتنا بالمستندات المطلوبة منّا.\nشكرًا لكم.`,
   remind:(n,ended,d)=>`تذكير: ${n} ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nالمطلوب: بدء إجراءات التجديد وإرسال النسخة الجديدة.`},
  en:{
+  brandName:'Qaydora',pubName:'Qaydora Accounting',pubTag:'Your books in order. Your taxes on time.',
+  pubSub:'Bookkeeping and tax advice for restaurants, shops and small businesses in Abu Dhabi, Al Ain and Al Dhafra.',
+  pubAboutBtn:'About Qaydora',pubLoginBtn:'I have an account: sign in',pubWa:'Contact us on WhatsApp',pubBack:'Back',
+  abSub:'An accountant close to you. We come to your premises.',ch1:'18+ years in the UAE',ch2:'Licensed in Abu Dhabi',ch3:'First visit free',ch4:'Monthly report in Arabic',
+  abSvcH:'Our services',
+  s1T:'Bookkeeping',s1D:'We record your sales, purchases and expenses every month and match them to your bank and cash.',
+  s2T:'Tax advisory',s2D:'VAT and Corporate Tax: when you must register and when returns are due, in plain words.',
+  s3T:'Feasibility studies',s3D:'Planning a new project or branch? We check the numbers before you invest.',
+  s4T:'Administrative consultancy',s4D:'We organise the procedures and document flow in your business.',
+  s5T:'Data analysis',s5D:'The cost of each dish, delivery-platform sales, and figures you can decide on.',
+  abHowH:'How we work',
+  h1T:'We visit you',h1D:'We come to your restaurant or office and learn how you work.',
+  h2T:'You send invoices from your phone',h2D:'You photograph the invoice or cashier report in the Qaydora app, and we record it.',
+  h3T:'We keep your books',h3D:'We record every transaction and match it to your bank and cash.',
+  h4T:'You get a monthly report',h4D:'One page with your profit, costs and the tax due.',
+  abAppH:'In the Qaydora app',ap1:"Today's and this month's profit from the invoices we reviewed",ap2:'The cost of each dish and the profit per plate',ap3:'A reminder 30 days before licences and certificates expire',ap4:'Direct messages with your accountant',
+  abCtaH:'Your first visit is free',abArea:'We serve Abu Dhabi, Al Ain and Al Dhafra.',abCtaBtn:'Request a visit on WhatsApp',
+  abLic:'Abu Dhabi freelance licence no. CN-6866218',
+  waMsg:'Hello, I would like a visit from Qaydora for my business.',
   navMore:'More',dsTgt:'Target',qaShoot:'Photo an invoice',qaMsg:'Message Qaydora',
   dsNav:'Dishes',dsH:'Dish costing',dsSub:'What each dish costs, and what the restaurant earns per plate.',dsOwnNav:'My dishes',dsOwnH:'My dishes',dsOwnSub:'Cost of each dish and profit per plate, as calculated by Qaydora.',
   dsNoRest:'Add a restaurant first from the Restaurants screen.',dsSetH:'Restaurant settings',dsTarget:'Target food cost %',dsCom:'Delivery platform commission %',dsSave:'Save',
@@ -514,8 +613,8 @@ function applyLang() {
   document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', t(el.dataset.ta)));
   document.querySelectorAll('[data-talt]').forEach(el => el.alt = t(el.dataset.talt));
   $('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية'; $('langBtn').lang = lang === 'ar' ? 'en' : 'ar';
-  document.querySelectorAll('.lname').forEach(x => { x.textContent = lang === 'ar' ? 'English' : 'العربية'; x.lang = lang === 'ar' ? 'en' : 'ar'; });
-  $('brandTxt').textContent = lang === 'ar' ? 'Qaydora · قيدورا' : 'Qaydora';
+  document.querySelectorAll('[data-wa]').forEach(a => a.href = 'https://wa.me/971566188739?text=' + encodeURIComponent(t('waMsg')));
+  $('brandTxt').textContent = t('brandName');
   setAuthText();
 }
 function setAuthText() { $('aPass').autocomplete = signup ? 'new-password' : 'current-password'; $('authTitle').textContent = signup ? t('authUp') : t('authIn'); $('aBtn').textContent = signup ? t('btnUp') : t('btnIn'); $('aSwitch').textContent = signup ? t('swToIn') : t('swToUp'); }
@@ -527,12 +626,12 @@ const KIND = k => k === 'purchase' ? t('kPurchase') : t('kZ');
 let me = null, rest = null, signup = false;
 let lastView = null;
 
-function show(id) { ['auth','join','rest','admin'].forEach(x => $(x).hidden = x !== id); $('out').hidden = id === 'auth'; }
+function show(id) { ['welcome','about','auth','join','rest','admin'].forEach(x => $(x).hidden = x !== id); $('out').hidden = ['welcome','about','auth'].includes(id); window.scrollTo(0, 0); }
 function go(sec, v) { $(sec).querySelectorAll('[data-v]').forEach(x => x.hidden = x.dataset.v !== v); const nb = [...$(sec).querySelectorAll('.nav button')], hit = nb.some(b => b.dataset.go === v); nb.forEach(b => b.setAttribute('aria-current', b.dataset.go === v || (!hit && !!b.dataset.more))); const sh = $(sec).querySelector('.sheet'); if (sh) { sh.hidden = true; const m = $(sec).querySelector('[data-more]'); if (m) m.setAttribute('aria-expanded', 'false'); } window.scrollTo(0, 0); }
 
 async function boot() {
   const { data: { session } } = await SB.auth.getSession();
-  if (!session) { show('auth'); return; }
+  if (!session) { show('welcome'); return; }
   const { data: m, error } = await SB.from('members').select('*').eq('user_id', session.user.id).maybeSingle();
   if (error) return fail(error);
   me = m;
@@ -849,7 +948,7 @@ function ckRows() { const items = t('ckItems'), ord = { r: 0, y: 1, g: 2 }; cons
 function ckReport() {
   const rows = ckRows(), cnt = c => rows.filter(x => x.c === c).length;
   const col = { g: '#14a05a', y: '#c98400', r: '#e5484d' };
-  $('ckRep').innerHTML = `<div class="hd"><div><b>${t('ckRepH')}</b><div dir="auto" style="font-size:17px;margin-top:4px">${esc($('ckName').value || '—')}</div><div class="meta" style="color:#5a6680">${[$('ckArea').value, $('ckOwner').value].filter(Boolean).map(esc).join(' · ')}</div></div><div style="text-align:end"><b style="font-size:16px">Qaydora · قيدورا</b><div style="font-size:13px;color:#5a6680">${t('ckDate')}<bdi>${today()}</bdi></div></div></div>
+  $('ckRep').innerHTML = `<div class="hd"><div><b>${t('ckRepH')}</b><div dir="auto" style="font-size:17px;margin-top:4px">${esc($('ckName').value || '—')}</div><div class="meta" style="color:#5a6680">${[$('ckArea').value, $('ckOwner').value].filter(Boolean).map(esc).join(' · ')}</div></div><div style="text-align:end"><b style="font-size:16px">${t('brandName')}</b><div style="font-size:13px;color:#5a6680">${t('ckDate')}<bdi>${today()}</bdi></div></div></div>
   <div class="sum">${['r','y','g'].map(c => `<div style="background:${col[c]}1f"><strong style="color:${col[c]}">${cnt(c)}</strong>${t('ck' + c.toUpperCase())}</div>`).join('')}</div>
   <div style="font-size:13px;color:#5a6680;margin:-6px 0 8px">${t('ckLegend')}</div>
   ${rows.map(x => `<div class="ln"><i class="dot d-${CKC[x.c]}"></i><div class="grow">${esc(x.q)}${x.n ? `<small dir="auto">${esc(x.n)}</small>` : ''}</div></div>`).join('')}
@@ -1032,7 +1131,9 @@ async function oDishesLoad() {
 }
 $('rest').addEventListener('click', e => { if (e.target.closest('[data-go="odishes"]')) oDishesLoad(); });
 $('langBtn').addEventListener('click', () => { if (!$('admin').hidden && DS.rid) dsRender(); if (!$('rest').hidden && rest && !$('oDishes').closest('[data-v]').hidden) oDishesLoad(); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (!b) return; $('langBtn').click(); const sh = $('moreSheet'); if (sh) sh.hidden = true; });
+document.addEventListener('click', e => { const p = e.target.closest('[data-pub]'); if (p) { show(p.dataset.pub); return; }
+  const o = e.target.closest('[data-logout]'); if (o) { const sh = $('moreSheet'); if (sh) sh.hidden = true; $('out').click(); } });
+function waLink() { return 'https://wa.me/971566188739?text=' + encodeURIComponent(t('waMsg')); }
 (() => { let saved = null; try { saved = localStorage.getItem('qdr-lang'); } catch (e) {}
   if (saved) return; $('langPick').hidden = false;
   $('langPick').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return;
