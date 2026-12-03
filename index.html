@@ -776,7 +776,7 @@ function dishCalc(d, ings, lines, reg, set) {
   const mp = nOr(d.menu_price), n = net(mp);
   const fc = n ? portion / n * 100 : null, profit = n != null ? n - portion : null;
   const target = set && set.target_food_cost ? +set.target_food_cost : null;
-  const sugg = target ? Math.ceil(portion / (target / 100) * (reg ? 1.05 : 1) - 1e-9) : null;
+  const sugg = target && portion > 0 ? Math.ceil(portion / (target / 100) * (reg ? 1.05 : 1) - 1e-9) : null;
   const dp = nOr(d.delivery_price) ?? mp, com = set && set.delivery_commission != null ? +set.delivery_commission : null;
   const dProfit = dp != null && com != null ? net(dp) - dp * com / 100 - portion : null;
   const level = fc == null || !target ? null : fc <= target ? 'g' : fc <= target + 5 ? 'y' : 'r';
@@ -846,6 +846,10 @@ function dsRender() {
     <div class="row"><button class="btn pri" type="submit" style="flex:1">${t('dsAddIng')}</button>${ie ? `<button class="btn" type="button" data-dsidel="${esc(ie.id)}">${t('dsDel')}</button><button class="btn" type="button" data-dsicancel="1">${t('dsClose')}</button>` : ''}</div></form>`;
   if (DS.edit) dsRenderEdit();
 }
+function dsPrevHtml(c) { return `<div class="kpi" style="margin-top:14px"><div>${t('dsCost')}<b>${f2(c.portion)}</b></div><div>${t('dsFc')}<b>${c.fc == null ? '—' : f2(c.fc) + '%'}</b></div><div>${t('dsProfit')}<b>${f2(c.profit)}</b></div></div>
+    ${c.sugg != null ? `<p class="meta">${t('dsSugg')}: <b><bdi dir="ltr">${c.sugg}</bdi></b>${t('aed')}</p>` : ''}`; }
+function dsEditCalc() { const E = DS.edit, draft = { ...E.d, id: E.d.id || '__draft' }; return dishCalc(draft, DS.ings, E.lines.map(l => ({ ...l, dish_id: draft.id })), isReg(DS.rid), DS.set); }
+function dsUpdatePrev() { const el = $('dsPrev'); if (el && DS.edit) el.innerHTML = dsPrevHtml(dsEditCalc()); }
 function dsRenderEdit() {
   const E = DS.edit, reg = isReg(DS.rid), draft = { ...E.d, id: E.d.id || '__draft' }, lines = E.lines.map(l => ({ ...l, dish_id: draft.id }));
   const c = dishCalc(draft, DS.ings, lines, reg, DS.set), im = new Map(DS.ings.map(i => [i.id, i]));
@@ -866,8 +870,7 @@ function dsRenderEdit() {
       <div><label for="lQty">${t('dsLineQty')}</label><input id="lQty" type="number" step="any" min="0" inputmode="decimal" dir="ltr"></div>
       <div><label for="lUnit">&nbsp;</label><select id="lUnit">${lineUnitOpts(first.unit, first.unit === 'kg' ? 'g' : first.unit === 'l' ? 'ml' : 'pc')}</select></div></div>
       <button class="btn sm" type="button" data-dsladd="1" style="margin-top:8px">${t('dsAddLine')}</button>` : `<p class="meta">${t('dsNoIng')}</p>`}
-    <div class="kpi" style="margin-top:14px"><div>${t('dsCost')}<b>${f2(c.portion)}</b></div><div>${t('dsFc')}<b>${c.fc == null ? '—' : f2(c.fc) + '%'}</b></div><div>${t('dsProfit')}<b>${f2(c.profit)}</b></div></div>
-    ${c.sugg != null ? `<p class="meta">${t('dsSugg')}: <b><bdi dir="ltr">${c.sugg}</bdi></b>${t('aed')}</p>` : ''}
+    <div id="dsPrev">${dsPrevHtml(c)}</div>
     <div class="row"><button class="btn pri" type="button" data-dssave="1" style="flex:1">${t('dsSaveDish')}</button>${E.d.id ? `<button class="btn" type="button" data-dsddel="1">${t('dsDel')}</button>` : ''}<button class="btn" type="button" data-dsclose="1">${t('dsClose')}</button></div></div>`;
 }
 async function dsLoad(keepEdit) {
@@ -881,10 +884,10 @@ async function dsLoad(keepEdit) {
 }
 $('dsRest').addEventListener('change', () => dsLoad());
 $('admin').addEventListener('click', e => { const b = e.target.closest('[data-go="dishes"]'); if (b) dsLoad(); });
-$('dsBody').addEventListener('input', e => { const k = e.target.dataset.ef; if (k && DS.edit) DS.edit.d[k] = e.target.value; });
+$('dsBody').addEventListener('input', e => { const k = e.target.dataset.ef; if (k && DS.edit) { DS.edit.d[k] = e.target.value; dsUpdatePrev(); } });
 $('dsBody').addEventListener('change', e => {
   if (e.target.id === 'lIng') { const i = DS.ings.find(x => x.id === e.target.value); $('lUnit').innerHTML = lineUnitOpts(i.unit, i.unit === 'kg' ? 'g' : i.unit === 'l' ? 'ml' : 'pc'); }
-  if (e.target.dataset.ef && DS.edit) dsRenderEdit(); });
+});
 const armDel = (b, fn) => { if (b.dataset.armed) return fn(); b.dataset.armed = 1; const o = b.textContent; b.textContent = t('dsDelSure'); setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = o; } }, 4000); };
 $('dsBody').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'dsSaveSet') return busy(b, async () => { const tg = nOr($('dsTarget').value), cm = nOr($('dsCom').value);
