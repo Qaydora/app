@@ -216,6 +216,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 .ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--goldBg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%238A6A08' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
 .foot{text-align:center;color:var(--soft);font-size:13px;margin-top:18px;line-height:1.9}
 .linkbtn{background:none;border:0;color:var(--blueTxt);font-weight:700;cursor:pointer;padding:8px;font-size:15px}
+.rsearch{position:relative;margin:12px 0 8px}
+.rsearch svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--soft);pointer-events:none}
+.rsearch input{padding-inline-start:40px;min-height:48px;border-radius:14px}
+.rfilter{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.rfilter button{min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.rfilter button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.rfilter button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0B1B3A}}
+.rfilter .meta{margin-inline-start:auto}
 @keyframes qUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -232,6 +240,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 <symbol id="i-tax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 14l6-6"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
 </defs></svg>
 <div class="langpick" id="langPick" hidden role="dialog" aria-modal="true" aria-label="Language">
@@ -372,8 +381,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       </div>
     </div>
     <div data-v="rests" hidden>
-      <h1 data-t="restsH">المطاعم</h1>
-      <div id="aRests" style="margin-top:14px"></div>
+      <div class="dsh"><h1 data-t="restsH">المطاعم</h1><button class="btn sm pri" type="button" id="rNewJump" data-t="rNewBtn">+ مطعم جديد</button></div>
+      <div class="rsearch"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="rSearch" type="search" dir="auto" autocomplete="off" data-tp="rSearchPh" placeholder="ابحث بالاسم أو المنطقة أو الرمز" data-ta="rSearchPh" aria-label="ابحث"></div>
+      <div class="rfilter" role="group"><button type="button" data-rf="all" aria-pressed="true" data-t="rfAll">الكل</button><button type="button" data-rf="att" aria-pressed="false" data-t="rfAtt">تحتاج متابعة</button><span class="meta" id="rCount"></span></div>
+      <div id="aRests" style="margin-top:6px"></div>
       <form class="panel" id="newRest"><h2 data-t="newRest">مطعم جديد</h2>
         <label for="nName" data-t="restName">اسم المطعم</label><input id="nName" dir="auto" required>
         <div class="g2"><div><label for="nArea" data-t="area">المنطقة</label><input id="nArea" dir="auto"></div><div><label for="nOwner" data-t="owner">صاحب المطعم</label><input id="nOwner" dir="auto"></div></div>
@@ -455,6 +466,7 @@ const REST_COLS = 'id,name,area,owner_name,monthly_fee,fee_paid,auto_read,vat_re
 
 const L = {
  ar:{
+  rNewBtn:'+ مطعم جديد',rSearchPh:'ابحث بالاسم أو المنطقة أو الرمز',rfAll:'الكل',rfAtt:'تحتاج متابعة',rCount:(n, m)=>n + ' من ' + m,
   brandName:'قيدورا',pubName:'قيدورا للمحاسبة',pubTag:'دفاترك منظّمة، وضرائبك في وقتها.',
   pubSub:'مسك الدفاتر والاستشارات الضريبية للمطاعم والمحلات والشركات الصغيرة في أبوظبي والعين والظفرة.',
   pubAboutBtn:'تعرّف على قيدورا',pubLoginBtn:'لديّ حساب: تسجيل الدخول',pubWa:'تواصل معنا عبر واتساب',pubBack:'رجوع',
@@ -529,6 +541,7 @@ const L = {
   gas:(r,a,ended,d)=>`السلام عليكم،\nنحن ${r}${a?' ('+a+')':''}.\nشهادة سلامة تمديدات الغاز لدينا ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nنرجو تحديد موعد للفحص وإصدار الشهادة المجدّدة، وإفادتنا بالمستندات المطلوبة منّا.\nشكرًا لكم.`,
   remind:(n,ended,d)=>`تذكير: ${n} ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nالمطلوب: بدء إجراءات التجديد وإرسال النسخة الجديدة.`},
  en:{
+  rNewBtn:'+ New restaurant',rSearchPh:'Search by name, area or code',rfAll:'All',rfAtt:'Need attention',rCount:(n, m)=>n + ' of ' + m,
   brandName:'Qaydora',pubName:'Qaydora Accounting',pubTag:'Your books in order. Your taxes on time.',
   pubSub:'Bookkeeping and tax advice for restaurants, shops and small businesses in Abu Dhabi, Al Ain and Al Dhafra.',
   pubAboutBtn:'About Qaydora',pubLoginBtn:'I have an account: sign in',pubWa:'Contact us on WhatsApp',pubBack:'Back',
@@ -763,12 +776,16 @@ async function loadAdmin() {
     ${vr(v.restaurant_id) ? '' : `<div class="meta">${t('notVatReg')}</div>`}
     <div class="row"><button class="btn pri" type="submit">${t('approve')}</button><input name="missing_reason" dir="auto" placeholder="${t('missingPh')}"><button class="btn" type="button" data-missing="${esc(v.id)}">${t('returnR')}</button></div>
   </form>`).join('') || `<div class="panel empty">${t('nothingWaiting')}</div>`;
-  $('aRests').innerHTML = rests.map(R => { const d = dc.data.filter(x => x.restaurant_id === R.id), late = d.filter(x => dState(x.expires_on) === 'late').length, soon = d.filter(x => dState(x.expires_on) === 'soon').length, pend = inv.data.filter(x => x.restaurant_id === R.id).length;
-    return `<div class="panel" id="rc-${esc(R.id)}"><h2 dir="auto">${esc(R.name)}</h2><div class="meta"><bdi>${esc(R.area || '')}</bdi>${R.owner_name ? ' · <bdi>' + esc(R.owner_name) + '</bdi>' : ''}</div>
+  const rInfo = R => { const d = dc.data.filter(x => x.restaurant_id === R.id); return { late: d.filter(x => dState(x.expires_on) === 'late').length, soon: d.filter(x => dState(x.expires_on) === 'soon').length, pend: inv.data.filter(x => x.restaurant_id === R.id).length }; };
+  const rAtt = R => { const i = rInfo(R); return i.late + i.soon + i.pend > 0 ? 1 : 0; };
+  $('aRests').innerHTML = [...rests].sort((a, b) => rAtt(b) - rAtt(a)).map(R => { const { late, soon, pend } = rInfo(R);
+    const q = [R.name, R.area, R.owner_name, code(R.id, 'owner_code'), code(R.id, 'join_code')].filter(Boolean).join(' ').toLowerCase();
+    return `<div class="panel" id="rc-${esc(R.id)}" data-q="${esc(q)}" data-att="${late + soon + pend > 0 ? 1 : 0}"><h2 dir="auto">${esc(R.name)}</h2><div class="meta"><bdi>${esc(R.area || '')}</bdi>${R.owner_name ? ' · <bdi>' + esc(R.owner_name) + '</bdi>' : ''}</div>
     <div class="g2" style="margin-top:8px"><div><div class="meta">${t('ownerCode')}</div><span class="code" dir="ltr">${esc(code(R.id, 'owner_code'))}</span></div><div><div class="meta">${t('staffCode')}</div><span class="code" dir="ltr">${esc(code(R.id, 'join_code'))}</span></div></div>
     <div class="meta" style="margin-top:6px">${t('pending')}${pend}${t('docsLate')}${late}${t('docsSoon')}${soon}</div>
     <label class="sw" style="margin:6px 0 0;color:var(--ink)"><span>${t('autoRestaurant')}</span><input type="checkbox" data-rauto="${esc(R.id)}" ${R.auto_read ? 'checked' : ''}></label>
     <label class="sw" style="margin:0;color:var(--ink)"><span>${t('vatReg')}</span><input type="checkbox" data-rvat="${esc(R.id)}" ${R.vat_registered === true ? 'checked' : ''}></label></div>`; }).join('') || `<div class="empty">${t('noRests')}</div>`;
+  rFilter();
   const keepPick = $('aPick').value;
   $('aPick').innerHTML = rests.map(R => `<option value="${esc(R.id)}">${esc(R.name)}</option>`).join('');
   if (keepPick && rests.some(R => R.id === keepPick)) $('aPick').value = keepPick;
@@ -1138,6 +1155,15 @@ function waLink() { return 'https://wa.me/971566188739?text=' + encodeURICompone
   if (saved) return; $('langPick').hidden = false;
   $('langPick').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return;
     if (b.dataset.pick !== lang) $('langBtn').click(); try { localStorage.setItem('qdr-lang', lang); } catch (e) {} $('langPick').hidden = true; }); })();
+let RF = 'all';
+const normQ = s => String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim();
+function rFilter() { const q = normQ($('rSearch').value), cards = [...$('aRests').querySelectorAll('[data-q]')]; let n = 0;
+  cards.forEach(c => { const ok = (!q || normQ(c.dataset.q).includes(q)) && (RF === 'all' || c.dataset.att === '1'); c.hidden = !ok; if (ok) n++; });
+  $('rCount').textContent = cards.length ? t('rCount')(n, cards.length) : ''; }
+$('rSearch').addEventListener('input', rFilter);
+document.querySelector('.rfilter').addEventListener('click', e => { const b = e.target.closest('[data-rf]'); if (!b) return; RF = b.dataset.rf; document.querySelectorAll('[data-rf]').forEach(x => x.setAttribute('aria-pressed', x === b)); rFilter(); });
+$('rNewJump').addEventListener('click', () => { $('newRest').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('nName').focus(), 400); });
+$('langBtn').addEventListener('click', () => { if (!$('admin').hidden) rFilter(); });
 applyLang();
 boot();
 }
