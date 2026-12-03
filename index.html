@@ -176,6 +176,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 .kind label:has(input:checked){border-color:var(--gold);background:var(--goldBg)}
 .tip{background:var(--goldBg);color:var(--ink)}
 [data-v]:not([hidden]){animation:qUp .28s ease both}
+body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
+.langpick{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center}
+.langpick .lg{width:84px;height:84px;border-radius:24px;background:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.langpick h1{font-size:28px;margin:0 0 4px;color:#fff}
+.langpick p{color:#C3CCE0;margin:0 0 26px}
+.langpick .btn{display:block;width:min(320px,80vw);min-height:58px;margin:10px auto;font-size:19px;font-weight:800;border-radius:16px}
+.langpick .ar{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.langpick .en{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.langrow{display:flex;justify-content:center;margin:22px 0 4px}
+.langrow .btn{border-radius:999px;display:inline-flex;align-items:center;gap:8px}
 @keyframes qUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -193,6 +203,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
 </defs></svg>
+<div class="langpick" id="langPick" hidden role="dialog" aria-modal="true" aria-label="Language">
+  <div><div class="lg"><svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="19" r="12" fill="none" stroke="#1B4FB8" stroke-width="4.5"/><path d="M26 26l7 7" stroke="#1B4FB8" stroke-width="4.5" stroke-linecap="round"/><path d="M13.5 19.5l4 4 8-9" fill="none" stroke="#C9A227" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1>قيدورا · Qaydora</h1><p>اختر اللغة · Choose your language</p>
+  <button class="btn ar" type="button" data-pick="ar" lang="ar">العربية</button>
+  <button class="btn en" type="button" data-pick="en" lang="en">English</button></div>
+</div>
 <header class="top">
   <div class="brand"><div class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 40 40"><circle cx="19" cy="19" r="12" fill="none" stroke="#1B4FB8" stroke-width="4.5"/><path d="M26 26l7 7" stroke="#1B4FB8" stroke-width="4.5" stroke-linecap="round"/><path d="M13.5 19.5l4 4 8-9" fill="none" stroke="#C9A227" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="brandTxt">قيدورا</span></div>
   <div><span class="who" id="who" dir="auto"></span> <button class="btn sm" id="langBtn" type="button" lang="en" style="background:transparent;color:#fff;border-color:#3b4a6b">English</button> <button class="btn sm" id="out" type="button" hidden style="background:transparent;color:#fff;border-color:#3b4a6b" data-t="logout">خروج</button></div>
@@ -236,6 +252,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       <div class="qa"><button class="btn" type="button" data-go="shoot"><span class="ic"><svg><use href="#i-cam"/></svg></span><span data-t="qaShoot">صوّر فاتورة</span></button>
         <button class="btn" type="button" data-go="msgs" id="qaMsgs"><span class="ic b"><svg><use href="#i-chat"/></svg></span><span data-t="qaMsg">راسل قيدورا</span></button></div>
       <div class="panel" style="margin-top:16px"><h2 data-t="lastSent">آخر ما أُرسل</h2><div id="rLast"></div></div>
+      <div class="langrow"><button class="btn sm" type="button" data-lang="1">🌐 <span class="lname">English</span></button></div>
     </div>
     <div data-v="shoot" hidden>
       <h1 data-t="shootH">صوّر وأرسل</h1>
@@ -354,6 +371,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
   <div class="sheet" id="moreSheet" hidden>
     <button type="button" data-go="check"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="ckNav">الفحص</span></button>
     <button type="button" data-go="amsgs"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-t="navMsgs">الرسائل</span></button>
+    <button type="button" data-lang="1"><span aria-hidden="true" style="font-size:20px;width:24px;text-align:center">🌐</span><span class="lname">English</span></button>
   </div>
 </section>
 <div class="toast" id="toast" role="status"></div>
@@ -496,6 +514,7 @@ function applyLang() {
   document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', t(el.dataset.ta)));
   document.querySelectorAll('[data-talt]').forEach(el => el.alt = t(el.dataset.talt));
   $('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية'; $('langBtn').lang = lang === 'ar' ? 'en' : 'ar';
+  document.querySelectorAll('.lname').forEach(x => { x.textContent = lang === 'ar' ? 'English' : 'العربية'; x.lang = lang === 'ar' ? 'en' : 'ar'; });
   $('brandTxt').textContent = lang === 'ar' ? 'Qaydora · قيدورا' : 'Qaydora';
   setAuthText();
 }
@@ -1013,6 +1032,11 @@ async function oDishesLoad() {
 }
 $('rest').addEventListener('click', e => { if (e.target.closest('[data-go="odishes"]')) oDishesLoad(); });
 $('langBtn').addEventListener('click', () => { if (!$('admin').hidden && DS.rid) dsRender(); if (!$('rest').hidden && rest && !$('oDishes').closest('[data-v]').hidden) oDishesLoad(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (!b) return; $('langBtn').click(); const sh = $('moreSheet'); if (sh) sh.hidden = true; });
+(() => { let saved = null; try { saved = localStorage.getItem('qdr-lang'); } catch (e) {}
+  if (saved) return; $('langPick').hidden = false;
+  $('langPick').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return;
+    if (b.dataset.pick !== lang) $('langBtn').click(); try { localStorage.setItem('qdr-lang', lang); } catch (e) {} $('langPick').hidden = true; }); })();
 applyLang();
 boot();
 }
