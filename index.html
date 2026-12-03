@@ -84,6 +84,18 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .warn{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--ink)}
 .scroll{overflow-x:auto}
 [hidden]{display:none!important}
+.dsh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dsh h3{margin:0;font-size:17px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--soft)}
+.kpi b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.me{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blueTxt);font-weight:600}
+table.ln{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin-top:8px}
+table.ln td,table.ln th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start}
+table.ln .n{text-align:end;white-space:nowrap}
+details.dd summary{cursor:pointer;color:var(--blueTxt);font-size:14px;margin-top:8px}
+.g3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}
+.up{color:var(--badTxt);font-size:12px}.dn{color:var(--goodTxt);font-size:12px}
 .ckq{padding:12px 0;border-bottom:1px solid var(--line)}
 .ckq:last-child{border-bottom:0}
 .ckq p{margin:0 0 8px;font-weight:600}
@@ -171,6 +183,11 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
         <label for="docExp" data-t="docExp">تاريخ الانتهاء</label><input id="docExp" type="date" dir="ltr" required>
         <button class="btn" type="submit" style="margin-top:12px" data-t="add">إضافة</button></form>
     </div>
+    <div data-v="odishes" hidden>
+      <h1 data-t="dsOwnH">أطباقي</h1>
+      <p class="sub" data-t="dsOwnSub">تكلفة كل طبق والربح في كل صحن، كما تحسبها قيدورا.</p>
+      <div id="oDishes" style="margin-top:14px"></div>
+    </div>
     <div data-v="msgs" hidden>
       <h1 data-t="msgsH">رسائل مع قيدورا</h1>
       <div class="panel" style="margin-top:14px"><div class="chat" id="rChat"></div>
@@ -181,6 +198,7 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
     <button type="button" data-go="home" aria-current="true" data-t="navHome">الرئيسية</button>
     <button type="button" data-go="shoot" data-t="navShoot">تصوير</button>
     <button type="button" data-go="docs" data-t="docsH" id="navDocs">أوراقي</button>
+    <button type="button" data-go="odishes" data-t="dsOwnNav" id="navDishesO">أطباقي</button>
     <button type="button" data-go="msgs" data-t="navMsgs" id="navMsgsR">الرسائل</button>
   </nav>
 </section>
@@ -221,6 +239,12 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       </div>
       <div id="vOut"></div>
     </div>
+    <div data-v="dishes" hidden>
+      <h1 data-t="dsH">تكلفة الأطباق</h1>
+      <p class="sub" data-t="dsSub">كم يكلّف كل طبق، وكم يربح المطعم في كل صحن.</p>
+      <label for="dsRest" data-t="restaurant">المطعم</label><select id="dsRest"></select>
+      <div id="dsBody" style="margin-top:14px"></div>
+    </div>
     <div data-v="check" hidden>
       <div class="noprint">
         <h1 data-t="ckH">الفحص السريع</h1>
@@ -249,6 +273,7 @@ table.vat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
     <button type="button" data-go="inbox" aria-current="true" data-t="navInv">الفواتير</button>
     <button type="button" data-go="rests" data-t="restsH">المطاعم</button>
     <button type="button" data-go="avat" data-t="navVat">الضريبة</button>
+    <button type="button" data-go="dishes" data-t="dsNav">الأطباق</button>
     <button type="button" data-go="check" data-t="ckNav">الفحص</button>
     <button type="button" data-go="amsgs" data-t="navMsgs">الرسائل</button>
   </nav>
@@ -273,6 +298,26 @@ const REST_COLS = 'id,name,area,owner_name,monthly_fee,fee_paid,auto_read,vat_re
 
 const L = {
  ar:{
+  dsNav:'الأطباق',dsH:'تكلفة الأطباق',dsSub:'كم يكلّف كل طبق، وكم يربح المطعم في كل صحن.',dsOwnNav:'أطباقي',dsOwnH:'أطباقي',dsOwnSub:'تكلفة كل طبق والربح في كل صحن، كما تحسبها قيدورا.',
+  dsNoRest:'أضف مطعمًا أولًا من شاشة المطاعم.',dsSetH:'إعدادات المطعم',dsTarget:'نسبة تكلفة الطعام المستهدفة %',dsCom:'عمولة منصة التوصيل %',dsSave:'حفظ',
+  dsVatY:'المطعم مسجّل في الضريبة: أدخل أسعار الشراء قبل الضريبة. سعر البيع في المنيو شامل الضريبة 5%، ويُحسب الربح على السعر بعد خصمها.',
+  dsVatN:'المطعم غير مسجّل في الضريبة: أدخل أسعار الشراء كما دُفعت، وسعر البيع كما في المنيو.',
+  dsNoTarget:'حدّد النسبة المستهدفة ليظهر اللون والسعر المقترح.',
+  dsIngH:'المكوّنات وأسعارها',dsIngName:'المكوّن',dsUnit:'وحدة الشراء',dsPrice:'سعر الوحدة (درهم)',dsYield:'الصافي بعد التنظيف %',dsSupplier:'المورد (اختياري)',dsAddIng:'حفظ المكوّن',dsNewIng:'مكوّن جديد',dsEditIng:'تعديل المكوّن',
+  dsYieldTip:'مثال: كيلو دجاج كامل يعطي 700 غ صافي بعد التنظيف ← 70%. اتركها 100 إن لم يكن هناك هدر.',
+  dsNoIng:'لا مكوّنات بعد. ابدأ بإضافة المكوّنات وأسعارها.',
+  un:{kg:'كغ',l:'لتر',pc:'حبة',g:'غ',ml:'مل'},
+  dsDishesH:'الأطباق',dsNewDish:'+ طبق جديد',dsNoDish:'لا أطباق بعد.',dsEdit:'تعديل',dsDel:'حذف',dsDelSure:'اضغط مرة أخرى للحذف',
+  dsDishName:'اسم الطبق',dsCat:'القسم (اختياري)',dsMenu:'سعر البيع في المنيو (درهم)',dsDeliv:'سعر البيع في منصات التوصيل (اختياري)',dsPortions:'عدد الصحون من هذه الكمية',dsPack:'تغليف وإضافات لكل صحن (درهم، اختياري)',dsQty:'الكمية المباعة شهريًا (اختياري)',dsNote:'ملاحظة (اختياري)',
+  dsLinesH:'مكوّنات الطبق',dsAddLine:'إضافة',dsLineQty:'الكمية',dsSaveDish:'حفظ الطبق',dsClose:'إغلاق',dsNoLines:'أضف مكوّنات الطبق.',
+  dsCost:'التكلفة للصحن',dsFc:'نسبة التكلفة',dsProfit:'الربح للصحن',dsDProfit:'الربح في التوصيل',dsSugg:'السعر المقترح',dsBatch:'تكلفة الكمية كاملة',
+  dsLevel:{g:'ضمن الهدف',y:'قريبة من الحد',r:'أعلى من الهدف'},
+  dsMe:{star:'نجم: مربح ومطلوب',plow:'مطلوب لكن ربحه ضعيف',puzzle:'مربح لكن قليل الطلب',dog:'ضعيف: قليل الربح والطلب'},
+  dsMeNote:'التصنيف يظهر عند إدخال الكمية المباعة شهريًا لطبقين أو أكثر.',
+  dsAvg:'متوسط نسبة التكلفة',dsCount:'عدد الأطباق',dsAvgProfit:'متوسط الربح للصحن',dsCsv:'تنزيل جدول الأطباق CSV',
+  dsInUse:'هذا المكوّن مستعمل في طبق. احذفه من الطبق أولًا.',dsNeedName:'اكتب الاسم',dsNeedPrice:'اكتب السعر',dsBadQty:'اكتب الكمية',dsSaved:'تم الحفظ',dsDeleted:'تم الحذف',
+  dsMissing:'بعض المكوّنات بوحدة غير مناسبة ولم تُحسب',dsSetup:'هذه الشاشة تحتاج تجهيز قاعدة البيانات مرة واحدة (ملف SQL من Claude).',
+  dsPrevPrice:'السابق: ',dsDelivNote:'الربح في التوصيل تقديري: بعد الضريبة وعمولة المنصة على سعر الطلب.',
   ckNav:'الفحص',ckH:'الفحص السريع',ckSub:'20 دقيقة مع صاحب المطعم: قيّم كل بند، ثم اترك له تقريرًا من صفحة واحدة.',
   ckItems:['فواتير المشتريات محفوظة ومرتّبة','فواتير الموردين يظهر فيها الرقم الضريبي ومبلغ الضريبة بوضوح','تقرير إقفال الكاشير يُحفظ كل يوم','الكاش اليومي يُطابَق مع تقرير الكاشير','مبيعات منصات التوصيل تُطابَق مع ما يصل إلى البنك','تكلفة أهم الأطباق معروفة ومحسوبة','وضع ضريبة القيمة المضافة واضح: الإقرارات تُقدَّم في وقتها، أو المبيعات تُتابَع إن لم يكن المطعم مسجّلًا','الرخص والشهادات سارية (الرخصة التجارية، شهادة الغاز، الدفاع المدني…)','للمطعم حساب بنكي منفصل عن الحساب الشخصي'],
   ckBad:['فواتير المشتريات غير محفوظة أو غير مرتّبة','فواتير موردين لا يظهر فيها الرقم الضريبي أو مبلغ الضريبة بوضوح','تقرير إقفال الكاشير لا يُحفظ كل يوم','الكاش اليومي لا يُطابَق مع تقرير الكاشير','مبيعات منصات التوصيل لا تُطابَق مع ما يصل إلى البنك','تكلفة أهم الأطباق غير معروفة','وضع ضريبة القيمة المضافة غير واضح','رخص أو شهادات منتهية أو قريبة الانتهاء','لا يوجد حساب بنكي منفصل للمطعم عن الحساب الشخصي'],
@@ -307,6 +352,26 @@ const L = {
   gas:(r,a,ended,d)=>`السلام عليكم،\nنحن ${r}${a?' ('+a+')':''}.\nشهادة سلامة تمديدات الغاز لدينا ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nنرجو تحديد موعد للفحص وإصدار الشهادة المجدّدة، وإفادتنا بالمستندات المطلوبة منّا.\nشكرًا لكم.`,
   remind:(n,ended,d)=>`تذكير: ${n} ${ended?'انتهت بتاريخ':'تنتهي بتاريخ'} ${d}.\nالمطلوب: بدء إجراءات التجديد وإرسال النسخة الجديدة.`},
  en:{
+  dsNav:'Dishes',dsH:'Dish costing',dsSub:'What each dish costs, and what the restaurant earns per plate.',dsOwnNav:'My dishes',dsOwnH:'My dishes',dsOwnSub:'Cost of each dish and profit per plate, as calculated by Qaydora.',
+  dsNoRest:'Add a restaurant first from the Restaurants screen.',dsSetH:'Restaurant settings',dsTarget:'Target food cost %',dsCom:'Delivery platform commission %',dsSave:'Save',
+  dsVatY:'VAT registered: enter purchase prices before VAT. Menu prices include 5% VAT; profit is calculated on the price after removing it.',
+  dsVatN:'Not VAT registered: enter purchase prices as paid, and the selling price as on the menu.',
+  dsNoTarget:'Set the target % to see the colour and the suggested price.',
+  dsIngH:'Ingredients and prices',dsIngName:'Ingredient',dsUnit:'Purchase unit',dsPrice:'Unit price (AED)',dsYield:'Usable after trimming %',dsSupplier:'Supplier (optional)',dsAddIng:'Save ingredient',dsNewIng:'New ingredient',dsEditIng:'Edit ingredient',
+  dsYieldTip:'Example: 1 kg whole chicken gives 700 g usable after trimming → 70%. Leave 100 if there is no waste.',
+  dsNoIng:'No ingredients yet. Start by adding ingredients and their prices.',
+  un:{kg:'kg',l:'L',pc:'pc',g:'g',ml:'ml'},
+  dsDishesH:'Dishes',dsNewDish:'+ New dish',dsNoDish:'No dishes yet.',dsEdit:'Edit',dsDel:'Delete',dsDelSure:'Tap again to delete',
+  dsDishName:'Dish name',dsCat:'Category (optional)',dsMenu:'Menu price (AED)',dsDeliv:'Delivery app price (optional)',dsPortions:'Plates from this quantity',dsPack:'Packaging & extras per plate (AED, optional)',dsQty:'Quantity sold per month (optional)',dsNote:'Note (optional)',
+  dsLinesH:'Dish ingredients',dsAddLine:'Add',dsLineQty:'Quantity',dsSaveDish:'Save dish',dsClose:'Close',dsNoLines:'Add the dish ingredients.',
+  dsCost:'Cost per plate',dsFc:'Food cost %',dsProfit:'Profit per plate',dsDProfit:'Delivery profit',dsSugg:'Suggested price',dsBatch:'Cost of full quantity',
+  dsLevel:{g:'Within target',y:'Close to the limit',r:'Above target'},
+  dsMe:{star:'Star: profitable and popular',plow:'Popular but low profit',puzzle:'Profitable but rarely ordered',dog:'Weak: low profit and low demand'},
+  dsMeNote:'The rating appears when the monthly quantity sold is entered for two or more dishes.',
+  dsAvg:'Average food cost',dsCount:'Dishes',dsAvgProfit:'Average profit per plate',dsCsv:'Download dishes CSV',
+  dsInUse:'This ingredient is used in a dish. Remove it from the dish first.',dsNeedName:'Enter the name',dsNeedPrice:'Enter the price',dsBadQty:'Enter the quantity',dsSaved:'Saved',dsDeleted:'Deleted',
+  dsMissing:'Some ingredients have an unsuitable unit and were not counted',dsSetup:'This screen needs a one-time database setup (SQL file from Claude).',
+  dsPrevPrice:'Was: ',dsDelivNote:'Delivery profit is an estimate: after VAT and the platform commission on the order price.',
   ckNav:'Check',ckH:'Quick check',ckSub:'20 minutes with the owner: rate each item, then leave a one-page report.',
   ckItems:['Purchase invoices are kept and organised','Supplier invoices clearly show the TRN and the VAT amount','The cashier closing (Z) report is kept every day','Daily cash is matched to the cashier report','Delivery-platform sales are matched to what reaches the bank','The cost of the main dishes is known and calculated','VAT position is clear: returns filed on time, or sales are monitored if not registered','Licences and certificates are valid (trade licence, gas certificate, Civil Defence…)','The restaurant has a bank account separate from the personal one'],
   ckBad:['Purchase invoices are not kept or not organised','Some supplier invoices do not clearly show the TRN or the VAT amount','The cashier closing (Z) report is not kept every day','Daily cash is not matched to the cashier report','Delivery-platform sales are not matched to what reaches the bank','The cost of the main dishes is not known','The VAT position is not clear','Some licences or certificates have expired or expire soon','The restaurant has no bank account separate from the personal one'],
@@ -405,7 +470,7 @@ const docName = d => (lang === 'en' && d.name_en) ? d.name_en : d.name;
 async function loadRest() {
   $('rName').textContent = rest.name; $('rArea').textContent = rest.area || '';
   const owner = !!(me && me.role === 'owner'), td = today(), since = shiftDay(td, -40);
-  $('profitCard').hidden = !owner; $('navDocs').hidden = !owner; $('navMsgsR').hidden = !owner; $('docAlert').hidden = !owner;
+  $('profitCard').hidden = !owner; $('navDocs').hidden = !owner; $('navDishesO').hidden = !owner; $('navMsgsR').hidden = !owner; $('docAlert').hidden = !owner;
   const none = Promise.resolve({ data: [], error: null });
   const [inv, dp, dc] = await Promise.all([
     SB.from('invoices').select('id,kind,status,supplier,total,invoice_date,missing_reason,created_at').eq('restaurant_id', rest.id).order('created_at', { ascending: false }).limit(8),
@@ -697,6 +762,169 @@ $('ckCopy').onclick = async () => { const em = { r: '🔴', y: '🟡', g: '🟢'
 $('ckReset').onclick = () => { if (!confirm(t('ckResetQ'))) return; CK = { s: {}, n: {} }; ckSave(); ['ckName','ckArea','ckOwner'].forEach(id => $(id).value = ''); $('ckOut').hidden = true; renderCheck(); };
 $('langBtn').addEventListener('click', renderCheck);
 renderCheck();
+
+/* ===== Dish costing ===== */
+const CONV = { kg: { g: 0.001, kg: 1 }, l: { ml: 0.001, l: 1 }, pc: { pc: 1 } };
+const f2 = n => n == null || !isFinite(n) ? '—' : (Math.round(n * 100) / 100).toFixed(2);
+const nOr = v => v === '' || v == null ? null : +v;
+function dishCalc(d, ings, lines, reg, set) {
+  const im = new Map(ings.map(i => [i.id, i])); let batch = 0, missing = 0;
+  const rows = lines.filter(l => l.dish_id === d.id).map(l => { const i = im.get(l.ingredient_id), f = i && (CONV[i.unit] || {})[l.unit];
+    if (!i || f == null) { missing++; return null; } const c = +l.qty * f * (+i.price / ((+i.yield_pct || 100) / 100)); batch += c; return { l, i, c }; }).filter(Boolean);
+  const portion = batch / (+d.portions || 1) + (+d.packaging || 0);
+  const net = p => p == null ? null : reg ? p / 1.05 : p;
+  const mp = nOr(d.menu_price), n = net(mp);
+  const fc = n ? portion / n * 100 : null, profit = n != null ? n - portion : null;
+  const target = set && set.target_food_cost ? +set.target_food_cost : null;
+  const sugg = target ? Math.ceil(portion / (target / 100) * (reg ? 1.05 : 1) - 1e-9) : null;
+  const dp = nOr(d.delivery_price) ?? mp, com = set && set.delivery_commission != null ? +set.delivery_commission : null;
+  const dProfit = dp != null && com != null ? net(dp) - dp * com / 100 - portion : null;
+  const level = fc == null || !target ? null : fc <= target ? 'g' : fc <= target + 5 ? 'y' : 'r';
+  return { rows, batch, portion, net: n, fc, profit, sugg, dProfit, level, missing };
+}
+function menuEng(list) {
+  const s = list.filter(x => +x.d.monthly_qty > 0 && x.c.profit != null); if (s.length < 2) return null;
+  const tot = s.reduce((a, x) => a + +x.d.monthly_qty, 0), popT = 0.7 / s.length, avg = s.reduce((a, x) => a + x.c.profit * x.d.monthly_qty, 0) / tot, m = new Map();
+  s.forEach(x => { const pop = x.d.monthly_qty / tot >= popT, hi = x.c.profit >= avg; m.set(x.d.id, pop && hi ? 'star' : pop ? 'plow' : hi ? 'puzzle' : 'dog'); });
+  return m;
+}
+let DS = { rid: null, set: null, ings: [], dishes: [], lines: [], edit: null, ingEdit: null };
+async function dsFetch(rid) {
+  const [s, i, d] = await Promise.all([
+    SB.from('dish_settings').select('*').eq('restaurant_id', rid).maybeSingle(),
+    SB.from('ingredients').select('*').eq('restaurant_id', rid).order('name'),
+    SB.from('dishes').select('*').eq('restaurant_id', rid).order('category', { nullsFirst: true }).order('name')]);
+  const err = s.error || i.error || d.error; if (err) return { err };
+  const ids = d.data.map(x => x.id);
+  const l = ids.length ? await SB.from('dish_lines').select('*').in('dish_id', ids).order('created_at') : { data: [] };
+  if (l.error) return { err: l.error };
+  return { set: s.data, ings: i.data, dishes: d.data, lines: l.data };
+}
+const isReg = rid => { const R = (rests || []).find(x => x.id === rid) || (rest && rest.id === rid ? rest : null); return !!(R && R.vat_registered === true); };
+function dishCards(D, reg, editable) {
+  if (!D.dishes.length) return `<div class="panel empty">${t('dsNoDish')}</div>`;
+  const list = D.dishes.map(d => ({ d, c: dishCalc(d, D.ings, D.lines, reg, D.set) })), eng = menuEng(list);
+  const withFc = list.filter(x => x.c.fc != null), avg = withFc.length ? withFc.reduce((a, x) => a + x.c.fc, 0) / withFc.length : null;
+  const withP = list.filter(x => x.c.profit != null), avgP = withP.length ? withP.reduce((a, x) => a + x.c.profit, 0) / withP.length : null;
+  const head = `<div class="panel"><div class="kpi"><div>${t('dsCount')}<b>${list.length}</b></div><div>${t('dsAvg')}<b>${avg == null ? '—' : f2(avg) + '%'}</b></div><div>${t('dsAvgProfit')}<b>${f2(avgP)}</b></div></div>
+    ${D.set && D.set.target_food_cost ? '' : `<p class="meta" style="margin:10px 0 0">${t('dsNoTarget')}</p>`}${eng ? '' : `<p class="meta" style="margin:8px 0 0">${t('dsMeNote')}</p>`}
+    ${editable ? `<button class="btn sm" type="button" data-dscsv="1" style="margin-top:10px">${t('dsCsv')}</button>` : ''}</div>`;
+  return head + list.map(({ d, c }) => `<div class="panel"><div class="dsh"><div><h3 dir="auto">${esc(d.name)}</h3><div class="meta" dir="auto">${esc(d.category || '')}${d.menu_price != null ? (d.category ? ' · ' : '') + f2(+d.menu_price) + t('aed') : ''}</div></div>
+    ${c.level ? `<span class="st ${c.level === 'g' ? 's-ok' : c.level === 'y' ? 's-new' : 's-miss'}">${t('dsLevel')[c.level]}</span>` : ''}</div>
+    <div class="kpi"><div>${t('dsCost')}<b>${f2(c.portion)}</b></div><div>${t('dsFc')}<b>${c.fc == null ? '—' : f2(c.fc) + '%'}</b></div><div>${t('dsProfit')}<b>${f2(c.profit)}</b></div></div>
+    ${c.dProfit != null || c.sugg != null ? `<div class="kpi">${c.dProfit != null ? `<div>${t('dsDProfit')}<b>${f2(c.dProfit)}</b></div>` : ''}${c.sugg != null && c.level && c.level !== 'g' ? `<div>${t('dsSugg')}<b>${c.sugg}</b></div>` : ''}</div>` : ''}
+    ${eng && eng.get(d.id) ? `<p style="margin:10px 0 0"><span class="me">${t('dsMe')[eng.get(d.id)]}</span></p>` : ''}
+    ${c.missing ? `<div class="warn">${t('dsMissing')}</div>` : ''}
+    <details class="dd"><summary>${t('dsLinesH')} (${c.rows.length})</summary><table class="ln"><tbody>${c.rows.map(r => `<tr><td dir="auto">${esc(r.i.name)}</td><td class="n"><bdi dir="ltr">${+r.l.qty} ${t('un')[r.l.unit]}</bdi></td><td class="n">${f2(r.c)}</td></tr>`).join('')}
+      <tr><td>${t('dsBatch')} <bdi dir="ltr">${+d.portions !== 1 ? '÷ ' + +d.portions : ''}${+d.packaging ? ' + ' + f2(+d.packaging) : ''}</bdi></td><td></td><td class="n"><b>${f2(c.batch)}</b></td></tr></tbody></table>${d.note ? `<p class="meta" dir="auto">${esc(d.note)}</p>` : ''}</details>
+    ${editable ? `<div class="row"><button class="btn sm" type="button" data-dsedit="${esc(d.id)}">${t('dsEdit')}</button></div>` : ''}</div>`).join('')
+    + (list.some(x => x.c.dProfit != null) ? `<p class="meta">${t('dsDelivNote')}</p>` : '');
+}
+function ingUnitOpts(sel) { return ['kg', 'l', 'pc'].map(u => `<option value="${u}"${u === sel ? ' selected' : ''}>${t('un')[u]}</option>`).join(''); }
+function lineUnitOpts(ingUnit, sel) { return Object.keys(CONV[ingUnit] || {}).map(u => `<option value="${u}"${u === sel ? ' selected' : ''}>${t('un')[u]}</option>`).join(''); }
+function dsRender() {
+  const B = $('dsBody'); if (!DS.rid) { B.innerHTML = `<div class="panel empty">${t('dsNoRest')}</div>`; return; }
+  const reg = isReg(DS.rid), S = DS.set || {}, ie = DS.ingEdit;
+  const ingRows = DS.ings.map(i => `<div class="item"><div class="grow"><div dir="auto">${esc(i.name)}</div><div class="meta"><bdi dir="ltr">${f2(+i.price)} / ${t('un')[i.unit]}</bdi>${+i.yield_pct !== 100 ? ' · ' + +i.yield_pct + '%' : ''}${i.supplier ? ' · <bdi>' + esc(i.supplier) + '</bdi>' : ''}
+    ${i.prev_price != null ? ` · <span class="${+i.price > +i.prev_price ? 'up' : 'dn'}">${t('dsPrevPrice')}<bdi dir="ltr">${f2(+i.prev_price)}</bdi> (<bdi dir="ltr">${esc(i.price_changed_on || '')}</bdi>)</span>` : ''}</div></div>
+    <button class="btn sm" type="button" data-dsiedit="${esc(i.id)}">${t('dsEdit')}</button></div>`).join('');
+  B.innerHTML = `<div class="panel"><h2>${t('dsSetH')}</h2><p class="meta" style="margin:0 0 6px">${reg ? t('dsVatY') : t('dsVatN')}</p>
+    <div class="g2"><div><label for="dsTarget">${t('dsTarget')}</label><input id="dsTarget" type="number" step="any" min="1" max="99" inputmode="decimal" dir="ltr" value="${S.target_food_cost ?? ''}"></div>
+    <div><label for="dsCom">${t('dsCom')}</label><input id="dsCom" type="number" step="any" min="0" max="99" inputmode="decimal" dir="ltr" value="${S.delivery_commission ?? ''}"></div></div>
+    <button class="btn sm pri" type="button" id="dsSaveSet" style="margin-top:10px">${t('dsSave')}</button></div>
+  <div id="dsEditBox"></div>
+  <div class="dsh" style="margin:6px 0 10px"><h2 style="margin:0">${t('dsDishesH')}</h2><button class="btn sm pri" type="button" data-dsnew="1">${t('dsNewDish')}</button></div>
+  <div id="dsCards">${dishCards(DS, reg, true)}</div>
+  <div class="panel"><h2>${t('dsIngH')}</h2>${DS.ings.length ? ingRows : `<p class="empty">${t('dsNoIng')}</p>`}</div>
+  <form class="panel" id="dsIngForm"><h2>${ie ? t('dsEditIng') : t('dsNewIng')}</h2>
+    <label for="iName">${t('dsIngName')}</label><input id="iName" dir="auto" required value="${esc(ie ? ie.name : '')}">
+    <div class="g2"><div><label for="iUnit">${t('dsUnit')}</label><select id="iUnit">${ingUnitOpts(ie ? ie.unit : 'kg')}</select></div>
+    <div><label for="iPrice">${t('dsPrice')}</label><input id="iPrice" type="number" step="any" min="0" inputmode="decimal" dir="ltr" required value="${ie ? ie.price : ''}"></div></div>
+    <div class="g2"><div><label for="iYield">${t('dsYield')}</label><input id="iYield" type="number" step="any" min="1" max="100" inputmode="decimal" dir="ltr" value="${ie ? ie.yield_pct : 100}"></div>
+    <div><label for="iSup">${t('dsSupplier')}</label><input id="iSup" dir="auto" value="${esc(ie ? ie.supplier || '' : '')}"></div></div>
+    <p class="meta" style="margin:8px 0 0">${t('dsYieldTip')}</p>
+    <div class="row"><button class="btn pri" type="submit" style="flex:1">${t('dsAddIng')}</button>${ie ? `<button class="btn" type="button" data-dsidel="${esc(ie.id)}">${t('dsDel')}</button><button class="btn" type="button" data-dsicancel="1">${t('dsClose')}</button>` : ''}</div></form>`;
+  if (DS.edit) dsRenderEdit();
+}
+function dsRenderEdit() {
+  const E = DS.edit, reg = isReg(DS.rid), draft = { ...E.d, id: E.d.id || '__draft' }, lines = E.lines.map(l => ({ ...l, dish_id: draft.id }));
+  const c = dishCalc(draft, DS.ings, lines, reg, DS.set), im = new Map(DS.ings.map(i => [i.id, i]));
+  const first = DS.ings[0], v = k => E.d[k] ?? '';
+  $('dsEditBox').innerHTML = `<div class="panel" style="border-color:var(--blue)"><h2>${E.d.id ? t('dsEdit') : t('dsNewDish').replace('+ ', '')}</h2>
+    <label for="eName">${t('dsDishName')}</label><input id="eName" dir="auto" data-ef="name" value="${esc(v('name'))}">
+    <div class="g2"><div><label for="eCat">${t('dsCat')}</label><input id="eCat" dir="auto" data-ef="category" value="${esc(v('category'))}"></div>
+    <div><label for="eMenu">${t('dsMenu')}</label><input id="eMenu" type="number" step="any" min="0" inputmode="decimal" dir="ltr" data-ef="menu_price" value="${v('menu_price')}"></div></div>
+    <div class="g2"><div><label for="eDel">${t('dsDeliv')}</label><input id="eDel" type="number" step="any" min="0" inputmode="decimal" dir="ltr" data-ef="delivery_price" value="${v('delivery_price')}"></div>
+    <div><label for="ePor">${t('dsPortions')}</label><input id="ePor" type="number" step="any" min="0.01" inputmode="decimal" dir="ltr" data-ef="portions" value="${v('portions') || 1}"></div></div>
+    <div class="g2"><div><label for="ePack">${t('dsPack')}</label><input id="ePack" type="number" step="any" min="0" inputmode="decimal" dir="ltr" data-ef="packaging" value="${v('packaging')}"></div>
+    <div><label for="eQty">${t('dsQty')}</label><input id="eQty" type="number" step="1" min="0" inputmode="numeric" dir="ltr" data-ef="monthly_qty" value="${v('monthly_qty')}"></div></div>
+    <label for="eNote">${t('dsNote')}</label><input id="eNote" dir="auto" data-ef="note" value="${esc(v('note'))}">
+    <h2 style="margin-top:16px">${t('dsLinesH')}</h2>
+    ${E.lines.length ? `<table class="ln"><tbody>${E.lines.map((l, k) => { const i = im.get(l.ingredient_id), r = c.rows.find(x => x.l === lines[k]);
+      return `<tr><td dir="auto">${esc(i ? i.name : '?')}</td><td class="n"><bdi dir="ltr">${+l.qty} ${t('un')[l.unit]}</bdi></td><td class="n">${r ? f2(r.c) : '—'}</td><td class="n"><button class="btn sm" type="button" data-dslrm="${k}" aria-label="${t('dsDel')}">✕</button></td></tr>`; }).join('')}</tbody></table>` : `<p class="meta">${t('dsNoLines')}</p>`}
+    ${DS.ings.length ? `<div class="g3" style="margin-top:10px"><div><label for="lIng">${t('dsIngName')}</label><select id="lIng">${DS.ings.map(i => `<option value="${esc(i.id)}">${esc(i.name)}</option>`).join('')}</select></div>
+      <div><label for="lQty">${t('dsLineQty')}</label><input id="lQty" type="number" step="any" min="0" inputmode="decimal" dir="ltr"></div>
+      <div><label for="lUnit">&nbsp;</label><select id="lUnit">${lineUnitOpts(first.unit, first.unit === 'kg' ? 'g' : first.unit === 'l' ? 'ml' : 'pc')}</select></div></div>
+      <button class="btn sm" type="button" data-dsladd="1" style="margin-top:8px">${t('dsAddLine')}</button>` : `<p class="meta">${t('dsNoIng')}</p>`}
+    <div class="kpi" style="margin-top:14px"><div>${t('dsCost')}<b>${f2(c.portion)}</b></div><div>${t('dsFc')}<b>${c.fc == null ? '—' : f2(c.fc) + '%'}</b></div><div>${t('dsProfit')}<b>${f2(c.profit)}</b></div></div>
+    ${c.sugg != null ? `<p class="meta">${t('dsSugg')}: <b><bdi dir="ltr">${c.sugg}</bdi></b>${t('aed')}</p>` : ''}
+    <div class="row"><button class="btn pri" type="button" data-dssave="1" style="flex:1">${t('dsSaveDish')}</button>${E.d.id ? `<button class="btn" type="button" data-dsddel="1">${t('dsDel')}</button>` : ''}<button class="btn" type="button" data-dsclose="1">${t('dsClose')}</button></div></div>`;
+}
+async function dsLoad(keepEdit) {
+  const sel = $('dsRest'), keep = sel.value || DS.rid;
+  sel.innerHTML = (rests || []).map(R => `<option value="${esc(R.id)}">${esc(R.name)}</option>`).join('');
+  if (keep && (rests || []).some(R => R.id === keep)) sel.value = keep;
+  DS.rid = sel.value || null; if (!keepEdit) { DS.edit = null; DS.ingEdit = null; }
+  if (!DS.rid) return dsRender();
+  const r = await dsFetch(DS.rid); if (r.err) { console.error(r.err); $('dsBody').innerHTML = `<div class="panel warn">${t('dsSetup')}</div>`; return; }
+  Object.assign(DS, r); dsRender();
+}
+$('dsRest').addEventListener('change', () => dsLoad());
+$('admin').addEventListener('click', e => { const b = e.target.closest('[data-go="dishes"]'); if (b) dsLoad(); });
+$('dsBody').addEventListener('input', e => { const k = e.target.dataset.ef; if (k && DS.edit) DS.edit.d[k] = e.target.value; });
+$('dsBody').addEventListener('change', e => {
+  if (e.target.id === 'lIng') { const i = DS.ings.find(x => x.id === e.target.value); $('lUnit').innerHTML = lineUnitOpts(i.unit, i.unit === 'kg' ? 'g' : i.unit === 'l' ? 'ml' : 'pc'); }
+  if (e.target.dataset.ef && DS.edit) dsRenderEdit(); });
+const armDel = (b, fn) => { if (b.dataset.armed) return fn(); b.dataset.armed = 1; const o = b.textContent; b.textContent = t('dsDelSure'); setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = o; } }, 4000); };
+$('dsBody').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'dsSaveSet') return busy(b, async () => { const tg = nOr($('dsTarget').value), cm = nOr($('dsCom').value);
+    const { error } = await SB.from('dish_settings').upsert({ restaurant_id: DS.rid, target_food_cost: tg, delivery_commission: cm }); if (error) return fail(error); toast(t('dsSaved')); await dsLoad(true); });
+  if (b.dataset.dsnew) { DS.edit = { d: { portions: 1 }, lines: [] }; dsRenderEdit(); $('dsEditBox').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (b.dataset.dsedit) { const d = DS.dishes.find(x => x.id === b.dataset.dsedit); DS.edit = { d: { ...d }, lines: DS.lines.filter(l => l.dish_id === d.id).map(l => ({ ingredient_id: l.ingredient_id, qty: l.qty, unit: l.unit })) }; dsRenderEdit(); $('dsEditBox').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (b.dataset.dsclose) { DS.edit = null; $('dsEditBox').innerHTML = ''; return; }
+  if (b.dataset.dsladd) { const q = nOr($('lQty').value); if (!(q > 0)) return toast(t('dsBadQty')); DS.edit.lines.push({ ingredient_id: $('lIng').value, qty: q, unit: $('lUnit').value }); dsRenderEdit(); return; }
+  if (b.dataset.dslrm != null) { DS.edit.lines.splice(+b.dataset.dslrm, 1); dsRenderEdit(); return; }
+  if (b.dataset.dssave) return busy(b, async () => { const d = DS.edit.d; if (!(d.name || '').trim()) return toast(t('dsNeedName'));
+    const row = { restaurant_id: DS.rid, name: d.name.trim(), category: (d.category || '').trim() || null, menu_price: nOr(d.menu_price), delivery_price: nOr(d.delivery_price), portions: nOr(d.portions) || 1, packaging: nOr(d.packaging) || 0, monthly_qty: d.monthly_qty === '' || d.monthly_qty == null ? null : Math.round(+d.monthly_qty), note: (d.note || '').trim() || null };
+    let id = d.id;
+    if (id) { const { error } = await SB.from('dishes').update(row).eq('id', id); if (error) return fail(error); }
+    else { const { data, error } = await SB.from('dishes').insert(row).select('id').single(); if (error) return fail(error); id = data.id; }
+    const del = await SB.from('dish_lines').delete().eq('dish_id', id); if (del.error) return fail(del.error);
+    if (DS.edit.lines.length) { const ins = await SB.from('dish_lines').insert(DS.edit.lines.map(l => ({ dish_id: id, ingredient_id: l.ingredient_id, qty: l.qty, unit: l.unit }))); if (ins.error) return fail(ins.error); }
+    toast(t('dsSaved')); await dsLoad(); });
+  if (b.dataset.dsddel) return armDel(b, () => busy(b, async () => { const { error } = await SB.from('dishes').delete().eq('id', DS.edit.d.id); if (error) return fail(error); toast(t('dsDeleted')); await dsLoad(); }));
+  if (b.dataset.dsiedit) { DS.ingEdit = DS.ings.find(x => x.id === b.dataset.dsiedit); const keep = DS.edit; dsRender(); DS.edit = keep; $('dsIngForm').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (b.dataset.dsicancel) { DS.ingEdit = null; dsRender(); return; }
+  if (b.dataset.dsidel) return armDel(b, () => busy(b, async () => { const { error } = await SB.from('ingredients').delete().eq('id', b.dataset.dsidel);
+    if (error) return fail(error, error.code === '23503' ? t('dsInUse') : null); DS.ingEdit = null; toast(t('dsDeleted')); await dsLoad(true); }));
+  if (b.dataset.dscsv) { const reg = isReg(DS.rid), R = (rests || []).find(x => x.id === DS.rid) || {};
+    const rows = [['Dish', 'Category', 'Menu price (AED)', 'Cost per plate (AED)', 'Food cost %', 'Profit per plate (AED)', 'Delivery profit (AED)', 'Suggested price (AED)', 'Monthly qty']]
+      .concat(DS.dishes.map(d => { const c = dishCalc(d, DS.ings, DS.lines, reg, DS.set); return [d.name, d.category || '', d.menu_price ?? '', f2(c.portion), c.fc == null ? '' : f2(c.fc), c.profit == null ? '' : f2(c.profit), c.dProfit == null ? '' : f2(c.dProfit), c.sugg ?? '', d.monthly_qty ?? '']; }));
+    const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'Qaydora-dishes-' + String(R.name || '').replace(/[^\w؀-ۿ-]+/g, '-') + '-' + today() + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); }
+});
+$('dsBody').addEventListener('submit', e => { if (e.target.id !== 'dsIngForm') return; e.preventDefault(); const b = e.target.querySelector('[type=submit]');
+  busy(b, async () => { const name = $('iName').value.trim(), price = nOr($('iPrice').value); if (!name) return toast(t('dsNeedName')); if (price == null || price < 0) return toast(t('dsNeedPrice'));
+    const row = { restaurant_id: DS.rid, name, unit: $('iUnit').value, price, yield_pct: Math.min(100, Math.max(1, nOr($('iYield').value) || 100)), supplier: $('iSup').value.trim() || null };
+    const q = DS.ingEdit ? SB.from('ingredients').update(row).eq('id', DS.ingEdit.id) : SB.from('ingredients').insert(row);
+    const { error } = await q; if (error) return fail(error); DS.ingEdit = null; toast(t('dsSaved')); await dsLoad(true); }); });
+async function oDishesLoad() {
+  const r = await dsFetch(rest.id); if (r.err) { console.error(r.err); $('oDishes').innerHTML = `<div class="panel empty">${t('dsNoDish')}</div>`; return; }
+  $('oDishes').innerHTML = dishCards(r, rest.vat_registered === true, false);
+}
+$('rest').addEventListener('click', e => { if (e.target.closest('[data-go="odishes"]')) oDishesLoad(); });
+$('langBtn').addEventListener('click', () => { if (!$('admin').hidden && DS.rid) dsRender(); if (!$('rest').hidden && rest && !$('oDishes').closest('[data-v]').hidden) oDishesLoad(); });
 applyLang();
 boot();
 }
