@@ -133,7 +133,7 @@ h2{font-weight:800;font-size:18px}
 .sub{font-size:14.5px}
 .top{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);padding-block:14px;padding-top:calc(14px + env(safe-area-inset-top,0px));box-shadow:0 6px 20px -10px rgba(11,27,58,.6)}
 .brand{font-weight:800;font-size:18px}
-.logo{width:38px;height:38px;border-radius:11px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.logo{width:40px;height:40px;border-radius:11px;background:#0B1B3A;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.25)}
 .top .btn.sm{border-radius:999px!important;border-color:rgba(255,255,255,.28)!important;font-size:13px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 .btn{border-radius:12px;font-weight:600;transition:transform .12s ease,box-shadow .2s}
@@ -178,7 +178,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 [data-v]:not([hidden]){animation:qUp .28s ease both}
 body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
 .langpick{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center}
-.langpick .lg{width:84px;height:84px;border-radius:24px;background:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.langpick .lg{width:92px;height:92px;border-radius:24px;background:#0B1B3A;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 .langpick h1{font-size:28px;margin:0 0 4px;color:#fff}
 .langpick p{color:#C3CCE0;margin:0 0 26px}
 .langpick .btn{display:block;width:min(320px,80vw);min-height:58px;margin:10px auto;font-size:19px;font-weight:800;border-radius:16px}
@@ -204,13 +204,13 @@ body:has(#auth[hidden]):has(#join[hidden]) #langBtn{display:none}
 <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
 </defs></svg>
 <div class="langpick" id="langPick" hidden role="dialog" aria-modal="true" aria-label="Language">
-  <div><div class="lg"><svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="19" r="12" fill="none" stroke="#1B4FB8" stroke-width="4.5"/><path d="M26 26l7 7" stroke="#1B4FB8" stroke-width="4.5" stroke-linecap="round"/><path d="M13.5 19.5l4 4 8-9" fill="none" stroke="#C9A227" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><div class="lg"><svg width="60" height="60" viewBox="280 200 550 485" aria-hidden="true"><circle cx="510" cy="432" r="192" fill="none" stroke="#1282FF" stroke-width="48"/><rect x="418" y="313" width="184" height="237" rx="26" fill="#fff"/><rect x="444" y="340" width="133" height="48" rx="8" fill="#1282FF"/><rect x="444" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="444" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="444" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><path d="M535 555L628 645L790 442" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <h1>قيدورا · Qaydora</h1><p>اختر اللغة · Choose your language</p>
   <button class="btn ar" type="button" data-pick="ar" lang="ar">العربية</button>
   <button class="btn en" type="button" data-pick="en" lang="en">English</button></div>
 </div>
 <header class="top">
-  <div class="brand"><div class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 40 40"><circle cx="19" cy="19" r="12" fill="none" stroke="#1B4FB8" stroke-width="4.5"/><path d="M26 26l7 7" stroke="#1B4FB8" stroke-width="4.5" stroke-linecap="round"/><path d="M13.5 19.5l4 4 8-9" fill="none" stroke="#C9A227" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="brandTxt">قيدورا</span></div>
+  <div class="brand"><div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="280 200 550 485"><circle cx="510" cy="432" r="192" fill="none" stroke="#1282FF" stroke-width="48"/><rect x="418" y="313" width="184" height="237" rx="26" fill="#fff"/><rect x="444" y="340" width="133" height="48" rx="8" fill="#1282FF"/><rect x="444" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="409" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="444" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="452" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="444" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="492" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><rect x="541" y="495" width="33" height="29" rx="7" fill="#0B1B3A"/><path d="M535 555L628 645L790 442" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="brandTxt">قيدورا</span></div>
   <div><span class="who" id="who" dir="auto"></span> <button class="btn sm" id="langBtn" type="button" lang="en" style="background:transparent;color:#fff;border-color:#3b4a6b">English</button> <button class="btn sm" id="out" type="button" hidden style="background:transparent;color:#fff;border-color:#3b4a6b" data-t="logout">خروج</button></div>
 </header>
 
